@@ -5,6 +5,8 @@ Bilingual (English/Persian) personal engineering portfolio built with Next.js, T
 ## Features
 - English and Persian content with independent LTR / RTL document direction.
 - Responsive layout and accessible reduced-motion fallback.
+- Hero planet and floating glass callouts respond to the same proximity-based magnetic interaction as the buttons.
+- Animated horizontal orbital rings, moving longitude/landmass surface detail, equatorial glint, and subtle particle twinkles; orbit contrast is tuned for both dark and warm light themes.
 - Sticky navigation with the theme pull-cord anchored to the same header across desktop, tablet, and mobile.
 - Slowly rotating hero sphere with a moving specular highlight and subtle surface refraction.
 - Refined, restrained glass surfaces, ambient lighting, floating 3D hero artwork, and reveal-on-scroll sections.
