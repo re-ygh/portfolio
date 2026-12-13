@@ -27,6 +27,10 @@ Bilingual (English/Persian) personal engineering portfolio built with Next.js, T
 - Five certificate/course images supplied by the portfolio owner are included in `public/certificates/certificate-strip.webp` and shown individually in the bilingual Education section.
 - The gallery opens an enlarged certificate preview; the source images are preserved as individual frames in a compact sprite sheet.
 
+## Project image galleries
+- Featured project cards share a reusable browser-frame gallery component. Each project can declare its own `gallery` asset and slide count; projects without screenshots keep the browser-preview placeholder until images are supplied.
+- MineWear currently includes six owner-provided screenshots in `public/projects/minewear-gallery.webp`, arranged as a compact 6-frame WebP strip. Navigation animates the browser preview laterally inside the same project card; no page navigation or database is involved.
+
 ## Featured work
 - [UniApp](https://myuniapp.ir) — [source](https://github.com/re-ygh/UniApp)
 - [MineWear](https://minewear.ir) — [source](https://github.com/re-ygh/mine-wear-src)

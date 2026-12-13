@@ -600,3 +600,75 @@ body{font-family:var(--font-latin),sans-serif}
  .site .certificate-card{align-items:flex-start}
  .site .certificate-image{flex-basis:88px;width:88px}
 }
+
+/* Project browser gallery: one reusable frame, with per-project image sets. */
+.site .project-art.has-gallery{height:270px}
+.site .project-art.has-gallery .art-window{
+ left:13%;right:13%;top:17px;bottom:12px;
+ padding:0;overflow:hidden;display:flex;flex-direction:column;
+ border:1px solid rgba(255,255,255,.16);
+ box-shadow:0 18px 48px rgba(0,0,0,.32);
+ transform:rotate(-1.3deg);
+}
+.site .project-card:hover .project-art.has-gallery .art-window{transform:rotate(0) translateY(-4px) scale(1.015)}
+.site .project-art.has-gallery .window-bar{
+ flex:0 0 27px;height:27px;padding:0 9px;
+ background:#f1efe9;position:relative;z-index:2;
+}
+.site .project-art.has-gallery .window-bar small{
+ margin-inline-start:8px;color:#85857f;font:600 7px/1 "Space Grotesk",sans-serif;
+}
+.site .project-art.has-gallery .window-content{
+ position:relative;flex:1;height:auto;min-height:0;padding:0;overflow:hidden;
+}
+.site .project-gallery-viewport{position:absolute;inset:0;overflow:hidden;background:#efede7}
+.site .project-gallery-slide{
+ position:absolute;inset:0;
+ background-repeat:no-repeat;background-size:600% 100%;
+ background-color:#efede7;will-change:transform,opacity;
+}
+.site .gallery-enter-left{animation:project-gallery-enter-left .58s cubic-bezier(.2,.72,.2,1) both}
+.site .gallery-enter-right{animation:project-gallery-enter-right .58s cubic-bezier(.2,.72,.2,1) both}
+.site .gallery-exit-left{animation:project-gallery-exit-left .58s cubic-bezier(.2,.72,.2,1) both}
+.site .gallery-exit-right{animation:project-gallery-exit-right .58s cubic-bezier(.2,.72,.2,1) both}
+@keyframes project-gallery-enter-left{from{transform:translateX(-105%);opacity:.45}to{transform:translateX(0);opacity:1}}
+@keyframes project-gallery-enter-right{from{transform:translateX(105%);opacity:.45}to{transform:translateX(0);opacity:1}}
+@keyframes project-gallery-exit-left{from{transform:translateX(0);opacity:1}to{transform:translateX(-105%);opacity:.55}}
+@keyframes project-gallery-exit-right{from{transform:translateX(0);opacity:1}to{transform:translateX(105%);opacity:.55}}
+.site .project-gallery-controls{
+ position:absolute;inset:0;z-index:3;display:flex;align-items:center;justify-content:space-between;
+ padding:0 7px;pointer-events:none;
+}
+.site .gallery-arrow{
+ pointer-events:auto;width:29px;height:29px;display:grid;place-items:center;
+ border-radius:50%;border:1px solid rgba(255,255,255,.35);
+ background:rgba(17,20,27,.62);color:#fff;
+ backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+ box-shadow:0 4px 14px rgba(0,0,0,.22);
+ cursor:pointer;transition:transform .22s,background .22s,border-color .22s;
+}
+.site .gallery-arrow:hover{transform:scale(1.12);background:rgba(17,20,27,.82);border-color:rgba(255,255,255,.7)}
+.site .gallery-progress{
+ position:absolute;bottom:7px;left:50%;transform:translateX(-50%);
+ display:flex;align-items:center;gap:6px;padding:4px 8px;
+ border-radius:20px;background:rgba(14,16,21,.58);color:#fff;
+ font:600 8px/1 "Space Grotesk",sans-serif;letter-spacing:.6px;
+ backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+}
+.site .gallery-progress i{width:14px;height:1px;background:rgba(255,255,255,.6)}
+.site.light .project-art.has-gallery .art-window{border-color:rgba(92,84,69,.22);box-shadow:0 18px 42px rgba(76,61,45,.16)}
+.site.light .project-gallery-viewport,.site.light .project-gallery-slide{background-color:#e8e4da}
+.site.light .gallery-arrow{background:rgba(246,243,235,.86);border-color:rgba(93,77,58,.24);color:#43372d;box-shadow:0 4px 14px rgba(75,59,42,.16)}
+.site.light .gallery-arrow:hover{background:#fffaf0;border-color:rgba(125,88,55,.42)}
+.site.light .gallery-progress{background:rgba(57,51,43,.66);color:#fff}
+@media(max-width:900px){
+ .site .project-art.has-gallery{height:245px}
+}
+@media(max-width:650px){
+ .site .project-art.has-gallery{height:215px}
+ .site .project-art.has-gallery .art-window{left:9%;right:9%;top:15px;bottom:10px}
+ .site .gallery-arrow{width:27px;height:27px}
+}
+@media(prefers-reduced-motion:reduce){
+ .site .gallery-enter-left,.site .gallery-enter-right,.site .gallery-exit-left,.site .gallery-exit-right{animation-duration:.01ms}
+}

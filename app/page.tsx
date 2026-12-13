@@ -3,7 +3,7 @@
 import { useEffect, useMemo, useRef, useState, type PointerEvent as ReactPointerEvent, type MouseEvent as ReactMouseEvent } from "react";
 import { flushSync } from "react-dom";
 import { useOrbitalHero } from "./orbital-hero";
-import { ArrowDown, ArrowUpRight, Github, Linkedin, Mail, Menu, Moon, Sun, X, Send, Globe2, Code2, Sparkles, ExternalLink, GraduationCap, BriefcaseBusiness, Layers3 } from "lucide-react";
+import { ArrowDown, ArrowUpRight, ChevronLeft, ChevronRight, Github, Linkedin, Mail, Menu, Moon, Sun, X, Send, Globe2, Code2, Sparkles, ExternalLink, GraduationCap, BriefcaseBusiness, Layers3 } from "lucide-react";
 
 type Lang = "en" | "fa";
 const copy = {
@@ -15,7 +15,7 @@ const copy = {
   ["Freelance","Developer","SafariiStore","Diagnosed and fixed a checkout payment redirect/callback issue affecting customers referred from Torob."]
  ],projects:"03 / SELECTED WORK",projectsTitle:"Selected",projectsAccent:"projects.",projectsSub:"A closer look at products, engineering challenges, and experiments.",all:"All",product:"Products & e-commerce",frontend:"Frontend",academicEyebrow:"03.1 / UNIVERSITY & ACADEMIC WORK",academicTitle:"Academic projects",academicSub:"A quieter collection of university, research, and systems projects from my engineering journey.",caseStudy:"Explore case study",live:"Visit live",github:"Source code",items:[
   {id:"uniapp",name:"UniApp",type:"PRODUCT · INDEPENDENT",desc:"A multi-semester academic platform bringing schedules, courses, assignments, exams, grades, GPA and student workflows together.",stack:["Next.js","React","PostgreSQL","Prisma","Zod","OpenAPI","Vitest","Playwright"],url:"https://myuniapp.ir",repo:"https://github.com/re-ygh/UniApp",category:"product",visual:"uni"},
-  {id:"minewear",name:"MineWear",type:"E-COMMERCE · PRODUCTION",desc:"End-to-end fashion e-commerce platform: product catalog, variants, inventory, cart, wishlist, discounts, checkout, payments and admin workflows.",stack:["Next.js","React","Prisma","PostgreSQL","ZarinPal","TorobPay","Playwright","GitHub Actions"],url:"https://minewear.ir",repo:"https://github.com/re-ygh/mine-wear-src",category:"product"},
+  {id:"minewear",name:"MineWear",type:"E-COMMERCE · PRODUCTION",desc:"End-to-end fashion e-commerce platform: product catalog, variants, inventory, cart, wishlist, discounts, checkout, payments and admin workflows.",stack:["Next.js","React","Prisma","PostgreSQL","ZarinPal","TorobPay","Playwright","GitHub Actions"],url:"https://minewear.ir",repo:"https://github.com/re-ygh/mine-wear-src",category:"product",gallery:{src:"/projects/minewear-gallery.webp",count:6}},
   {id:"safari",name:"SafariiStore",type:"FREELANCE · PAYMENT DEBUGGING",desc:"Checkout flow debugging and payment gateway redirect/callback repair for referred customers.",stack:["Payment Integration","Debugging","E-commerce"],repo:"https://github.com/re-ygh/SafariiStore",category:"product"},
   {id:"amazon",name:"Amazon Shopping Project",type:"E-COMMERCE · JAVASCRIPT",desc:"An Amazon-inspired shopping experience with dynamic product listings, search and filtering, cart and quantity updates, checkout, order history, delivery tracking, and Jasmine-based tests.",stack:["JavaScript","HTML5 / CSS3","Fetch / XHR","JSON","Jasmine"],repo:"https://github.com/re-ygh/javascript-amazon-project",category:"product",visual:"amazon"},
   {id:"movieapp",name:"Movie App",type:"FRONTEND · REACT APPLICATION",desc:"A movie discovery app for browsing trending titles and exploring films, with Appwrite-backed search analytics and a component-driven React interface.",stack:["React","Vite","Tailwind CSS","Appwrite","JavaScript","ESLint"],repo:"https://github.com/re-ygh/Movie-App-withREACT",category:"frontend",visual:"movieapp"},
@@ -51,7 +51,7 @@ const copy = {
   ["فریلنسری","توسعه‌دهنده","SafariiStore","عیب‌یابی و اصلاح مسیر بازگشت و Callback درگاه پرداخت برای سفارش‌های ارجاع‌شده از ترب."]
  ],projects:"۰۳ / پروژه‌های منتخب",projectsTitle:"پروژه‌های",projectsAccent:"منتخب.",projectsSub:"نگاهی دقیق‌تر به محصولات، چالش‌های مهندسی و تجربه‌ها.",all:"همه",product:"محصولات و فروشگاه‌ها",frontend:"فرانت‌اند",academicEyebrow:"۰۳.۱ / پروژه‌های دانشگاهی و پژوهشی",academicTitle:"پروژه‌های دانشگاهی",academicSub:"مجموعه‌ای از پروژه‌های درسی، پژوهشی و مهندسی سیستم در مسیر یادگیری و تجربه عملی من.",caseStudy:"جزئیات پروژه",live:"مشاهده محصول",github:"کد منبع",items:[
   {id:"uniapp",name:"UniApp",type:"محصول مستقل · پلتفرم وب",desc:"پلتفرم مدیریت تحصیلی چندترمی شامل برنامه هفتگی، درس‌ها، تکالیف، آزمون‌ها، نمرات، معدل و گردش‌کارهای دانشجویی.",stack:["Next.js","React","PostgreSQL","Prisma","Zod","OpenAPI","Vitest","Playwright"],url:"https://myuniapp.ir",repo:"https://github.com/re-ygh/UniApp",category:"product",visual:"uni"},
-  {id:"minewear",name:"MineWear",type:"فروشگاه اینترنتی · محیط واقعی",desc:"پیاده‌سازی کامل فروشگاه پوشاک؛ کاتالوگ، تنوع محصولات، موجودی، سبد خرید، علاقه‌مندی، تخفیف، پرداخت و پنل مدیریت.",stack:["Next.js","React","Prisma","PostgreSQL","ZarinPal","TorobPay","Playwright","GitHub Actions"],url:"https://minewear.ir",repo:"https://github.com/re-ygh/mine-wear-src",category:"product"},
+  {id:"minewear",name:"MineWear",type:"فروشگاه اینترنتی · محیط واقعی",desc:"پیاده‌سازی کامل فروشگاه پوشاک؛ کاتالوگ، تنوع محصولات، موجودی، سبد خرید، علاقه‌مندی، تخفیف، پرداخت و پنل مدیریت.",stack:["Next.js","React","Prisma","PostgreSQL","ZarinPal","TorobPay","Playwright","GitHub Actions"],url:"https://minewear.ir",repo:"https://github.com/re-ygh/mine-wear-src",category:"product",gallery:{src:"/projects/minewear-gallery.webp",count:6}},
   {id:"safari",name:"SafariiStore",type:"فریلنسری · عیب‌یابی پرداخت",desc:"عیب‌یابی جریان Checkout و اصلاح مسیر Redirect و Callback درگاه پرداخت برای سفارش‌های ارجاع‌شده.",stack:["Payment Integration","Debugging","E-commerce"],repo:"https://github.com/re-ygh/SafariiStore",category:"product"},
   {id:"amazon",name:"Amazon Shopping Project",type:"فروشگاه اینترنتی · JavaScript",desc:"تجربه خرید الهام‌گرفته از آمازون با نمایش پویای محصولات، جست‌وجو و فیلتر، سبد خرید، به‌روزرسانی تعداد، تسویه‌حساب، تاریخچه سفارش و رهگیری ارسال؛ همراه با تست‌های Jasmine.",stack:["JavaScript","HTML5 / CSS3","Fetch / XHR","JSON","Jasmine"],repo:"https://github.com/re-ygh/javascript-amazon-project",category:"product",visual:"amazon"},
   {id:"movieapp",name:"Movie App",type:"فرانت‌اند · اپلیکیشن React",desc:"اپلیکیشن کشف فیلم برای مرور آثار محبوب و جست‌وجوی فیلم‌ها، با ثبت آمار جست‌وجو در Appwrite و رابط کامپوننت‌محور React.",stack:["React","Vite","Tailwind CSS","Appwrite","JavaScript","ESLint"],repo:"https://github.com/re-ygh/Movie-App-withREACT",category:"frontend",visual:"movieapp"},
@@ -95,6 +95,23 @@ export default function Home(){
  const [menu,setMenu]=useState(false);
  const [selected,setSelected]=useState<string|null>(null);
  const [selectedCertificateIndex,setSelectedCertificateIndex]=useState<number|null>(null);
+ const [galleryStates,setGalleryStates]=useState<Record<string,{index:number;from:number|null;direction:"left"|"right"}>>({});
+ const changeGallery=(id:string,count:number,delta:-1|1)=>{
+  setGalleryStates(current=>{
+   const state=current[id]??{index:0,from:null,direction:"left" as const};
+   if(state.from!==null||count<2)return current;
+   const next=(state.index+delta+count)%count;
+   return {...current,[id]:{index:next,from:state.index,direction:delta<0?"right":"left"}};
+  });
+ };
+ const finishGalleryTransition=(id:string)=>{
+  setGalleryStates(current=>{
+   const state=current[id];
+   if(!state||state.from===null)return current;
+   return {...current,[id]:{...state,from:null}};
+  });
+ };
+
  const t=copy[lang]; const rtl=lang==="fa";
  const visible=useMemo(()=>t.items.filter(p=>filter==="all"||p.category===filter),[t.items,filter]);
  const selectedProject=[...t.items,...t.academicItems].find(p=>p.id===selected);
@@ -261,10 +278,32 @@ export default function Home(){
    <section className="section wrap reveal" id="projects">
     <div className="section-heading"><div><small>{t.projects}</small><h2>{t.projectsTitle}<br/><em>{t.projectsAccent}</em></h2></div><p>{t.projectsSub}</p></div>
     <div className="filters">{[["all",t.all],["product",t.product],["frontend",t.frontend]].map(([k,v])=><button key={k} className={filter===k?"active":""} onClick={()=>setFilter(k)}>{v}</button>)}</div>
-    <div className="project-grid">{visible.map((p,i)=><article className={`project-card glass ${p.visual||""}`} key={p.id}>
-     <div className={`project-art art-${p.id}`}><div className="art-grid"/><div className="art-window"><div className="window-bar"><i/><i/><i/><span>{p.name}</span></div><div className="window-content"><b>{p.id==="uniapp"?(rtl?"مدیریت زندگی دانشگاهی.":"Your academic life."):p.id==="minewear"?"MINE / WEAR":p.id==="amazon"?(rtl?"خرید آنلاین، ساده‌تر.":"Shopping, simplified."):p.id==="movieapp"?(rtl?"فیلم بعدی‌ات را پیدا کن.":"Find your next watch."):p.name}</b><small>{p.id==="uniapp"?(rtl?"همه‌چیز در یک مکان.":"Organized in one place."):p.id==="minewear"?(rtl?"مجموعه جدید را ببین.":"Discover the collection."):p.id==="amazon"?(rtl?"محصولات، سبد خرید و سفارش‌ها.":"Products, cart & orders."):p.id==="movieapp"?(rtl?"کشف و جست‌وجوی فیلم‌ها.":"Discover and explore movies."):"Engineering / Selected work"}</small><div className="window-blocks"><i/><i/><i/></div></div></div><span className="project-no">0{i+1}</span></div>
-     <div className="project-info"><small>{p.type}</small><h3>{p.name}</h3><p>{p.desc}</p><div className="tags">{p.stack.map(s=><span key={s}>{s}</span>)}</div><div className="project-links"><button onClick={()=>setSelected(p.id)}>{t.caseStudy}<ArrowUpRight size={14}/></button>{p.url&&<a href={p.url} target="_blank" rel="noreferrer">{t.live}<ExternalLink size={12}/></a>}{p.repo&&<a href={p.repo} target="_blank" rel="noreferrer">{t.github}<Github size={13}/></a>}</div></div>
-    </article>)}</div>
+    <div className="project-grid">{visible.map((p,i)=>{
+     const gallery="gallery" in p&&p.gallery?p.gallery:null;
+     const galleryState=galleryStates[p.id]??{index:0,from:null,direction:"left" as const};
+     const galleryPosition=(index:number)=>((gallery&&gallery.count>1?(index/(gallery.count-1))*100:0)+"% center");
+     return <article className={"project-card glass "+(p.visual||"")} key={p.id}>
+      <div className={"project-art art-"+p.id+(gallery?" has-gallery":"")}>
+       <div className="art-grid"/>
+       <div className={"art-window"+(gallery?" has-gallery-window":"")}>
+        <div className="window-bar"><i/><i/><i/><span>{p.name}</span>{gallery&&<small>{String(galleryState.index+1).padStart(2,"0")} / {String(gallery.count).padStart(2,"0")}</small>}</div>
+        <div className={"window-content"+(gallery?" has-gallery-content":"")}>
+         {gallery?<div className="project-gallery-viewport">
+          {galleryState.from!==null&&<div className={"project-gallery-slide gallery-exit-"+galleryState.direction} style={{backgroundImage:"url("+gallery.src+")",backgroundPosition:galleryPosition(galleryState.from)}}/>}
+          <div className={"project-gallery-slide "+(galleryState.from!==null?"gallery-enter-"+galleryState.direction:"")} style={{backgroundImage:"url("+gallery.src+")",backgroundPosition:galleryPosition(galleryState.index)}} onAnimationEnd={galleryState.from!==null?()=>finishGalleryTransition(p.id):undefined}/>
+          <div className="project-gallery-controls">
+           <button type="button" className="gallery-arrow gallery-arrow-left" onClick={()=>changeGallery(p.id,gallery.count,1)} aria-label={rtl?"تصویر بعدی":"Next screenshot"} title={rtl?"تصویر بعدی":"Next screenshot"}><ChevronLeft size={16}/></button>
+           <span className="gallery-progress">{String(galleryState.index+1).padStart(2,"0")} <i/> {String(gallery.count).padStart(2,"0")}</span>
+           <button type="button" className="gallery-arrow gallery-arrow-right" onClick={()=>changeGallery(p.id,gallery.count,-1)} aria-label={rtl?"تصویر قبلی":"Previous screenshot"} title={rtl?"تصویر قبلی":"Previous screenshot"}><ChevronRight size={16}/></button>
+          </div>
+         </div>:<><b>{p.id==="uniapp"?(rtl?"مدیریت زندگی دانشگاهی.":"Your academic life."):p.id==="minewear"?"MINE / WEAR":p.id==="amazon"?(rtl?"خرید آنلاین، ساده‌تر.":"Shopping, simplified."):p.id==="movieapp"?(rtl?"فیلم بعدی‌ات را پیدا کن.":"Find your next watch."):p.name}</b><small>{p.id==="uniapp"?(rtl?"همه‌چیز در یک مکان.":"Organized in one place."):p.id==="minewear"?(rtl?"مجموعه جدید را ببین.":"Discover the collection."):p.id==="amazon"?(rtl?"محصولات، سبد خرید و سفارش‌ها.":"Products, cart & orders."):p.id==="movieapp"?(rtl?"کشف و جست‌وجوی فیلم‌ها.":"Discover and explore movies."):"Engineering / Selected work"}</small><div className="window-blocks"><i/><i/><i/></div></>}
+        </div>
+       </div>
+       <span className="project-no">0{i+1}</span>
+      </div>
+      <div className="project-info"><small>{p.type}</small><h3>{p.name}</h3><p>{p.desc}</p><div className="tags">{p.stack.map(s=><span key={s}>{s}</span>)}</div><div className="project-links"><button onClick={()=>setSelected(p.id)}>{t.caseStudy}<ArrowUpRight size={14}/></button>{p.url&&<a href={p.url} target="_blank" rel="noreferrer">{t.live}<ExternalLink size={12}/></a>}{p.repo&&<a href={p.repo} target="_blank" rel="noreferrer">{t.github}<Github size={13}/></a>}</div></div>
+     </article>;
+    })}</div>
     <div className="academic-section">
      <div className="academic-heading"><div><small>{t.academicEyebrow}</small><h3>{t.academicTitle}</h3></div><p>{t.academicSub}</p></div>
      <div className="academic-grid">{t.academicItems.map((p,i)=><article className="academic-card glass" key={p.id}>
