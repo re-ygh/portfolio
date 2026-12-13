@@ -23,6 +23,10 @@ Bilingual (English/Persian) personal engineering portfolio built with Next.js, T
 - Persian body typeface: Vazirmatn Variable, bundled locally through `next-persian-fonts`.
 - Theme switching: accessible draggable pull-cord; first visit defaults to dark mode, the selected theme is remembered in local storage, and supported browsers use a slower, expanded circular View Transition reveal from the pull-cord.
 
+## Certificates
+- Five certificate/course images supplied by the portfolio owner are included in `public/certificates/certificate-strip.webp` and shown individually in the bilingual Education section.
+- The gallery opens an enlarged certificate preview; the source images are preserved as individual frames in a compact sprite sheet.
+
 ## Featured work
 - [UniApp](https://myuniapp.ir) — [source](https://github.com/re-ygh/UniApp)
 - [MineWear](https://minewear.ir) — [source](https://github.com/re-ygh/mine-wear-src)

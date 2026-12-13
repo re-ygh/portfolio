@@ -35,7 +35,13 @@ const copy = {
   ["Quality & Delivery","Vitest","Playwright","pytest","CTest","Git / GitHub","GitHub Actions","Docker / Linux / Vercel"],
   ["AI & Computer Vision","PyTorch","OpenCV","Image Processing","Residual U-Net","Machine Learning"],
   ["Systems & Languages","Java","Spring Boot","C++17","CMake","Java Sockets","Unix Domain Sockets"]
- ],education:"05 / EDUCATION",educationTitle:"Learning is",educationAccent:"a constant.",degree:"B.Sc. in Computer Engineering",university:"University of Guilan",period:"2023 — 2027",languageTitle:"Languages",persian:"Persian — Native",english:"English — Fluent",certs:"Professional development",certText:"Selected coursework in HTML/CSS, JavaScript, React, Machine Learning, DevOps and LPIC-1. Additional course and certificate details are listed on LinkedIn.",contactLabel:"06 / GET IN TOUCH",contactTitle:"Have an idea?",contactAccent:"Let's make it real.",contactText:"I'm open to remote opportunities, interesting collaborations, and conversations about building great products.",email:"Email me",footer:"Crafted with curiosity. Built with intention.",resume:"Download CV",language:"فارسی"
+ ],education:"05 / EDUCATION",educationTitle:"Learning is",educationAccent:"a constant.",degree:"B.Sc. in Computer Engineering",university:"University of Guilan",period:"2023 — 2027",languageTitle:"Languages",persian:"Persian — Native",english:"English — Fluent",certs:"Certificates & Courses",certText:"Selected learning certificates and technical courses completed through Maktabkhooneh, LinkedIn Learning, and Guilan University.",certificatesTitle:"Certificates & Courses",certificatesIntro:"A visual record of completed courses, technical learning, and academic participation.",certificates:[
+  {id:"network-plus",name:"Network+ Fundamentals",issuer:"Maktabkhooneh",detail:"20-hour course · Completed 1405/01/02",image:0},
+  {id:"intro-network",name:"Introductory Networking",issuer:"Maktabkhooneh",detail:"4-hour course · Completed 1405/01/03",image:1},
+  {id:"devops",name:"DevOps and Modern Infrastructure",issuer:"University of Guilan · Computer Engineering Department",detail:"Seminar participation · April 26, 2025 · Certificate ID: 13008",image:2},
+  {id:"ai-foundations",name:"Artificial Intelligence Foundations: Machine Learning",issuer:"LinkedIn Learning",detail:"Completed June 4, 2025 · 1 hour 50 minutes",image:3},
+  {id:"react-js",name:"React JS Framework",issuer:"Maktabkhooneh",detail:"7-hour course · Completed 1404/05/29",image:4}
+],contactLabel:"06 / GET IN TOUCH",contactTitle:"Have an idea?",contactAccent:"Let's make it real.",contactText:"I'm open to remote opportunities, interesting collaborations, and conversations about building great products.",email:"Email me",footer:"Crafted with curiosity. Built with intention.",resume:"Download CV",language:"فارسی"
  },
  fa: {
   nav:["درباره من","سوابق","پروژه‌ها","مهارت‌ها","تحصیلات","ارتباط"],available:"آماده همکاری ریموت",titleA:"ایده‌ها را به",titleB:"تجربه‌های",titleC:"دیجیتال تبدیل می‌کنم.",intro:"سلام، من رضا هستم؛ مهندس نرم‌افزار و توسعه‌دهنده فول‌استک که از تبدیل ایده‌های بزرگ به محصولات دیجیتال کاربردی و قابل‌اعتماد لذت می‌برم.",work:"مشاهده پروژه‌ها",contact:"ارتباط با من",scroll:"برای کشف بیشتر اسکرول کنید",focus:"توسعه فول‌استک",focusSub:"مهندسی محصول",build:"از صفر تا یک",buildSub:"از ایده تا انتشار",remote:"ریموت",remoteSub:"همکاری بین‌المللی",ticker:["مهندسی محصول","توسعه فول‌استک","طراحی سیستم","فناوری خلاق"],aboutLabel:"۰۱ / درباره من",aboutTitle:"ذاتاً کنجکاو؛",aboutAccent:"در عمل سازنده.",aboutSub:"برای من تمام مسیر اهمیت دارد؛ از اولین ایده تا محصول نهایی.",aboutText:"از تبدیل ایده‌های پیچیده به محصولات دیجیتال ساده و کاربردی لذت می‌برم. حوزه علاقه‌مندی من توسعه فول‌استک، معماری اپلیکیشن، تجربه کاربری و جزئیاتی است که نرم‌افزار را روان و لذت‌بخش می‌کنند. با ساختن، آزمایش کردن و حل مسائل واقعی یاد می‌گیرم.",stat1:"از ایده تا انتشار",stat2:"یادگیری مداوم",stat3:"مالکیت محصول",stat4:"همکاری بین‌المللی",experience:"۰۲ / سوابق حرفه‌ای",experienceTitle:"ساختن چیزهایی",experienceAccent:"که اهمیت دارند.",experienceSub:"تجربه عملی در توسعه محصولات واقعی، پروژه‌های فریلنس و فعالیت دانشگاهی.",jobs:[
@@ -65,7 +71,13 @@ const copy = {
   ["کیفیت و انتشار","Vitest","Playwright","pytest","CTest","Git / GitHub","GitHub Actions","Docker / Linux / Vercel"],
   ["هوش مصنوعی و بینایی ماشین","PyTorch","OpenCV","پردازش تصویر","Residual U-Net","یادگیری ماشین"],
   ["سیستم‌ها و زبان‌ها","Java","Spring Boot","C++17","CMake","Java Sockets","Unix Domain Sockets"]
- ],education:"۰۵ / تحصیلات",educationTitle:"یادگیری،",educationAccent:"مسیر همیشگی.",degree:"کارشناسی مهندسی کامپیوتر",university:"دانشگاه گیلان",period:"۱۴۰۱ — ۱۴۰۶",languageTitle:"زبان‌ها",persian:"فارسی — زبان مادری",english:"انگلیسی — مسلط",certs:"دوره‌ها و توسعه حرفه‌ای",certText:"دوره‌های منتخب HTML/CSS، JavaScript، React، یادگیری ماشین، DevOps و LPIC-1. جزئیات تکمیلی دوره‌ها و گواهی‌ها در LinkedIn قرار دارند.",contactLabel:"۰۶ / ارتباط با من",contactTitle:"ایده‌ای در ذهن داری؟",contactAccent:"با هم واقعی‌اش کنیم.",contactText:"برای فرصت‌های ریموت، همکاری‌های جذاب و گفت‌وگو درباره ساخت محصولات خوب آماده‌ام.",email:"ارسال ایمیل",footer:"با کنجکاوی ساخته شده؛ با دقت مهندسی شده.",resume:"دریافت رزومه",language:"English"
+ ],education:"۰۵ / تحصیلات",educationTitle:"یادگیری،",educationAccent:"مسیر همیشگی.",degree:"کارشناسی مهندسی کامپیوتر",university:"دانشگاه گیلان",period:"۱۴۰۱ — ۱۴۰۶",languageTitle:"زبان‌ها",persian:"فارسی — زبان مادری",english:"انگلیسی — مسلط",certs:"گواهی‌ها و دوره‌ها",certText:"گواهی‌های منتخب دوره‌های تخصصی و فعالیت‌های آموزشی از مکتب‌خونه، LinkedIn Learning و دانشگاه گیلان.",certificatesTitle:"مدارک و گواهی‌های من",certificatesIntro:"مجموعه‌ای از دوره‌های تخصصی گذرانده‌شده و گواهی‌های مشارکت آموزشی.",certificates:[
+  {id:"network-plus",name:"اصول شبکه (Network+)",issuer:"مکتب‌خونه",detail:"دوره ۲۰ ساعته · پایان در ۱۴۰۵/۰۱/۰۲",image:0},
+  {id:"intro-network",name:"درک مقدماتی شبکه",issuer:"مکتب‌خونه",detail:"دوره ۴ ساعته · پایان در ۱۴۰۵/۰۱/۰۳",image:1},
+  {id:"devops",name:"DevOps and Modern Infrastructure",issuer:"دانشگاه گیلان · گروه مهندسی کامپیوتر",detail:"گواهی حضور در سمینار · ۶ اردیبهشت ۱۴۰۴ · شناسه 13008",image:2},
+  {id:"ai-foundations",name:"Artificial Intelligence Foundations: Machine Learning",issuer:"LinkedIn Learning",detail:"اتمام در ۱۴ خرداد ۱۴۰۴ · مدت ۱ ساعت و ۵۰ دقیقه",image:3},
+  {id:"react-js",name:"فریم‌ورک React JS",issuer:"مکتب‌خونه",detail:"دوره ۷ ساعته · پایان در ۱۴۰۴/۰۵/۲۹",image:4}
+],contactLabel:"۰۶ / ارتباط با من",contactTitle:"ایده‌ای در ذهن داری؟",contactAccent:"با هم واقعی‌اش کنیم.",contactText:"برای فرصت‌های ریموت، همکاری‌های جذاب و گفت‌وگو درباره ساخت محصولات خوب آماده‌ام.",email:"ارسال ایمیل",footer:"با کنجکاوی ساخته شده؛ با دقت مهندسی شده.",resume:"دریافت رزومه",language:"English"
  }
 };
 export default function Home(){
@@ -82,10 +94,12 @@ export default function Home(){
  const [filter,setFilter]=useState("all");
  const [menu,setMenu]=useState(false);
  const [selected,setSelected]=useState<string|null>(null);
+ const [selectedCertificateIndex,setSelectedCertificateIndex]=useState<number|null>(null);
  const t=copy[lang]; const rtl=lang==="fa";
  const visible=useMemo(()=>t.items.filter(p=>filter==="all"||p.category===filter),[t.items,filter]);
  const selectedProject=[...t.items,...t.academicItems].find(p=>p.id===selected);
  const selectedProjectLiveUrl=selectedProject&&"url" in selectedProject&&typeof selectedProject.url==="string"?selectedProject.url:undefined;
+ const selectedCertificate=selectedCertificateIndex===null?undefined:t.certificates.find(c=>c.image===selectedCertificateIndex);
  useEffect(()=>{document.documentElement.lang=lang;document.documentElement.dir=rtl?"rtl":"ltr"},[lang,rtl]);
  useEffect(()=>{const saved=window.localStorage.getItem("portfolio-theme");if(saved==="light")setTheme("light")},[]);
  useEffect(()=>{window.localStorage.setItem("portfolio-theme",theme)},[theme]);
@@ -262,10 +276,25 @@ export default function Home(){
     </div>
    </section>
    <section className="section wrap reveal" id="skills"><div className="section-heading"><div><small>{t.skills}</small><h2>{t.skillsTitle}<br/><em>{t.skillsAccent}</em></h2></div><p>{t.skillsSub}</p></div><div className="skill-grid">{t.groups.map((g,i)=><article className="skill-card glass" key={g[0]}><span>0{i+1} /</span><h3>{g[0]}</h3><div>{g.slice(1).map(s=><label key={s}>{s}</label>)}</div></article>)}</div></section>
-   <section className="section wrap reveal" id="education"><div className="section-heading"><div><small>{t.education}</small><h2>{t.educationTitle}<br/><em>{t.educationAccent}</em></h2></div><p>{t.period}</p></div><div className="education-grid"><article className="education-card glass"><GraduationCap size={22}/><small>{t.degree}</small><h3>{t.university}</h3><span>{t.period}</span></article><article className="education-card glass"><Globe2 size={22}/><small>{t.languageTitle}</small><h3>{t.persian}</h3><h3>{t.english}</h3></article><article className="education-card glass"><BriefcaseBusiness size={22}/><small>{t.certs}</small><p>{t.certText}</p><a href="https://www.linkedin.com/in/reza-yaghoubi-81a761353/" target="_blank" rel="noreferrer">LinkedIn <ArrowUpRight size={13}/></a></article></div></section>
+   <section className="section wrap reveal" id="education">
+    <div className="section-heading"><div><small>{t.education}</small><h2>{t.educationTitle}<br/><em>{t.educationAccent}</em></h2></div><p>{t.period}</p></div>
+    <div className="education-grid">
+     <article className="education-card glass"><GraduationCap size={22}/><small>{t.degree}</small><h3>{t.university}</h3><span>{t.period}</span></article>
+     <article className="education-card glass"><Globe2 size={22}/><small>{t.languageTitle}</small><h3>{t.persian}</h3><h3>{t.english}</h3></article>
+     <article className="education-card glass"><BriefcaseBusiness size={22}/><small>{t.certs}</small><p>{t.certText}</p><a href="https://www.linkedin.com/in/reza-yaghoubi-81a761353/" target="_blank" rel="noreferrer">LinkedIn <ArrowUpRight size={13}/></a></article>
+    </div>
+    <div className="certificate-section">
+     <div className="certificate-heading"><div><small>{t.certs}</small><h3>{t.certificatesTitle}</h3></div><p>{t.certificatesIntro}</p></div>
+     <div className="certificate-grid">{t.certificates.map((cert,i)=><article className="certificate-card glass" key={cert.id}>
+      <button type="button" className={"certificate-image certificate-sprite cert-pos-"+cert.image} onClick={()=>setSelectedCertificateIndex(cert.image)} aria-label={(rtl?"نمایش تصویر مدرک: ":"View certificate: ")+cert.name} title={rtl?"برای بزرگ‌نمایی کلیک کنید":"Click to enlarge"}/>
+      <div className="certificate-info"><small>{cert.issuer}</small><h4>{cert.name}</h4><p>{cert.detail}</p><button type="button" className="certificate-view" onClick={()=>setSelectedCertificateIndex(cert.image)}>{rtl?"مشاهده مدرک":"View certificate"} <ArrowUpRight size={13}/></button></div>
+     </article>)}</div>
+    </div>
+   </section>
    <section className="section wrap reveal" id="contact"><div className="contact-panel glass"><small>{t.contactLabel}</small><h2>{t.contactTitle}<br/><em>{t.contactAccent}</em></h2><p>{t.contactText}</p><div className="contact-actions"><a className="btn primary" href="mailto:yaghoubi13.reza83@gmail.com"><Mail size={15}/>{t.email}<ArrowUpRight size={15}/></a><a className="btn secondary" href="https://t.me/Re_ygh" target="_blank" rel="noreferrer"><Send size={15}/>Telegram</a><a className="btn secondary" href="https://www.linkedin.com/in/reza-yaghoubi-81a761353/" target="_blank" rel="noreferrer"><Linkedin size={15}/>LinkedIn</a><a className="btn secondary" href="https://github.com/re-ygh" target="_blank" rel="noreferrer"><Github size={15}/>GitHub</a></div></div></section>
   </main>
   <footer className="wrap footer"><span>© {new Date().getFullYear()} Reza Yaghoubi</span><span>{t.footer}</span><a href="mailto:yaghoubi13.reza83@gmail.com">yaghoubi13.reza83@gmail.com</a></footer>
   {selectedProject&&<div className="modal-backdrop" onClick={()=>setSelected(null)}><div className="modal glass" dir={rtl?"rtl":"ltr"} onClick={e=>e.stopPropagation()}><button className="modal-close" onClick={()=>setSelected(null)}><X size={18}/></button><small>PROJECT / CASE STUDY</small><h2>{selectedProject.name}</h2><p>{selectedProject.desc}</p><div className="tags">{selectedProject.stack.map(s=><span key={s}>{s}</span>)}</div><div className="modal-links">{selectedProjectLiveUrl&&<a className="btn primary" href={selectedProjectLiveUrl} target="_blank" rel="noreferrer">{t.live}<ArrowUpRight size={14}/></a>}<a className="btn secondary" href={selectedProject.repo} target="_blank" rel="noreferrer">{t.github}<Github size={14}/></a></div></div></div>}
+  {selectedCertificate&&<div className="modal-backdrop certificate-backdrop" onClick={()=>setSelectedCertificateIndex(null)}><div className="modal glass certificate-modal" dir={rtl?"rtl":"ltr"} onClick={e=>e.stopPropagation()}><button className="modal-close" onClick={()=>setSelectedCertificateIndex(null)} aria-label="Close"><X size={18}/></button><small>{rtl?"گواهی / مدرک":"CERTIFICATE"}</small><h2>{selectedCertificate.name}</h2><p>{selectedCertificate.issuer} · {selectedCertificate.detail}</p><div className={"certificate-image-large certificate-sprite cert-pos-"+selectedCertificate.image} role="img" aria-label={selectedCertificate.name}/></div></div>}
  </div>;
 }
