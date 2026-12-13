@@ -215,12 +215,19 @@ body{font-family:var(--font-latin),sans-serif}
 .rope-control.dragging .rope-handle{transition:none}
 .rope-control.dragging .rope-handle-core{transform:scale(1.12)}
 /* Expanding pond ripple from the pull-cord grip */
-::view-transition-group(root){animation-duration:1.08s}
-::view-transition-old(root){animation:none;mix-blend-mode:normal}
-::view-transition-new(root){animation:theme-ripple 1.08s cubic-bezier(.16,.76,.2,1) both;mix-blend-mode:normal}
+::view-transition-group(root){animation-duration:1.55s}
+::view-transition-old(root){animation:theme-old-soften 1.55s ease both;mix-blend-mode:normal}
+::view-transition-new(root){animation:theme-ripple 1.55s cubic-bezier(.14,.78,.18,1) both;mix-blend-mode:normal}
+@keyframes theme-old-soften{
+ 0%,28%{filter:blur(0);opacity:1}
+ 68%{filter:blur(1.1px);opacity:.88}
+ 100%{filter:blur(1.6px);opacity:.72}
+}
 @keyframes theme-ripple{
- from{clip-path:circle(0 at var(--theme-origin-x,calc(100% - 38px)) var(--theme-origin-y,110px))}
- to{clip-path:circle(160vmax at var(--theme-origin-x,calc(100% - 38px)) var(--theme-origin-y,110px))}
+ 0%{clip-path:circle(0 at var(--theme-origin-x,calc(100% - 38px)) var(--theme-origin-y,110px));filter:brightness(1.12) saturate(1.16)}
+ 38%{clip-path:circle(30vmax at var(--theme-origin-x,calc(100% - 38px)) var(--theme-origin-y,110px));filter:brightness(1.09) saturate(1.14)}
+ 72%{clip-path:circle(105vmax at var(--theme-origin-x,calc(100% - 38px)) var(--theme-origin-y,110px));filter:brightness(1.035) saturate(1.05)}
+ 100%{clip-path:circle(180vmax at var(--theme-origin-x,calc(100% - 38px)) var(--theme-origin-y,110px));filter:brightness(1) saturate(1)}
 }
 @media(max-width:900px){.site .navbar{width:91%;top:8px;min-height:58px;padding:0 13px}.site .nav-links{gap:13px}.site .nav-links a{font-size:11px}.rope-control{top:62px;right:9px;transform:scale(.82);transform-origin:top right}}
 @media(max-width:650px){
@@ -248,3 +255,15 @@ body{font-family:var(--font-latin),sans-serif}
 .site.light .gradient{background:linear-gradient(100deg,#996344 0%,#b77a53 52%,#8f583d 100%);background-clip:text;-webkit-background-clip:text;color:transparent}
 .site.light .btn.primary{background:linear-gradient(110deg,#dfc3a7,#c99572);border-color:#d2ad8b;color:#34271e}
 .site.light .brand-icon{background:linear-gradient(145deg,#ddc2a4,#c48b65);color:#2f241d;box-shadow:0 3px 13px rgba(150,100,65,.15)}
+
+
+/* Magnetic pull for interactive controls only — content cards stay still. */
+.magnetic-control{
+ translate:var(--mag-x,0px) var(--mag-y,0px);
+ transition:translate .23s cubic-bezier(.2,.72,.25,1);
+ will-change:translate;
+}
+.magnetic-control:active{transition-duration:.08s}
+@media(prefers-reduced-motion:reduce){
+ .magnetic-control{translate:0 0!important;transition:none!important;will-change:auto}
+}
