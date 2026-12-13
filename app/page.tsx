@@ -284,7 +284,7 @@ export default function Home(){
      <div className="floating-chip chip-three glass"><Layers3 size={15}/><div><b>{t.chipThree}</b><small>{t.chipThreeSub}</small></div></div>
     </div>
    </section>
-   <div className="ticker"><div>{[...t.ticker,...t.ticker].map((x,i)=><span key={i}>{x}<i>✳</i></span>)}</div></div>
+   <div className="ticker"><div>{t.ticker.map((x,i)=><span key={i}>{x}<i>✳</i></span>)}</div></div>
    <section className="section wrap reveal" id="about"><div className="section-heading"><div><small>{t.aboutLabel}</small><h2>{t.aboutTitle}<br/><em>{t.aboutAccent}</em></h2></div><p>{t.aboutSub}</p></div><div className="about-grid"><p className="body-copy">{t.aboutText}</p><div className="stats-grid">{[t.stat1,t.stat2,t.stat3,t.stat4].map((x,i)=><div className="stat-card glass" key={x}><strong>{t.statValues[i]}</strong><span>{x}</span></div>)}</div></div></section>
    <section className="section wrap reveal" id="experience"><div className="section-heading"><div><small>{t.experience}</small><h2>{t.experienceTitle}<br/><em>{t.experienceAccent}</em></h2></div><p>{t.experienceSub}</p></div><div className="experience-grid">{t.jobs.map((j,i)=><article className={"experience-card glass"+(j[2]==="SafariiStore"?" experience-card-minor":"")} key={j[2]+"-"+j[1]+"-"+i}><div className="job-index">0{i+1}</div><div className="job-content"><small>{j[0]}</small><h3>{j[1]}</h3><b>{j[2]}</b><p>{j[3]}</p></div><ArrowUpRight className="job-arrow" size={17}/></article>)}</div></section>
    <section className="section wrap reveal" id="projects">
