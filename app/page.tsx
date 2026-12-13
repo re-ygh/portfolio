@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useRef, useState, type PointerEvent as ReactPointerEvent, type MouseEvent as ReactMouseEvent } from "react";
 import { flushSync } from "react-dom";
+import { useOrbitalHero } from "./orbital-hero";
 import { ArrowDown, ArrowUpRight, Github, Linkedin, Mail, Menu, Moon, Sun, X, Send, Globe2, Code2, Sparkles, ExternalLink, GraduationCap, BriefcaseBusiness, Layers3 } from "lucide-react";
 
 type Lang = "en" | "fa";
@@ -60,6 +61,7 @@ const copy = {
  }
 };
 export default function Home(){
+ useOrbitalHero();
  const [lang,setLang]=useState<Lang>("en");
  const [theme,setTheme]=useState<"dark"|"light">("dark");
  const [ropePull,setRopePull]=useState(0);
@@ -150,6 +152,7 @@ export default function Home(){
   const updateMagnetism=()=>{
    frame=0;
    controls.forEach(control=>{
+    if(control.classList.contains("chip-in-flight"))return;
     const rect=control.getBoundingClientRect();
     const centerX=rect.left+rect.width/2;
     const centerY=rect.top+rect.height/2;
@@ -219,10 +222,7 @@ export default function Home(){
      <div className="orbit orbit-one"><span className="orbit-satellite"/></div>
      <div className="orbit orbit-two"><span className="orbit-satellite"/></div>
      <div className="glass-sphere">
-      <div className="planet-surface"/>
-      <div className="planet-equator"><span/></div>
-      <i className="planet-spark spark-one"/>
-      <i className="planet-spark spark-two"/>
+      <canvas className="planet-city-lights" aria-hidden="true"/>
       <div className="sphere-shine"/>
      </div>
      <div className="floating-chip chip-one glass"><Sparkles size={15}/><div><b>Creative Engineering</b><small>Ideas → Experiences</small></div></div>
