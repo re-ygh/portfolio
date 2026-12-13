@@ -108,7 +108,6 @@ export default function Home(){
  const [filter,setFilter]=useState("all");
  const [menu,setMenu]=useState(false);
  const [selected,setSelected]=useState<string|null>(null);
- const [selectedCertificateIndex,setSelectedCertificateIndex]=useState<number|null>(null);
  const [galleryStates,setGalleryStates]=useState<Record<string,{index:number;from:number|null;direction:"left"|"right"}>>({});
  const changeGallery=(id:string,count:number,delta:-1|1)=>{
   setGalleryStates(current=>{
@@ -130,7 +129,6 @@ export default function Home(){
  const visible=useMemo(()=>t.items.filter(p=>filter==="all"||p.category===filter),[t.items,filter]);
  const selectedProject=[...t.items,...t.academicItems].find(p=>p.id===selected);
  const selectedProjectLiveUrl=selectedProject&&"url" in selectedProject&&typeof selectedProject.url==="string"?selectedProject.url:undefined;
- const selectedCertificate=selectedCertificateIndex===null?undefined:t.certificates.find(c=>c.image===selectedCertificateIndex);
  useEffect(()=>{document.documentElement.lang=lang;document.documentElement.dir=rtl?"rtl":"ltr"},[lang,rtl]);
  useEffect(()=>{const saved=window.localStorage.getItem("portfolio-theme");if(saved==="light")setTheme("light")},[]);
  useEffect(()=>{window.localStorage.setItem("portfolio-theme",theme)},[theme]);
@@ -365,18 +363,10 @@ export default function Home(){
      <article className="education-card glass"><Globe2 size={22}/><small>{t.languageTitle}</small><h3>{t.persian}</h3><h3>{t.english}</h3></article>
      <article className="education-card glass"><BriefcaseBusiness size={22}/><small>{t.certs}</small><p>{t.certText}</p><a href="https://www.linkedin.com/in/reza-yaghoubi-81a761353/" target="_blank" rel="noreferrer">LinkedIn <ArrowUpRight size={13}/></a></article>
     </div>
-    <div className="certificate-section">
-     <div className="certificate-heading"><div><small>{t.certs}</small><h3>{t.certificatesTitle}</h3></div><p>{t.certificatesIntro}</p></div>
-     <div className="certificate-grid">{t.certificates.map(cert=><article className="certificate-card glass" key={cert.id}>
-      <button type="button" className={"certificate-image certificate-sprite cert-pos-"+cert.image} onClick={()=>setSelectedCertificateIndex(cert.image)} aria-label={(rtl?"نمایش تصویر مدرک: ":"View certificate: ")+cert.name} title={rtl?"برای بزرگ‌نمایی کلیک کنید":"Click to enlarge"}/>
-      <div className="certificate-info"><small>{cert.issuer}</small><h4>{cert.name}</h4><p>{cert.detail}</p><button type="button" className="certificate-view" onClick={()=>setSelectedCertificateIndex(cert.image)}>{rtl?"مشاهده مدرک":"View certificate"} <ArrowUpRight size={13}/></button></div>
-     </article>)}</div>
-    </div>
    </section>
    <section className="section wrap reveal" id="contact"><div className="contact-panel glass"><small>{t.contactLabel}</small><h2>{t.contactTitle}<br/><em>{t.contactAccent}</em></h2><p>{t.contactText}</p><div className="contact-actions"><a className="btn primary" href="mailto:yaghoubi13.reza83@gmail.com"><Mail size={15}/>{t.email}<ArrowUpRight size={15}/></a><a className="btn secondary" href="https://t.me/Re_ygh" target="_blank" rel="noreferrer"><Send size={15}/>Telegram</a><a className="btn secondary" href="https://www.linkedin.com/in/reza-yaghoubi-81a761353/" target="_blank" rel="noreferrer"><Linkedin size={15}/>LinkedIn</a><a className="btn secondary" href="https://github.com/re-ygh" target="_blank" rel="noreferrer"><Github size={15}/>GitHub</a></div></div></section>
   </main>
   <footer className="wrap footer"><span>© {new Date().getFullYear()} Reza Yaghoubi</span><span>{t.footer}</span><a href="mailto:yaghoubi13.reza83@gmail.com">yaghoubi13.reza83@gmail.com</a></footer>
   {selectedProject&&<div className="modal-backdrop" onClick={()=>setSelected(null)}><div className="modal glass" dir={rtl?"rtl":"ltr"} onClick={e=>e.stopPropagation()}><button className="modal-close" onClick={()=>setSelected(null)}><X size={18}/></button><small>{rtl?"پروژه / مطالعه موردی":"PROJECT / CASE STUDY"}</small><h2>{selectedProject.name}</h2><p>{selectedProject.desc}</p><div className="tags">{selectedProject.stack.map(s=><span key={s}>{s}</span>)}</div><div className="modal-links">{selectedProjectLiveUrl&&<a className="btn primary" href={selectedProjectLiveUrl} target="_blank" rel="noreferrer">{t.live}<ArrowUpRight size={14}/></a>}<a className="btn secondary" href={selectedProject.repo} target="_blank" rel="noreferrer">{t.github}<Github size={14}/></a></div></div></div>}
-  {selectedCertificate&&<div className="modal-backdrop certificate-backdrop" onClick={()=>setSelectedCertificateIndex(null)}><div className="modal glass certificate-modal" dir={rtl?"rtl":"ltr"} onClick={e=>e.stopPropagation()}><button className="modal-close" onClick={()=>setSelectedCertificateIndex(null)} aria-label={rtl?"بستن":"Close"}><X size={18}/></button><small>{rtl?"گواهی / مدرک":"CERTIFICATE"}</small><h2>{selectedCertificate.name}</h2><p>{selectedCertificate.issuer} · {selectedCertificate.detail}</p><div className={"certificate-image-large certificate-sprite cert-pos-"+selectedCertificate.image} role="img" aria-label={selectedCertificate.name}/></div></div>}
  </div>;
 }
