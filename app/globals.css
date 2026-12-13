@@ -170,7 +170,8 @@ body{font-family:var(--font-latin),sans-serif}
 .site.rtl .section-heading h2,.site.rtl .contact-panel h2{font-size:clamp(29px,3.65vw,40px);line-height:1.65;letter-spacing:0}
 .site.rtl .project-info h3,.site.rtl .job-content h3,.site.rtl .skill-card h3,.site.rtl .education-card h3{font-size:19px;line-height:1.7}
 .site.rtl .lead,.site.rtl .body-copy,.site.rtl .section-heading>p,.site.rtl .project-info>p,.site.rtl .job-content p,.site.rtl .contact-panel>p{font-size:15px;line-height:2.1}
-.site.rtl .brand,.site.rtl .nav-links,.site.rtl .lang-btn,.site.rtl .icon-btn{font-family:var(--font-vazirmatn-variable),sans-serif}
+.site.rtl .nav-links{font-family:var(--font-vazirmatn-variable),sans-serif}
+.site.rtl .brand,.site.rtl .lang-btn,.site.rtl .icon-btn{font-family:"Space Grotesk",sans-serif}
 .site.rtl .brand{font-size:12px;letter-spacing:0}
 .site.rtl .nav-links a{font-size:12px}
 .site,.site .glass,.site .section,.site .project-card,.site .contact-panel,.site .icon-btn,.site .lang-btn{transition:background-color .72s cubic-bezier(.2,.75,.2,1),color .72s cubic-bezier(.2,.75,.2,1),border-color .72s cubic-bezier(.2,.75,.2,1),box-shadow .72s cubic-bezier(.2,.75,.2,1)}
