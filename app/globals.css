@@ -34,7 +34,7 @@ a{color:inherit;text-decoration:none}
 .btn.secondary{background:#ffffff09;border:1px solid #ffffff25;color:#eee}
 .hero-stats{display:flex;gap:26px;flex-wrap:wrap;margin-top:42px;padding-top:20px;border-top:1px solid var(--line)}
 .hero-stats div{display:flex;flex-direction:column;gap:5px}.hero-stats b{font-size:11px}.hero-stats span{font-size:10px;color:var(--muted)}
-.scroll-hint{display:flex;align-items:center;gap:10px;margin-top:37px;font-size:9px;letter-spacing:1px;color:#999ca8}.scroll-hint span{height:1px;width:28px;background:var(--orange)}
+
 .hero-art{height:460px;position:relative;display:grid;place-items:center;perspective:900px}
 .orbit{position:absolute;width:360px;height:360px;border:1px solid #ffffff19;border-radius:50%;transform:rotateX(65deg) rotate(-25deg);box-shadow:0 0 30px #ff8c3b0a}.orbit-two{width:285px;height:285px;transform:rotateX(70deg) rotate(37deg);border-color:#ffb87835}
 .glass-sphere{width:205px;height:205px;border-radius:50%;position:relative;background:radial-gradient(circle at 30% 23%,#fff5dd 0%,#ffc18a 8%,#f57d43 24%,#87483f 45%,#25283a 74%);box-shadow:inset -25px -22px 55px #080b15,inset 10px 9px 30px #fff7,0 0 70px #ff813e5c,0 0 135px #ff813e24;animation:sphere 7s ease-in-out infinite}
@@ -93,7 +93,7 @@ a{color:inherit;text-decoration:none}
 .modal{width:min(510px,100%);border-radius:20px;padding:30px}.modal-close{float:inline-end;background:#ffffff0d;border:1px solid var(--line);color:inherit;border-radius:9px;padding:7px}.modal>small{font-size:9px;color:var(--orange);letter-spacing:1.4px}.modal h2{font-size:28px;margin:17px 0 10px}.modal>p{font-size:12px;color:#b1b3bd;line-height:1.9}.modal-links{display:flex;gap:9px;margin-top:22px;flex-wrap:wrap}
 .rtl .hero h1,.rtl .section-heading h2,.rtl .contact-panel h2{letter-spacing:-1.5px;line-height:1.3}.rtl .eyebrow,.rtl .section-heading small,.rtl .contact-panel>small{letter-spacing:0}.rtl .ticker span{letter-spacing:0}
 .light .lead,.light .body-copy,.light .job-content p,.light .section-heading>p,.light .project-info>p,.light .contact-panel>p{color:#5c6270}
-.light .nav-links a,.light .btn.secondary{color:#343948}.light .hero-stats span,.light .scroll-hint{color:#686d7b}.light .experience-card,.light .stat-card,.light .skill-card,.light .education-card{background:var(--glass);border-color:#ffffffb8}.light .tags span,.light .skill-card label{color:#4d5361;border-color:#bfc4d0}.light .project-links{border-color:#c8cbd3}.light .project-links button,.light .project-links a{color:#9b4d20}.light .footer{color:#686d7b}.light .modal{color:#242936}.light .modal>p{color:#555b69}.light .modal-close{color:#242936}
+.light .nav-links a,.light .btn.secondary{color:#343948}.light .hero-stats span{color:#686d7b}.light .experience-card,.light .stat-card,.light .skill-card,.light .education-card{background:var(--glass);border-color:#ffffffb8}.light .tags span,.light .skill-card label{color:#4d5361;border-color:#bfc4d0}.light .project-links{border-color:#c8cbd3}.light .project-links button,.light .project-links a{color:#9b4d20}.light .footer{color:#686d7b}.light .modal{color:#242936}.light .modal>p{color:#555b69}.light .modal-close{color:#242936}
 .rtl .job-index{padding-top:3px}
 @keyframes float{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-15px) rotate(1deg)}}
 @keyframes sphere{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-13px) scale(1.025)}}
@@ -185,7 +185,7 @@ body{font-family:var(--font-latin),sans-serif}
 .site.light .lang-btn,.site.light .icon-btn{background:rgba(250,248,242,.55);border-color:rgba(87,79,66,.17);color:#393a35}
 .site.light .lead,.site.light .body-copy,.site.light .section-heading>p,.site.light .project-info>p,.site.light .job-content p,.site.light .contact-panel>p{color:#55574f}
 .site.light .hero-stats b,.site.light .job-content h3,.site.light .job-content>b,.site.light .project-info h3,.site.light .skill-card h3,.site.light .education-card h3{color:#30312d}
-.site.light .hero-stats span,.site.light .scroll-hint,.site.light .stat-card span{color:#6a6a62}
+.site.light .hero-stats span,.site.light .stat-card span{color:#6a6a62}
 .site.light .ticker{background:rgba(238,235,226,.36);border-color:rgba(75,69,59,.12)}
 .site.light .ticker span{color:#5d5d56}
 .site.light .btn.secondary{background:rgba(244,241,232,.64);border-color:rgba(80,74,62,.19);color:#393a35}
