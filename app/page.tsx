@@ -174,6 +174,23 @@ export default function Home(){
  const onRopeClick=(event:ReactMouseEvent<HTMLButtonElement>)=>{if(event.detail===0)toggleTheme()};
  useEffect(()=>()=>{if(ropeSpringFrame.current!==null)cancelAnimationFrame(ropeSpringFrame.current)},[]);
  useEffect(()=>{
+ useEffect(()=>{
+  const badge=document.querySelector<HTMLElement>(".availability-badge");
+  if(!badge||!window.matchMedia("(pointer: fine)").matches||window.matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+  let near=false,lastPeck=0;
+  const onMove=(event:MouseEvent)=>{
+   const rect=badge.getBoundingClientRect();
+   const distance=Math.hypot(event.clientX-(rect.left+rect.width/2),event.clientY-(rect.top+rect.height/2));
+   if(distance<132&&!near&&performance.now()-lastPeck>850){
+    near=true;lastPeck=performance.now();
+    badge.classList.remove("bird-peck");void badge.offsetWidth;badge.classList.add("bird-peck");
+   }else if(distance>166)near=false;
+  };
+  const onAnimationEnd=(event:AnimationEvent)=>{if((event.target as HTMLElement).classList.contains("availability-bird"))badge.classList.remove("bird-peck")};
+  window.addEventListener("mousemove",onMove,{passive:true});
+  badge.addEventListener("animationend",onAnimationEnd);
+  return()=>{window.removeEventListener("mousemove",onMove);badge.removeEventListener("animationend",onAnimationEnd)};
+ },[]);
   const els=document.querySelectorAll(".reveal");
   const io=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add("shown");io.unobserve(e.target)}}),{threshold:.1});
   els.forEach(e=>io.observe(e));return()=>io.disconnect();
