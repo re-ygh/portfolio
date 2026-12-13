@@ -7,7 +7,7 @@ Bilingual (English/Persian) personal engineering portfolio built with Next.js, T
 - Responsive layout and accessible reduced-motion fallback.
 - Hero planet and floating glass callouts respond to the same proximity-based magnetic interaction as the buttons.
 - Animated horizontal orbital rings and a rotating 3D-projected city-light field, with contrast tuned for dark and warm light themes.
-- Floating hero callouts can be dragged anywhere in the viewport, including while scrolling, then ease back to their live home position.
+- Floating hero callouts can be dragged anywhere in the viewport, including while scrolling, then ease back to their live home position over 1.45–2.9 seconds depending on distance (instant for reduced motion).
 - Sticky navigation with the theme pull-cord anchored to the same header across desktop, tablet, and mobile.
 - Slowly rotating hero sphere with a moving specular highlight and subtle surface refraction.
 - Refined, restrained glass surfaces, ambient lighting, floating 3D hero artwork, and reveal-on-scroll sections.

@@ -140,6 +140,7 @@ export default function Home(){
   };
   const resetControls=()=>{
    controls.forEach(control=>{
+    if(control.classList.contains("chip-in-flight"))return;
     control.style.setProperty("--mag-x","0px");
     control.style.setProperty("--mag-y","0px");
     control.classList.remove("magnetic-active");

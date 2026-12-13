@@ -49,14 +49,15 @@ function cityLights(canvas: HTMLCanvasElement) {
    const twinkle=.85+.15*Math.sin(elapsed*.0012+city.phase);
    // Warm edge and luminous core retain contrast on the bright copper face as well.
    const a=fade*city.glow*twinkle;
+   const copperFace=1-Math.min(1,Math.max(0,(px/width-.18)*1.55+(py/height-.12)*.8));
    const size=city.size*Math.sqrt(Math.max(.18,z))*(width/218);
-   ctx.globalAlpha=a*.52;
+   ctx.globalAlpha=a*(.44+copperFace*.28);
    ctx.fillStyle="#71361e";
    ctx.beginPath();ctx.arc(px,py,size+ .75,0,Math.PI*2);ctx.fill();
    ctx.globalAlpha=a*.32;
    ctx.fillStyle="#ff9b44";
    ctx.beginPath();ctx.arc(px,py,size*2.4,0,Math.PI*2);ctx.fill();
-   ctx.globalAlpha=Math.min(1,a*1.35);
+   ctx.globalAlpha=Math.min(1,a*1.48);
    ctx.fillStyle=city.size>.95?"#fff8db":"#ffe0a0";
    ctx.beginPath();ctx.arc(px,py,Math.max(.34,size),0,Math.PI*2);ctx.fill();
   }
@@ -96,7 +97,8 @@ function draggableChips(root: HTMLElement) {
  function down(e:PointerEvent){
   if(e.pointerType!=="mouse"||e.button!==0||!e.isPrimary)return;
   const source=(e.target as Element).closest<HTMLElement>(".hero-art .floating-chip");
-  if(!source||flight)return;
+  if(!source)return;
+  if(flight){if(!flight.returning)return;clear()}
   e.preventDefault();
   const box=source.getBoundingClientRect();
   const ghost=source.cloneNode(true) as HTMLElement;
@@ -118,10 +120,11 @@ function draggableChips(root: HTMLElement) {
   source.classList.add("chip-in-flight");
   source.style.setProperty("--mag-x","0px");source.style.setProperty("--mag-y","0px");
   source.classList.remove("magnetic-active");
-  source.setPointerCapture(e.pointerId);
+  try{source.setPointerCapture(e.pointerId)}catch{/* Window-level handlers still track the drag. */}
  }
  function move(e:PointerEvent){
   const f=flight;if(!f||f.returning||f.pointer!==e.pointerId)return;
+  if(!(e.buttons&1)){returnHome();return}
   place(f,e.clientX-f.dx,e.clientY-f.dy);
  }
  function returnHome(){
@@ -131,7 +134,7 @@ function draggableChips(root: HTMLElement) {
   if(reduced.matches){clear();return}
   const startX=f.x,startY=f.y,start=performance.now();
   const box=f.source.getBoundingClientRect();
-  const duration=Math.min(2100,Math.max(1150,900+Math.hypot(box.left-startX,box.top-startY)*.5));
+  const duration=Math.min(2900,Math.max(1450,1200+Math.hypot(box.left-startX,box.top-startY)*.65));
   const animate=(now:number)=>{
    if(flight!==f)return;
    const t=Math.min(1,(now-start)/duration);
