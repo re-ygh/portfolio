@@ -34,7 +34,6 @@ Bilingual (English/Persian) personal engineering portfolio built with Next.js, T
 ## Featured work
 - [UniApp](https://myuniapp.ir) — [source](https://github.com/re-ygh/UniApp)
 - [MineWear](https://minewear.ir) — [source](https://github.com/re-ygh/mine-wear-src)
-- [SafariiStore](https://github.com/re-ygh/SafariiStore)
 - [Amazon Shopping Project](https://github.com/re-ygh/javascript-amazon-project)
 - [Movie App](https://github.com/re-ygh/Movie-App-withREACT)
 - [Mobyar](https://github.com/re-ygh/mobyar)
@@ -43,10 +42,16 @@ Bilingual (English/Persian) personal engineering portfolio built with Next.js, T
 - [RL Workflow Scheduling](https://github.com/re-ygh/rl-workflow-scheduling-challenge)
 - [Low-Light Image Enhancement](https://github.com/re-ygh/low-light-image-enhancement)
 - [ALFS Scheduler](https://github.com/re-ygh/Anushiravan_Level_Fair_Scheduler)
-- [Smart Campus Platform](https://github.com/re-ygh/smart-campus-platform)
+- [Smart Campus Platform](https://github.com/Shalasinc/Smart-Campus-Platform)
 - [Chess Crusader](https://github.com/re-ygh/chess-crusader)
 - [Twitter-like Client / Server](https://github.com/re-ygh/twitter)
-
+- [Minesweeper](https://github.com/re-ygh/minesweeper)
+- [TreasureHunt](https://github.com/re-ygh/TreasureHunt)
+- [YouTube UI Recreation](https://github.com/re-ygh/youtube)
+- [Connect Four Against AI](https://github.com/re-ygh/ConnectFour-Against-AI)
+- [Intelligent Transportation System](https://github.com/re-ygh/IntelegentTransprtationSystem)
+- [Bank Account Management](https://github.com/re-ygh/BankAccountManagement)
+- [Event Management](https://github.com/re-ygh/event-management)
 ## Local development
 ```bash
 npm install
