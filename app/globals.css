@@ -136,3 +136,5 @@ body{font-family:var(--font-latin),sans-serif}
 .light .rope-label{background:rgba(255,255,255,.8);color:#76542e;border-color:#cdbb9b}
 .rope-control.dragging .rope-handle{transition:none}
 @media(max-width:650px){.rope-control{top:62px;right:9px;transform:scale(.82);transform-origin:top right}.rope-label{right:48px;top:51px}.site .hero h1{font-size:clamp(44px,11vw,62px);line-height:1.2}.rtl .hero h1{font-size:clamp(39px,9.5vw,54px);line-height:1.65}.site .section-heading h2,.site .contact-panel h2{font-size:clamp(30px,8vw,39px)}.rtl .section-heading h2,.rtl .contact-panel h2{font-size:clamp(28px,7.5vw,37px);line-height:1.7}.site .lead,.site .body-copy,.site .section-heading>p,.site .project-info>p,.site .job-content p,.site .contact-panel>p{font-size:14px}.rtl .lead,.rtl .body-copy,.rtl .section-heading>p,.rtl .project-info>p,.rtl .job-content p,.rtl .contact-panel>p{font-size:14px;line-height:2.1}.site .project-info h3,.site .job-content h3,.site .skill-card h3,.site .education-card h3{font-size:18px}}
+
+@media(max-width:900px){.rope-control{top:62px;right:9px;transform:scale(.82);transform-origin:top right}}
