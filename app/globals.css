@@ -420,58 +420,6 @@ body{font-family:var(--font-latin),sans-serif}
  overflow:hidden;
  transform-style:preserve-3d;
 }
-.site .planet-surface{
- position:absolute;inset:0;z-index:1;
- border-radius:50%;pointer-events:none;
- opacity:.62;mix-blend-mode:screen;
- background:
-  repeating-linear-gradient(90deg,transparent 0 25px,rgba(255,239,210,.12) 26px,rgba(255,239,210,.025) 29px,transparent 33px 52px),
-  linear-gradient(90deg,rgba(255,255,255,.02),rgba(255,190,130,.16) 48%,rgba(17,26,43,.12));
- background-size:220% 100%,100% 100%;
- background-position:0 0,0 0;
- animation:planet-longitude 12s linear infinite;
- -webkit-mask-image:radial-gradient(ellipse at center,#000 43%,rgba(0,0,0,.82) 63%,transparent 78%);
- mask-image:radial-gradient(ellipse at center,#000 43%,rgba(0,0,0,.82) 63%,transparent 78%);
-}
-.site .planet-surface:before{
- content:"";position:absolute;inset:-4%;
- background:
-  radial-gradient(ellipse 19% 13% at 18% 32%,rgba(255,222,183,.24) 0 52%,transparent 57%),
-  radial-gradient(ellipse 14% 24% at 40% 63%,rgba(20,34,53,.28) 0 53%,transparent 58%),
-  radial-gradient(ellipse 20% 12% at 70% 39%,rgba(255,206,157,.20) 0 51%,transparent 57%),
-  radial-gradient(ellipse 12% 20% at 88% 66%,rgba(24,35,54,.30) 0 52%,transparent 59%);
- background-size:200% 100%;
- background-position:0 0;
- filter:blur(5px);
- opacity:.82;
- animation:planet-landmasses 21s linear infinite;
-}
-.site .planet-equator{
- position:absolute;z-index:2;left:-13%;top:35%;
- width:126%;height:34%;
- border-radius:50%;
- border-top:1px solid rgba(255,238,210,.42);
- border-bottom:1px solid rgba(255,167,104,.34);
- transform:rotateX(68deg);
- box-shadow:0 0 9px rgba(255,192,137,.12);
- pointer-events:none;
- animation:planet-equator-turn 8.5s linear infinite;
-}
-.site .planet-equator span{
- position:absolute;left:50%;top:-3px;width:24%;height:2px;
- border-radius:50%;
- transform:translateX(-50%);
- background:linear-gradient(90deg,transparent,rgba(255,247,224,.95),rgba(255,173,111,.72),transparent);
- box-shadow:0 0 9px rgba(255,205,155,.8);
- animation:equator-glint 4.5s ease-in-out infinite alternate;
-}
-.site .planet-spark{
- position:absolute;z-index:3;width:4px;height:4px;border-radius:50%;
- background:#fff1d5;box-shadow:0 0 7px 2px rgba(255,217,170,.72),0 0 18px rgba(255,145,85,.35);
- pointer-events:none;
-}
-.site .spark-one{top:27%;left:23%;animation:planet-twinkle 3.8s ease-in-out infinite}
-.site .spark-two{top:66%;right:24%;width:3px;height:3px;animation:planet-twinkle 5.2s ease-in-out -2s infinite}
 .site .sphere-shine{z-index:4;pointer-events:none}
 .site .glass-sphere:after{
  opacity:.45;
@@ -480,12 +428,7 @@ body{font-family:var(--font-latin),sans-serif}
  animation:planet-sheen 8s ease-in-out infinite;
  filter:blur(5px);
 }
-@keyframes planet-longitude{from{background-position:0 0,0 0}to{background-position:220% 0,0 0}}
-@keyframes planet-landmasses{from{background-position:0 0}to{background-position:200% 0}}
-@keyframes planet-equator-turn{from{transform:rotateX(68deg) rotateZ(0deg)}to{transform:rotateX(68deg) rotateZ(360deg)}}
-@keyframes equator-glint{from{left:17%;opacity:.25}to{left:82%;opacity:1}}
 @keyframes planet-sheen{0%,100%{background-position:180% 0;opacity:.16}50%{background-position:-30% 0;opacity:.58}}
-@keyframes planet-twinkle{0%,100%{opacity:.25;transform:scale(.7)}50%{opacity:1;transform:scale(1.5)}}
 /* Light mode receives darker orbit strokes and warm satellite highlights */
 .site.light .orbit{
  border-color:rgba(113,83,58,.40);
@@ -500,17 +443,9 @@ body{font-family:var(--font-latin),sans-serif}
  background:radial-gradient(circle at 32% 28%,#fff9e9,#c58b58 60%,#8e603c);
  box-shadow:0 0 8px 2px rgba(164,111,67,.52),0 0 22px rgba(175,116,69,.25);
 }
-.site.light .planet-surface{opacity:.38;mix-blend-mode:multiply}
-.site.light .planet-equator{
- border-top-color:rgba(110,77,51,.48);
- border-bottom-color:rgba(164,105,66,.38);
- box-shadow:0 0 9px rgba(147,94,57,.18);
-}
-.site.light .planet-equator span{background:linear-gradient(90deg,transparent,#fff8e9,#b77a50,transparent);box-shadow:0 0 9px rgba(158,101,62,.48)}
-.site.light .planet-spark{background:#a56c42;box-shadow:0 0 7px 2px rgba(181,126,77,.5),0 0 18px rgba(181,126,77,.25)}
 /* Respect reduced-motion preferences without freezing the visual at an awkward state. */
 @media(prefers-reduced-motion:reduce){
- .site .orbit-one,.site .orbit-two,.site .planet-surface,.site .planet-surface:before,.site .planet-equator,.site .planet-equator span,.site .planet-spark,.site .glass-sphere:after{animation:none!important}
+ .site .orbit-one,.site .orbit-two,.site .glass-sphere:after{animation:none!important}
 }
 
 @media(max-width:650px){
@@ -519,3 +454,16 @@ body{font-family:var(--font-latin),sans-serif}
  .site .orbit-one .orbit-satellite{transform:translate(-50%,-50%) translateX(136px)}
  .site .orbit-two .orbit-satellite{transform:translate(-50%,-50%) translateX(108px)}
 }
+
+/* City-light globe and viewport-level floating card drag. */
+.site .planet-city-lights{position:absolute;inset:0;width:100%;height:100%;z-index:5;border-radius:50%;pointer-events:none}
+.site .floating-chip{cursor:grab;user-select:none;-webkit-user-select:none}
+.site .floating-chip.chip-in-flight{opacity:0!important;pointer-events:none;transition:none!important}
+.hero-drag-ghost{
+ position:fixed!important;top:0!important;left:0!important;right:auto!important;bottom:auto!important;
+ margin:0!important;min-width:0!important;max-width:none!important;box-sizing:border-box;
+ z-index:1000!important;animation:none!important;transition:none!important;translate:none!important;
+ pointer-events:none!important;user-select:none;will-change:transform;
+}
+.site.light .floating-chip small{color:#68665f}
+@media(max-width:650px){.site .glass-sphere{width:clamp(148px,48vw,218px);height:clamp(148px,48vw,218px)}}
