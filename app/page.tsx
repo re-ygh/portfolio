@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState, type PointerEvent as ReactPointerEvent, type MouseEvent as ReactMouseEvent } from "react";
+import { flushSync } from "react-dom";
 import { ArrowDown, ArrowUpRight, Github, Linkedin, Mail, Menu, Moon, Sun, X, Send, Globe2, Code2, Sparkles, ExternalLink, GraduationCap, BriefcaseBusiness, Terminal, Layers3 } from "lucide-react";
 
 type Lang = "en" | "fa";
@@ -77,10 +78,41 @@ export default function Home(){
  useEffect(()=>{document.documentElement.lang=lang;document.documentElement.dir=rtl?"rtl":"ltr"},[lang,rtl]);
  useEffect(()=>{const saved=window.localStorage.getItem("portfolio-theme");if(saved==="light")setTheme("light")},[]);
  useEffect(()=>{window.localStorage.setItem("portfolio-theme",theme)},[theme]);
- const toggleTheme=()=>setTheme(current=>current==="dark"?"light":"dark");
+ const toggleTheme=()=>{
+  const nextTheme=theme==="dark"?"light":"dark";
+  const handle=document.querySelector<HTMLElement>(".rope-handle");
+  const bounds=handle?.getBoundingClientRect();
+  const originX=bounds?bounds.left+bounds.width/2:window.innerWidth-38;
+  const originY=bounds?bounds.top+bounds.height/2:110;
+  document.documentElement.style.setProperty("--theme-origin-x",originX+"px");
+  document.documentElement.style.setProperty("--theme-origin-y",originY+"px");
+  const transitionDocument=document as Document & {startViewTransition?: (callback:()=>void)=>{finished:Promise<void>}};
+  if(typeof transitionDocument.startViewTransition==="function"){
+   const transition=transitionDocument.startViewTransition(()=>flushSync(()=>setTheme(nextTheme)));
+   void transition.finished.catch(()=>undefined);
+  }else setTheme(nextTheme);
+ };
  const onRopePointerDown=(event:ReactPointerEvent<HTMLButtonElement>)=>{event.preventDefault();ropeDraggingRef.current=true;ropeTriggered.current=false;setRopeDragging(true);ropeStart.current={x:event.clientX,y:event.clientY,pull:ropePull};event.currentTarget.setPointerCapture(event.pointerId)};
- const onRopePointerMove=(event:ReactPointerEvent<HTMLButtonElement>)=>{if(!ropeDraggingRef.current)return;const pull=Math.max(0,Math.min(138,ropeStart.current.pull+event.clientY-ropeStart.current.y));const offset=Math.max(-24,Math.min(24,(event.clientX-ropeStart.current.x)*.45));setRopePull(pull);setRopeOffset(offset);if(pull>=76&&!ropeTriggered.current){ropeTriggered.current=true;toggleTheme()}};
- const finishRopeDrag=()=>{ropeDraggingRef.current=false;setRopeDragging(false);setRopePull(0);setRopeOffset(0)};
+ const onRopePointerMove=(event:ReactPointerEvent<HTMLButtonElement>)=>{
+  if(!ropeDraggingRef.current)return;
+  const pull=Math.max(0,Math.min(150,ropeStart.current.pull+event.clientY-ropeStart.current.y));
+  const offset=Math.max(-38,Math.min(38,(event.clientX-ropeStart.current.x)*.58));
+  setRopePull(pull);setRopeOffset(offset);
+  if(pull>=78&&!ropeTriggered.current){ropeTriggered.current=true;toggleTheme()}
+ };
+ const finishRopeDrag=()=>{
+  if(!ropeDraggingRef.current)return;
+  ropeDraggingRef.current=false;setRopeDragging(false);
+  let pull=ropePull,offset=ropeOffset,pullVelocity=0,offsetVelocity=0,last=performance.now();
+  const springHome=(now:number)=>{
+   const dt=Math.min((now-last)/1000,.032);last=now;
+   pullVelocity+=(-118*pull-17*pullVelocity)*dt;pull+=pullVelocity*dt;
+   offsetVelocity+=(-150*offset-19*offsetVelocity)*dt;offset+=offsetVelocity*dt;
+   if(Math.abs(pull)<.45&&Math.abs(pullVelocity)<.9&&Math.abs(offset)<.45&&Math.abs(offsetVelocity)<.9){setRopePull(0);setRopeOffset(0);return}
+   setRopePull(Math.max(0,pull));setRopeOffset(offset);requestAnimationFrame(springHome);
+  };
+  requestAnimationFrame(springHome);
+ };
  const onRopeClick=(event:ReactMouseEvent<HTMLButtonElement>)=>{if(event.detail===0)toggleTheme()};
  useEffect(()=>{
   const els=document.querySelectorAll(".reveal");
@@ -94,20 +126,21 @@ export default function Home(){
  const navIds=["about","experience","projects","skills","education","contact"];
  return <div className={`site ${theme} ${rtl?"rtl":"ltr"}`} dir={rtl?"rtl":"ltr"}>
   <div className="ambient"><i/><i/><i/></div><div className="grain"/>
-  <header className="navbar glass">
+  <header className="navbar">
    <a className="brand" href="#home"><span className="brand-icon">R.</span><span>REZA YAGHOUBI</span></a>
    <nav className={menu?"nav-links open":"nav-links"}>{t.nav.map((n,i)=><a key={n} href={`#${navIds[i]}`} onClick={()=>setMenu(false)}>{n}</a>)}</nav>
    <div className="nav-actions"><button className="lang-btn" onClick={()=>setLang(rtl?"en":"fa")}>{t.language}</button><button className="icon-btn mobile-menu" onClick={()=>setMenu(!menu)} aria-label="Menu">{menu?<X size={17}/>:<Menu size={17}/>}</button></div>
   </header>
   <div className={"rope-control"+(ropeDragging?" dragging":"")} aria-label="Theme switch rope">
-   <svg className="rope-svg" viewBox="0 0 100 250" aria-hidden="true">
-    <defs><linearGradient id="rope-metal" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stopColor="#6d6255"/><stop offset=".45" stopColor="#f1d6a9"/><stop offset="1" stopColor="#8b7558"/></linearGradient></defs>
-    <path d={"M50 0 C50 27 "+(50+ropeOffset*.08)+" 49 "+(50+ropeOffset*.28)+" 68 S "+(50+ropeOffset*.72)+" "+(88+ropePull*.65)+" "+(50+ropeOffset)+" "+(105+ropePull)} fill="none" stroke="rgba(0,0,0,.38)" strokeWidth="5" strokeLinecap="round"/>
-    <path d={"M50 0 C50 27 "+(50+ropeOffset*.08)+" 49 "+(50+ropeOffset*.28)+" 68 S "+(50+ropeOffset*.72)+" "+(88+ropePull*.65)+" "+(50+ropeOffset)+" "+(105+ropePull)} fill="none" stroke="url(#rope-metal)" strokeWidth="2.2" strokeLinecap="round"/>
-    <circle cx={50+ropeOffset} cy={105+ropePull} r="3.3" fill="#f5d7a6"/>
+   <svg className="rope-svg" viewBox="0 0 100 270" aria-hidden="true">
+    <defs><linearGradient id="rope-metal" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stopColor="#76634d"/><stop offset=".48" stopColor="#f4d9a8"/><stop offset="1" stopColor="#9b7950"/></linearGradient></defs>
+    <path d={"M50 3 C50 25 "+(50+ropeOffset*.06)+" 45 "+(50+ropeOffset*.18)+" 65 C"+(50+ropeOffset*.32)+" "+(78+ropePull*.2)+" "+(50+ropeOffset*.78)+" "+(92+ropePull*.72)+" "+(50+ropeOffset)+" "+(105+ropePull)} fill="none" stroke="rgba(0,0,0,.42)" strokeWidth="5" strokeLinecap="round"/>
+    <path d={"M50 3 C50 25 "+(50+ropeOffset*.06)+" 45 "+(50+ropeOffset*.18)+" 65 C"+(50+ropeOffset*.32)+" "+(78+ropePull*.2)+" "+(50+ropeOffset*.78)+" "+(92+ropePull*.72)+" "+(50+ropeOffset)+" "+(105+ropePull)} fill="none" stroke="url(#rope-metal)" strokeWidth="2.5" strokeLinecap="round"/>
+    <circle cx="50" cy="3" r="4" fill="#b79b72" stroke="#f4d9a8" strokeWidth="1"/>
+    <circle cx={50+ropeOffset} cy={105+ropePull} r="3.5" fill="#f5d7a6"/>
    </svg>
    <button className="rope-handle" style={{top:(105+ropePull)+"px",left:"calc(50% + "+ropeOffset+"px)"}} onPointerDown={onRopePointerDown} onPointerMove={onRopePointerMove} onPointerUp={finishRopeDrag} onPointerCancel={finishRopeDrag} onClick={onRopeClick} aria-label={theme==="dark"?"Pull down to switch to light mode":"Pull down to switch to dark mode"} title={theme==="dark"?"Pull for Light Mode":"Pull for Dark Mode"}>
-    <span className="rope-handle-core">{theme==="dark"?<Sun size={13}/>:<Moon size={13}/>}</span>
+    <span className="rope-handle-core" key={theme}>{theme==="dark"?<Sun size={15} strokeWidth={1.8}/>:<Moon size={15} strokeWidth={1.8}/>}</span>
    </button>
    <span className="rope-label">{theme==="dark"?"PULL FOR LIGHT":"PULL FOR DARK"}</span>
   </div>
