@@ -68,3 +68,8 @@ Project descriptions are based on the owner's supplied master CV and repository 
 - Telegram: https://t.me/Re_ygh
 - LinkedIn: https://www.linkedin.com/in/reza-yaghoubi-81a761353
 - GitHub: https://github.com/re-ygh
+
+## Portfolio content notes
+- Featured projects focus on UniApp, MineWear, Amazon Shopping, Movie App, and Mobyar. SafariiStore is represented as a smaller freelance experience rather than a featured project.
+- Experience includes Teaching Assistant work in Artificial Intelligence and Operating Systems at the University of Guilan.
+- Academic work includes Minesweeper, TreasureHunt, YouTube UI Recreation, Connect Four Against AI, Intelligent Transportation System, Bank Account Management, Event Management, and the team Smart Campus Platform. The Smart Campus entry links to the shared Shalasinc repository and describes Reza's API Gateway and Authentication Service contribution.

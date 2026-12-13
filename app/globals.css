@@ -692,3 +692,15 @@ body{font-family:var(--font-latin),sans-serif}
 }
 .site.light .project-gallery-placeholder>small{color:#77736a}
 .site.light .project-gallery-placeholder .window-blocks i{background:#fffdf8;border-color:#ded9ce}
+
+/* Keep the small SafariiStore freelance task visible without competing with core roles. */
+.site .experience-card-minor{
+ min-height:126px;padding:15px 17px;opacity:.78;
+ background:rgba(255,255,255,.018);
+ border-style:dashed;border-color:rgba(255,255,255,.10);
+}
+.site .experience-card-minor .job-content h3{font-size:16px;margin:6px 0 3px}
+.site .experience-card-minor .job-content p{font-size:12px;line-height:1.75}
+.site.light .experience-card-minor{
+ background:rgba(247,244,235,.30);border-color:rgba(92,84,69,.16);
+}
