@@ -526,3 +526,26 @@ body{font-family:var(--font-latin),sans-serif}
  .site .academic-card>p{min-height:0}
  .site .academic-heading h3{font-size:22px}
 }
+
+
+/* Make the pointer-following ambient glow clearly visible on the light palette. */
+.site.light:before{
+ background:
+  radial-gradient(590px circle at var(--mx) var(--my),
+   rgba(213,126,78,.27) 0%,
+   rgba(213,126,78,.16) 24%,
+   rgba(213,126,78,.065) 46%,
+   transparent 72%),
+  radial-gradient(390px circle at calc(var(--mx) + 92px) calc(var(--my) - 58px),
+   rgba(113,143,197,.19) 0%,
+   rgba(145,163,203,.085) 42%,
+   transparent 72%),
+  radial-gradient(ellipse at 78% 10%,rgba(222,174,144,.34),transparent 38%),
+  radial-gradient(ellipse at 6% 45%,rgba(139,160,200,.28),transparent 36%),
+  #e9ebf1;
+ filter:saturate(1.13);
+ transition:background .18s ease-out;
+}
+@media(prefers-reduced-motion:reduce){
+ .site.light:before{transition:none}
+}
