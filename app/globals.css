@@ -672,3 +672,23 @@ body{font-family:var(--font-latin),sans-serif}
 @media(prefers-reduced-motion:reduce){
  .site .gallery-enter-left,.site .gallery-enter-right,.site .gallery-exit-left,.site .gallery-exit-right{animation-duration:.01ms}
 }
+
+/* Placeholder browser states use the same gallery shell until project images arrive. */
+.site .project-gallery-placeholder{
+ position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;
+ padding:20px 17px;background:
+ radial-gradient(ellipse at 82% 15%,rgba(222,155,105,.18),transparent 45%),
+ linear-gradient(135deg,#f4f2ec,#e9e7e0);
+ color:#30312d;
+}
+.site .project-gallery-placeholder>b{font-size:17px;line-height:1.25;letter-spacing:-.4px;max-width:85%}
+.site .project-gallery-placeholder>small{font-size:8px;color:#777970;margin-top:7px}
+.site .project-gallery-placeholder .window-blocks{margin-top:18px}
+.site .project-gallery-placeholder .window-blocks i{height:38px;background:#fff;border-color:#e1ded5}
+.site .gallery-arrow:disabled{opacity:.3;cursor:default;transform:none;box-shadow:none}
+.site.light .project-gallery-placeholder{
+ background:radial-gradient(ellipse at 82% 15%,rgba(202,139,92,.14),transparent 45%),linear-gradient(135deg,#f7f4ed,#ebe7de);
+ color:#34332e;
+}
+.site.light .project-gallery-placeholder>small{color:#77736a}
+.site.light .project-gallery-placeholder .window-blocks i{background:#fffdf8;border-color:#ded9ce}

@@ -283,20 +283,25 @@ export default function Home(){
      const galleryState=galleryStates[p.id]??{index:0,from:null,direction:"left" as const};
      const galleryPosition=(index:number)=>((gallery&&gallery.count>1?(index/(gallery.count-1))*100:0)+"% center");
      return <article className={"project-card glass "+(p.visual||"")} key={p.id}>
-      <div className={"project-art art-"+p.id+(gallery?" has-gallery":"")}>
+      <div className={"project-art art-"+p.id+" has-gallery"+(gallery?" has-screenshots":"")}>
        <div className="art-grid"/>
-       <div className={"art-window"+(gallery?" has-gallery-window":"")}>
-        <div className="window-bar"><i/><i/><i/><span>{p.name}</span>{gallery&&<small>{String(galleryState.index+1).padStart(2,"0")} / {String(gallery.count).padStart(2,"0")}</small>}</div>
-        <div className={"window-content"+(gallery?" has-gallery-content":"")}>
-         {gallery?<div className="project-gallery-viewport">
-          {galleryState.from!==null&&<div className={"project-gallery-slide gallery-exit-"+galleryState.direction} style={{backgroundImage:"url("+gallery.src+")",backgroundPosition:galleryPosition(galleryState.from)}}/>}
-          <div className={"project-gallery-slide "+(galleryState.from!==null?"gallery-enter-"+galleryState.direction:"")} style={{backgroundImage:"url("+gallery.src+")",backgroundPosition:galleryPosition(galleryState.index)}} onAnimationEnd={galleryState.from!==null?()=>finishGalleryTransition(p.id):undefined}/>
+       <div className="art-window has-gallery-window">
+        <div className="window-bar"><i/><i/><i/><span>{p.name}</span><small>{gallery?String(galleryState.index+1).padStart(2,"0")+" / "+String(gallery.count).padStart(2,"0"):"PREVIEW"}</small></div>
+        <div className="window-content has-gallery-content">
+         <div className="project-gallery-viewport">
+          {gallery?<>{galleryState.from!==null&&<div className={"project-gallery-slide gallery-exit-"+galleryState.direction} style={{backgroundImage:"url("+gallery.src+")",backgroundPosition:galleryPosition(galleryState.from)}}/>}
+           <div className={"project-gallery-slide "+(galleryState.from!==null?"gallery-enter-"+galleryState.direction:"")} style={{backgroundImage:"url("+gallery.src+")",backgroundPosition:galleryPosition(galleryState.index)}} onAnimationEnd={galleryState.from!==null?()=>finishGalleryTransition(p.id):undefined}/>
+          </>:<div className="project-gallery-placeholder">
+           <b>{p.id==="uniapp"?(rtl?"مدیریت زندگی دانشگاهی.":"Your academic life."):p.id==="minewear"?"MINE / WEAR":p.id==="amazon"?(rtl?"خرید آنلاین، ساده‌تر.":"Shopping, simplified."):p.id==="movieapp"?(rtl?"فیلم بعدی‌ات را پیدا کن.":"Find your next watch."):p.name}</b>
+           <small>{rtl?"تصاویر این پروژه به‌زودی اضافه می‌شوند":"Project screenshots will be added soon"}</small>
+           <div className="window-blocks"><i/><i/><i/></div>
+          </div>}
           <div className="project-gallery-controls">
-           <button type="button" className="gallery-arrow gallery-arrow-left" onClick={()=>changeGallery(p.id,gallery.count,1)} aria-label={rtl?"تصویر بعدی":"Next screenshot"} title={rtl?"تصویر بعدی":"Next screenshot"}><ChevronLeft size={16}/></button>
-           <span className="gallery-progress">{String(galleryState.index+1).padStart(2,"0")} <i/> {String(gallery.count).padStart(2,"0")}</span>
-           <button type="button" className="gallery-arrow gallery-arrow-right" onClick={()=>changeGallery(p.id,gallery.count,-1)} aria-label={rtl?"تصویر قبلی":"Previous screenshot"} title={rtl?"تصویر قبلی":"Previous screenshot"}><ChevronRight size={16}/></button>
+           <button type="button" className="gallery-arrow gallery-arrow-left" disabled={!gallery} onClick={()=>gallery&&changeGallery(p.id,gallery.count,1)} aria-label={rtl?"تصویر بعدی":"Next screenshot"} title={rtl?"تصویر بعدی":"Next screenshot"}><ChevronLeft size={16}/></button>
+           <span className="gallery-progress">{gallery?String(galleryState.index+1).padStart(2,"0")+" / "+String(gallery.count).padStart(2,"0"):(rtl?"تصاویر به‌زودی":"IMAGES SOON")}</span>
+           <button type="button" className="gallery-arrow gallery-arrow-right" disabled={!gallery} onClick={()=>gallery&&changeGallery(p.id,gallery.count,-1)} aria-label={rtl?"تصویر قبلی":"Previous screenshot"} title={rtl?"تصویر قبلی":"Previous screenshot"}><ChevronRight size={16}/></button>
           </div>
-         </div>:<><b>{p.id==="uniapp"?(rtl?"مدیریت زندگی دانشگاهی.":"Your academic life."):p.id==="minewear"?"MINE / WEAR":p.id==="amazon"?(rtl?"خرید آنلاین، ساده‌تر.":"Shopping, simplified."):p.id==="movieapp"?(rtl?"فیلم بعدی‌ات را پیدا کن.":"Find your next watch."):p.name}</b><small>{p.id==="uniapp"?(rtl?"همه‌چیز در یک مکان.":"Organized in one place."):p.id==="minewear"?(rtl?"مجموعه جدید را ببین.":"Discover the collection."):p.id==="amazon"?(rtl?"محصولات، سبد خرید و سفارش‌ها.":"Products, cart & orders."):p.id==="movieapp"?(rtl?"کشف و جست‌وجوی فیلم‌ها.":"Discover and explore movies."):"Engineering / Selected work"}</small><div className="window-blocks"><i/><i/><i/></div></>}
+         </div>
         </div>
        </div>
        <span className="project-no">0{i+1}</span>
@@ -324,7 +329,7 @@ export default function Home(){
     </div>
     <div className="certificate-section">
      <div className="certificate-heading"><div><small>{t.certs}</small><h3>{t.certificatesTitle}</h3></div><p>{t.certificatesIntro}</p></div>
-     <div className="certificate-grid">{t.certificates.map((cert,i)=><article className="certificate-card glass" key={cert.id}>
+     <div className="certificate-grid">{t.certificates.map(cert=><article className="certificate-card glass" key={cert.id}>
       <button type="button" className={"certificate-image certificate-sprite cert-pos-"+cert.image} onClick={()=>setSelectedCertificateIndex(cert.image)} aria-label={(rtl?"نمایش تصویر مدرک: ":"View certificate: ")+cert.name} title={rtl?"برای بزرگ‌نمایی کلیک کنید":"Click to enlarge"}/>
       <div className="certificate-info"><small>{cert.issuer}</small><h4>{cert.name}</h4><p>{cert.detail}</p><button type="button" className="certificate-view" onClick={()=>setSelectedCertificateIndex(cert.image)}>{rtl?"مشاهده مدرک":"View certificate"} <ArrowUpRight size={13}/></button></div>
      </article>)}</div>
