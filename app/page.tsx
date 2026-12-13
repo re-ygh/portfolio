@@ -189,7 +189,7 @@ export default function Home(){
    <a className="brand" href="#home"><span className="brand-icon">R.</span><span>REZA YAGHOUBI</span></a>
    <nav className={menu?"nav-links open":"nav-links"}>{t.nav.map((n,i)=><a key={n} href={`#${navIds[i]}`} onClick={()=>setMenu(false)}>{n}</a>)}</nav>
    <div className="nav-actions"><button className="lang-btn" onClick={()=>setLang(rtl?"en":"fa")}>{t.language}</button><button className="icon-btn mobile-menu" onClick={()=>setMenu(!menu)} aria-label="Menu">{menu?<X size={17}/>:<Menu size={17}/>}</button></div>
-  </header>
+    </header>
   <div className={"rope-control"+(ropeDragging?" dragging":"")} aria-label="Theme switch rope">
    <svg className="rope-svg" viewBox="0 0 100 270" aria-hidden="true">
     <defs><linearGradient id="rope-metal" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stopColor="#76634d"/><stop offset=".48" stopColor="#f4d9a8"/><stop offset="1" stopColor="#9b7950"/></linearGradient></defs>
