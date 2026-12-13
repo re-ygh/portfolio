@@ -10,6 +10,12 @@ Bilingual (English/Persian) personal engineering portfolio built with Next.js, T
 - Dark / light themes.
 - No database or server-side content store. Portfolio content is versioned with the source.
 
+## Design system
+- Display typeface: Rooyin Free (OFL-1.1), loaded locally through `next-persian-fonts`.
+- Latin body typeface: Space Grotesk.
+- Persian body typeface: Vazirmatn Variable, bundled locally through `next-persian-fonts`.
+- Theme switching: accessible draggable pull-cord; first visit defaults to dark mode and the user's chosen theme is remembered in local storage.
+
 ## Featured work
 - [UniApp](https://myuniapp.ir) — [source](https://github.com/re-ygh/UniApp)
 - [MineWear](https://minewear.ir) — [source](https://github.com/re-ygh/mine-wear-src)
