@@ -130,7 +130,7 @@ export default function Home(){
   if(!window.matchMedia("(pointer: fine)").matches||window.matchMedia("(prefers-reduced-motion: reduce)").matches)return;
   const root=document.querySelector<HTMLElement>(".site");
   if(!root)return;
-  const selector='button:not(.rope-handle), a.btn, .nav-links a, .project-links a, .project-links button, .scroll-hint';
+  const selector='button:not(.rope-handle), a.btn, .nav-links a, .project-links a, .project-links button, .scroll-hint, .skill-card, .skill-card label, .project-info .tags span, .modal .tags span';
   let controls:HTMLElement[]=[];
   const refreshControls=()=>{
    controls=Array.from(root.querySelectorAll<HTMLElement>(selector));
@@ -140,6 +140,7 @@ export default function Home(){
    controls.forEach(control=>{
     control.style.setProperty("--mag-x","0px");
     control.style.setProperty("--mag-y","0px");
+    control.classList.remove("magnetic-active");
    });
   };
   refreshControls();
@@ -155,10 +156,11 @@ export default function Home(){
     const dx=pointerX-centerX,dy=pointerY-centerY;
     const distance=Math.hypot(dx,dy);
     const radius=142;
-    if(distance>=radius){control.style.setProperty("--mag-x","0px");control.style.setProperty("--mag-y","0px");return}
+    if(distance>=radius){control.style.setProperty("--mag-x","0px");control.style.setProperty("--mag-y","0px");control.classList.remove("magnetic-active");return}
     const strength=Math.pow(1-distance/radius,1.55);
     const pull=Math.min(8.5,distance*.14*strength);
     const ratio=distance===0?0:pull/distance;
+    control.classList.add("magnetic-active");
     control.style.setProperty("--mag-x",(dx*ratio).toFixed(2)+"px");
     control.style.setProperty("--mag-y",(dy*ratio).toFixed(2)+"px");
    });
