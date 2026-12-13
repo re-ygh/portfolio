@@ -3,7 +3,7 @@
 import { useEffect, useMemo, useRef, useState, type PointerEvent as ReactPointerEvent, type MouseEvent as ReactMouseEvent } from "react";
 import { flushSync } from "react-dom";
 import { useOrbitalHero } from "./orbital-hero";
-import { ArrowDown, ArrowUpRight, ChevronLeft, ChevronRight, Github, Linkedin, Mail, Menu, Moon, Sun, X, Send, Globe2, Code2, Sparkles, ExternalLink, GraduationCap, BriefcaseBusiness, Layers3 } from "lucide-react";
+import { ArrowUpRight, ChevronLeft, ChevronRight, Github, Linkedin, Mail, Menu, Moon, Sun, X, Send, Globe2, Code2, Sparkles, ExternalLink, GraduationCap, BriefcaseBusiness, Layers3 } from "lucide-react";
 
 type Lang = "en" | "fa";
 const copy = {
@@ -174,11 +174,10 @@ export default function Home(){
  const onRopeClick=(event:ReactMouseEvent<HTMLButtonElement>)=>{if(event.detail===0)toggleTheme()};
  useEffect(()=>()=>{if(ropeSpringFrame.current!==null)cancelAnimationFrame(ropeSpringFrame.current)},[]);
  useEffect(()=>{
- useEffect(()=>{
   const badge=document.querySelector<HTMLElement>(".availability-badge");
-  if(!badge||!window.matchMedia("(pointer: fine)").matches||window.matchMedia("(prefers-reduced-motion: reduce)").matches)return;
   let near=false,lastPeck=0;
   const onMove=(event:MouseEvent)=>{
+   if(!badge||!window.matchMedia("(pointer: fine)").matches||window.matchMedia("(prefers-reduced-motion: reduce)").matches)return;
    const rect=badge.getBoundingClientRect();
    const distance=Math.hypot(event.clientX-(rect.left+rect.width/2),event.clientY-(rect.top+rect.height/2));
    if(distance<132&&!near&&performance.now()-lastPeck>850){
@@ -186,19 +185,18 @@ export default function Home(){
     badge.classList.remove("bird-peck");void badge.offsetWidth;badge.classList.add("bird-peck");
    }else if(distance>166)near=false;
   };
-  const onAnimationEnd=(event:AnimationEvent)=>{if((event.target as HTMLElement).classList.contains("availability-bird"))badge.classList.remove("bird-peck")};
+  const onAnimationEnd=(event:AnimationEvent)=>{if((event.target as HTMLElement).classList.contains("availability-bird"))badge?.classList.remove("bird-peck")};
   window.addEventListener("mousemove",onMove,{passive:true});
-  badge.addEventListener("animationend",onAnimationEnd);
-  return()=>{window.removeEventListener("mousemove",onMove);badge.removeEventListener("animationend",onAnimationEnd)};
- },[]);
+  badge?.addEventListener("animationend",onAnimationEnd);
   const els=document.querySelectorAll(".reveal");
   const io=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add("shown");io.unobserve(e.target)}}),{threshold:.1});
-  els.forEach(e=>io.observe(e));return()=>io.disconnect();
+  els.forEach(e=>io.observe(e));
+  return()=>{
+   window.removeEventListener("mousemove",onMove);
+   badge?.removeEventListener("animationend",onAnimationEnd);
+   io.disconnect();
+  };
  },[lang]);
- useEffect(()=>{
-  const onMove=(e:MouseEvent)=>{document.documentElement.style.setProperty("--mx",e.clientX+"px");document.documentElement.style.setProperty("--my",e.clientY+"px")};
-  window.addEventListener("mousemove",onMove);return()=>window.removeEventListener("mousemove",onMove);
- },[]);
   useEffect(()=>{
   if(!window.matchMedia("(pointer: fine)").matches||window.matchMedia("(prefers-reduced-motion: reduce)").matches)return;
   const root=document.querySelector<HTMLElement>(".site");
