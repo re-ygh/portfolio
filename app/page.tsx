@@ -68,6 +68,7 @@ export default function Home(){
  const ropeStart=useRef({x:0,y:0,pull:0});
  const ropeDraggingRef=useRef(false);
  const ropeTriggered=useRef(false);
+ const ropeSpringFrame=useRef<number|null>(null);
  const [filter,setFilter]=useState("all");
  const [menu,setMenu]=useState(false);
  const [selected,setSelected]=useState<string|null>(null);
@@ -91,7 +92,7 @@ export default function Home(){
    void transition.finished.catch(()=>undefined);
   }else setTheme(nextTheme);
  };
- const onRopePointerDown=(event:ReactPointerEvent<HTMLButtonElement>)=>{event.preventDefault();ropeDraggingRef.current=true;ropeTriggered.current=false;setRopeDragging(true);ropeStart.current={x:event.clientX,y:event.clientY,pull:ropePull};event.currentTarget.setPointerCapture(event.pointerId)};
+ const onRopePointerDown=(event:ReactPointerEvent<HTMLButtonElement>)=>{event.preventDefault();if(ropeSpringFrame.current!==null){cancelAnimationFrame(ropeSpringFrame.current);ropeSpringFrame.current=null}ropeDraggingRef.current=true;ropeTriggered.current=false;setRopeDragging(true);ropeStart.current={x:event.clientX,y:event.clientY,pull:ropePull};event.currentTarget.setPointerCapture(event.pointerId)};
  const onRopePointerMove=(event:ReactPointerEvent<HTMLButtonElement>)=>{
   if(!ropeDraggingRef.current)return;
   const pull=Math.max(0,Math.min(150,ropeStart.current.pull+event.clientY-ropeStart.current.y));
@@ -101,18 +102,21 @@ export default function Home(){
  };
  const finishRopeDrag=()=>{
   if(!ropeDraggingRef.current)return;
-  ropeDraggingRef.current=false;setRopeDragging(false);
+  ropeDraggingRef.current=false;
   let pull=ropePull,offset=ropeOffset,pullVelocity=0,offsetVelocity=0,last=performance.now();
   const springHome=(now:number)=>{
    const dt=Math.min((now-last)/1000,.032);last=now;
    pullVelocity+=(-118*pull-17*pullVelocity)*dt;pull+=pullVelocity*dt;
    offsetVelocity+=(-150*offset-19*offsetVelocity)*dt;offset+=offsetVelocity*dt;
-   if(Math.abs(pull)<.45&&Math.abs(pullVelocity)<.9&&Math.abs(offset)<.45&&Math.abs(offsetVelocity)<.9){setRopePull(0);setRopeOffset(0);return}
-   setRopePull(Math.max(0,pull));setRopeOffset(offset);requestAnimationFrame(springHome);
+   if(Math.abs(pull)<.45&&Math.abs(pullVelocity)<.9&&Math.abs(offset)<.45&&Math.abs(offsetVelocity)<.9){
+    setRopePull(0);setRopeOffset(0);setRopeDragging(false);ropeSpringFrame.current=null;return;
+   }
+   setRopePull(Math.max(0,pull));setRopeOffset(offset);ropeSpringFrame.current=requestAnimationFrame(springHome);
   };
-  requestAnimationFrame(springHome);
+  ropeSpringFrame.current=requestAnimationFrame(springHome);
  };
  const onRopeClick=(event:ReactMouseEvent<HTMLButtonElement>)=>{if(event.detail===0)toggleTheme()};
+ useEffect(()=>()=>{if(ropeSpringFrame.current!==null)cancelAnimationFrame(ropeSpringFrame.current)},[]);
  useEffect(()=>{
   const els=document.querySelectorAll(".reveal");
   const io=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add("shown");io.unobserve(e.target)}}),{threshold:.1});
