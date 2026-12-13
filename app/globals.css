@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Vazirmatn:wght@400;500;600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap');
 :root{--mx:50vw;--my:30vh;--orange:#ff914d;--gold:#ffd1a1;--muted:#9b9eaa;--line:rgba(255,255,255,.12)}
 *{box-sizing:border-box;scroll-behavior:smooth}
 body{margin:0;background:#080a10;color:#f5f4f2;font-family:"DM Sans",sans-serif}
@@ -103,3 +103,36 @@ a{color:inherit;text-decoration:none}
 @media(max-width:850px){.nav-links{gap:13px}.nav-links a{font-size:10px}.hero{grid-template-columns:1fr}.hero-art{height:400px}.about-grid{grid-template-columns:1fr}.education-grid{grid-template-columns:1fr 1fr}.education-card:last-child{grid-column:span 2}}
 @media(max-width:650px){.wrap{width:91%}.navbar{width:calc(100% - 18px);padding:0 12px;min-height:56px}.brand{font-size:10px}.brand-icon{width:28px;height:28px}.mobile-menu{display:grid}.nav-links{display:none;position:absolute;top:63px;inset-inline:0;padding:19px;border-radius:16px;background:#151821f5;border:1px solid #ffffff20;flex-direction:column;align-items:stretch;gap:17px}.nav-links.open{display:flex}.nav-links a{font-size:12px}.hero{padding:65px 0 45px;min-height:auto}.hero h1{font-size:clamp(45px,12vw,68px);letter-spacing:-3px}.rtl .hero h1{letter-spacing:-1px}.lead{font-size:13px}.hero-art{height:345px;margin-top:20px}.orbit{width:290px;height:290px}.orbit-two{width:230px;height:230px}.glass-sphere{width:155px;height:155px}.floating-chip{min-width:145px;padding:10px}.floating-chip b{font-size:9px}.chip-one{top:7px}.chip-two{bottom:35px}.chip-three{bottom:2px}.hero-stats{gap:17px}.section{padding:62px 0}.section-heading{align-items:flex-start;flex-direction:column;gap:12px}.experience-grid,.project-grid{grid-template-columns:1fr}.experience-card{min-height:150px}.project-art{height:205px}.skill-grid{grid-template-columns:1fr 1fr}.education-grid{grid-template-columns:1fr}.education-card:last-child{grid-column:auto}.contact-panel{padding:27px 22px}.footer{align-items:flex-start;flex-direction:column}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;scroll-behavior:auto!important;transition:none!important}.reveal{opacity:1;transform:none}}
+
+
+/* Typography system: Rooyin display + Space Grotesk Latin + self-hosted Vazirmatn */
+.site{--font-display:var(--font-rooyin);--font-persian:var(--font-vazirmatn-variable);--font-latin:"Space Grotesk"}
+body{font-family:var(--font-latin),sans-serif}
+.rtl{font-family:var(--font-persian),sans-serif}
+.site h1,.site h2,.site h3{font-family:var(--font-display),"Space Grotesk",sans-serif;font-weight:700;letter-spacing:0}
+.site .hero h1{font-size:clamp(50px,6.5vw,78px);line-height:1.18;letter-spacing:-1.2px}
+.site .section-heading h2,.site .contact-panel h2{font-size:clamp(32px,4vw,46px);line-height:1.3;letter-spacing:-.5px}
+.site .project-info h3,.site .job-content h3,.site .skill-card h3,.site .education-card h3{font-size:20px;line-height:1.4}
+.site .lead,.site .body-copy,.site .section-heading>p,.site .project-info>p,.site .job-content p,.site .contact-panel>p{font-size:15px;line-height:1.95}
+.site .hero-stats b{font-size:13px}.site .hero-stats span{font-size:11px}
+.site .project-info>small,.site .job-content small,.site .section-heading small,.site .contact-panel>small{font-size:11px}
+.site .tags span,.site .skill-card label{font-size:10px;padding:6px 9px}
+.site .project-links button,.site .project-links a{font-size:11px}
+.site .education-card small,.site .education-card span,.site .education-card p{font-size:11px;line-height:1.9}
+.rtl .hero h1{font-size:clamp(43px,5.4vw,67px);line-height:1.55;letter-spacing:0}
+.rtl .section-heading h2,.rtl .contact-panel h2{font-size:clamp(30px,3.8vw,43px);line-height:1.65;letter-spacing:0}
+.rtl .project-info h3,.rtl .job-content h3,.rtl .skill-card h3,.rtl .education-card h3{font-size:19px;line-height:1.7}
+.rtl .lead,.rtl .body-copy,.rtl .section-heading>p,.rtl .project-info>p,.rtl .job-content p,.rtl .contact-panel>p{font-size:15px;line-height:2.15}
+.site,.site .glass,.site .navbar,.site .section,.site .project-card,.site .contact-panel,.site .icon-btn,.site .lang-btn{transition:background-color .72s cubic-bezier(.2,.75,.2,1),color .72s cubic-bezier(.2,.75,.2,1),border-color .72s cubic-bezier(.2,.75,.2,1),box-shadow .72s cubic-bezier(.2,.75,.2,1)}
+/* Pull-cord theme switch */
+.rope-control{position:fixed;z-index:70;top:0;right:clamp(16px,2.4vw,38px);width:76px;height:250px;pointer-events:none;filter:drop-shadow(0 7px 13px rgba(0,0,0,.2))}
+.rope-svg{position:absolute;inset:0 auto auto 0;width:76px;height:250px;overflow:visible;pointer-events:none;transition:height .35s}
+.rope-handle{position:absolute;width:29px;height:34px;border:1px solid rgba(255,231,193,.72);border-radius:13px 13px 15px 15px;padding:0;display:grid;place-items:center;transform:translate(-50%,-50%);background:linear-gradient(145deg,#fff0d2 0%,#d9b783 34%,#8d6b43 100%);box-shadow:inset 0 1px 3px #fff9,inset 0 -3px 5px #62472e80,0 0 0 4px rgba(255,191,119,.09),0 6px 18px #0006;pointer-events:auto;touch-action:none;cursor:grab;transition:top .55s cubic-bezier(.2,.8,.2,1),left .28s ease,transform .2s,box-shadow .3s}
+.rope-handle:before{content:"";position:absolute;inset:4px 5px;border:1px solid #fff8;border-radius:9px;pointer-events:none}
+.rope-handle:active{cursor:grabbing;transform:translate(-50%,-50%) scale(1.08);box-shadow:inset 0 1px 3px #fff9,0 0 0 7px rgba(255,191,119,.16),0 8px 24px #0008}
+.rope-handle-core{position:relative;z-index:1;display:grid;place-items:center;color:#392719}
+.rope-label{position:absolute;top:58px;right:55px;white-space:nowrap;border:1px solid rgba(255,255,255,.13);background:rgba(15,17,23,.66);backdrop-filter:blur(14px);border-radius:30px;padding:6px 9px;font:600 8px/1 "Space Grotesk",sans-serif;letter-spacing:1px;color:#e7c99f;opacity:0;transform:translateX(5px);transition:opacity .25s,transform .25s}
+.rope-control:hover .rope-label,.rope-control.dragging .rope-label{opacity:1;transform:translateX(0)}
+.light .rope-label{background:rgba(255,255,255,.8);color:#76542e;border-color:#cdbb9b}
+.rope-control.dragging .rope-handle{transition:none}
+@media(max-width:650px){.rope-control{top:62px;right:9px;transform:scale(.82);transform-origin:top right}.rope-label{right:48px;top:51px}.site .hero h1{font-size:clamp(44px,11vw,62px);line-height:1.2}.rtl .hero h1{font-size:clamp(39px,9.5vw,54px);line-height:1.65}.site .section-heading h2,.site .contact-panel h2{font-size:clamp(30px,8vw,39px)}.rtl .section-heading h2,.rtl .contact-panel h2{font-size:clamp(28px,7.5vw,37px);line-height:1.7}.site .lead,.site .body-copy,.site .section-heading>p,.site .project-info>p,.site .job-content p,.site .contact-panel>p{font-size:14px}.rtl .lead,.rtl .body-copy,.rtl .section-heading>p,.rtl .project-info>p,.rtl .job-content p,.rtl .contact-panel>p{font-size:14px;line-height:2.1}.site .project-info h3,.site .job-content h3,.site .skill-card h3,.site .education-card h3{font-size:18px}}
