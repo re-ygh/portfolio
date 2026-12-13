@@ -9,7 +9,7 @@ Bilingual (English/Persian) personal engineering portfolio built with Next.js, T
 - Slowly rotating hero sphere with a moving specular highlight and subtle surface refraction.
 - Refined, restrained glass surfaces, ambient lighting, floating 3D hero artwork, and reveal-on-scroll sections.
 - Project filters and interactive case-study dialogs.
-- Subtle proximity-based magnetic movement for buttons and interactive links; project, skill, and statistic cards remain stationary.
+- Subtle proximity-based magnetic movement for buttons, interactive links, entire skill-group cards, and their technology badges; project and statistic cards remain stationary.
 - Dark-first theme system with a draggable elastic pull-cord and expanding ripple transition between themes.
 - Warm, low-glare light theme with softened neutral surfaces.
 - No database or server-side content store. Portfolio content is versioned with the source.
