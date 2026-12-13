@@ -174,26 +174,37 @@ export default function Home(){
  const onRopeClick=(event:ReactMouseEvent<HTMLButtonElement>)=>{if(event.detail===0)toggleTheme()};
  useEffect(()=>()=>{if(ropeSpringFrame.current!==null)cancelAnimationFrame(ropeSpringFrame.current)},[]);
  useEffect(()=>{
-  const badge=document.querySelector<HTMLElement>(".availability-badge");
-  let near=false,lastPeck=0;
+  const wrap=document.querySelector<HTMLElement>(".availability-wrap");
+  const badge=wrap?.querySelector<HTMLElement>(".availability-badge");
+  const bird=wrap?.querySelector<HTMLElement>(".availability-bird-flight");
+  let hunting=false;
   const onMove=(event:MouseEvent)=>{
-   if(!badge||!window.matchMedia("(pointer: fine)").matches||window.matchMedia("(prefers-reduced-motion: reduce)").matches)return;
-   const rect=badge.getBoundingClientRect();
-   const distance=Math.hypot(event.clientX-(rect.left+rect.width/2),event.clientY-(rect.top+rect.height/2));
-   if(distance<132&&!near&&performance.now()-lastPeck>850){
-    near=true;lastPeck=performance.now();
-    badge.classList.remove("bird-peck");void badge.offsetWidth;badge.classList.add("bird-peck");
-   }else if(distance>166)near=false;
+   if(!wrap||!badge||!bird||!window.matchMedia("(pointer: fine)").matches||window.matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+   const rect=wrap.getBoundingClientRect();
+   const cx=rect.left+rect.width/2,cy=rect.top+rect.height/2;
+   const dx=event.clientX-cx,dy=event.clientY-cy;
+   const distance=Math.hypot(dx,dy);
+   if(distance<190){
+    const ux=distance>1?dx/distance:1,uy=distance>1?dy/distance:0;
+    const px=event.clientX-rect.left-ux*31;
+    const py=event.clientY-rect.top-uy*25;
+    bird.style.setProperty("--bird-x",px+"px");
+    bird.style.setProperty("--bird-y",py+"px");
+    bird.style.setProperty("--bird-angle",Math.atan2(dy,dx)+"rad");
+    if(!hunting){hunting=true;wrap.classList.add("bird-hunt")}
+   }else if(distance>235&&hunting){
+    hunting=false;wrap.classList.remove("bird-hunt");
+   }
   };
-  const onAnimationEnd=(event:AnimationEvent)=>{if((event.target as HTMLElement).classList.contains("availability-bird"))badge?.classList.remove("bird-peck")};
+  const onPointerLeave=()=>{hunting=false;wrap?.classList.remove("bird-hunt")};
   window.addEventListener("mousemove",onMove,{passive:true});
-  badge?.addEventListener("animationend",onAnimationEnd);
+  window.addEventListener("blur",onPointerLeave);
   const els=document.querySelectorAll(".reveal");
   const io=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add("shown");io.unobserve(e.target)}}),{threshold:.1});
   els.forEach(e=>io.observe(e));
   return()=>{
    window.removeEventListener("mousemove",onMove);
-   badge?.removeEventListener("animationend",onAnimationEnd);
+   window.removeEventListener("blur",onPointerLeave);
    io.disconnect();
   };
  },[lang]);
@@ -281,7 +292,7 @@ export default function Home(){
   <main id="home">
    <section className="hero wrap">
     <div className="hero-copy">
-     <button type="button" className="eyebrow availability-badge" onClick={e=>{const badge=e.currentTarget;badge.classList.remove("bird-peck");void badge.offsetWidth;badge.classList.add("bird-peck")}} aria-label={rtl?"آماده همکاری ریموت":"Available for remote opportunities"}><span className="pulse availability-dot"/><span className="availability-text">{t.available}</span><svg className="availability-bird" viewBox="0 0 64 48" aria-hidden="true"><path d="M5 30.5c8.2-1.3 14.2-5.4 18.2-12.4 3.8 4.8 8.6 7.4 14.4 7.8-2.2-4.1-3.3-8.4-3.2-12.8 6.4 5.1 12.9 7.3 19.5 6.7l7.1 4.8-7.8 2.1c-3.9 10.2-11.5 16.1-22.8 17.6-8.2 1.1-16.7-2.2-25.4-9.8Z" fill="currentColor"/><path d="M19 24.5c8.8-2.8 16.2-8.1 22.1-15.9-1.3 9.2-5.4 16.4-12.2 21.5" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" opacity=".55"/></svg></button>
+     <div className="availability-wrap"><button type="button" className="eyebrow availability-badge" onClick={e=>{const wrap=e.currentTarget.parentElement;if(!wrap)return;wrap.classList.remove("bird-tap");void wrap.offsetWidth;wrap.classList.add("bird-tap")}} onAnimationEnd={e=>{if(e.target===e.currentTarget)e.currentTarget.parentElement?.classList.remove("bird-tap")}} aria-label={rtl?"آماده همکاری ریموت":"Available for remote opportunities"}><span className="pulse availability-dot"/><span className="availability-text">{t.available}</span></button><span className="availability-bird-flight" aria-hidden="true"><svg className="availability-bird" viewBox="0 0 72 56"><path d="M12 30c6-1 11-4 15-10C32 9 43 5 52 11c5 3 8 8 9 14l9-2-7 9c-3 10-13 17-26 16-11-1-20-7-25-15l-9 3 5-7Z" fill="currentColor"/><path d="M23 29c5-9 16-15 29-14-8 3-15 10-19 20-4 2-8 0-10-6Z" fill="currentColor" opacity=".58"/><path d="M12 29 3 21l4 12-5 7 13-5" fill="currentColor"/><path d="m60 25 10-2-8 8" fill="currentColor"/><circle cx="53" cy="17" r="1.8" fill="#241b18"/></svg></span></div>
      <h1>{t.titleA}<br/>{t.titleB} <span className="gradient">{t.titleC}</span></h1>
      <p className="lead">{t.intro}</p>
      <div className="hero-buttons"><a className="btn primary" href="#projects">{t.work}<ArrowUpRight size={16}/></a><a className="btn secondary" href="#contact">{t.contact}<ArrowUpRight size={16}/></a></div>

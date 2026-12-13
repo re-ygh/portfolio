@@ -696,5 +696,34 @@ body{font-family:var(--font-latin),sans-serif}
 
 @media(max-width:650px){.ticker{padding:14px 0}.ticker-sequence{gap:18px;padding-inline:5vw}.ticker span{font-size:9px;gap:10px;letter-spacing:.5px}}
 
-/* Availability badge: warm, lively, and readable in both themes. */
+/* A clearly recognizable bird circles the availability pill, then flies toward the pointer to peck at its position. */
+.site .availability-wrap{position:relative;display:inline-flex;align-items:center;width:max-content;max-width:100%;isolation:isolate;z-index:4}
+.site .availability-badge{position:relative;z-index:1;display:inline-flex;align-items:center;gap:13px;width:max-content;max-width:100%;padding:12px 18px;border:1px solid rgba(236,177,132,.24);border-radius:999px;background:rgba(25,25,31,.52);color:#f0c49f;font-size:13px;font-weight:750;letter-spacing:.5px;line-height:1.4;cursor:pointer;overflow:visible;box-shadow:0 8px 26px rgba(0,0,0,.14),inset 0 1px 0 rgba(255,255,255,.05);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);transition:background .3s,border-color .3s,box-shadow .3s,transform .3s}
+.site .availability-badge:hover{border-color:rgba(236,177,132,.42);box-shadow:0 10px 30px rgba(0,0,0,.2),0 0 22px rgba(231,151,98,.12),inset 0 1px 0 rgba(255,255,255,.08)}
+.site .availability-text{white-space:nowrap}
+.site .availability-dot{width:10px;height:10px;flex:0 0 auto;border-radius:50%;background:#8fe3a1;box-shadow:0 0 0 4px rgba(143,227,161,.10),0 0 15px rgba(143,227,161,.75);animation:availability-pulse 2.2s ease-in-out infinite}
+.site .availability-bird-flight{position:absolute;z-index:3;left:50%;top:50%;width:37px;height:30px;display:grid;place-items:center;color:#f2a56e;pointer-events:none;filter:drop-shadow(0 2px 7px rgba(242,165,110,.48));transform:translate(-50%,-50%);animation:bird-orbit 8.5s linear infinite;will-change:transform,left,top}
+.site .availability-bird{display:block;width:100%;height:100%;overflow:visible;transform-origin:52% 52%}
+.site .availability-wrap.bird-hunt .availability-bird-flight{left:var(--bird-x,50%);top:var(--bird-y,50%);transform:translate(-50%,-50%) rotate(var(--bird-angle,0rad));animation:none;transition:left .12s linear,top .12s linear}
+.site .availability-wrap.bird-hunt .availability-bird{animation:bird-peck-target .32s ease-in-out infinite alternate}
+.site .availability-wrap.bird-tap .availability-bird{animation:bird-tap-peck .58s ease-in-out}
+@keyframes bird-orbit{
+ 0%{transform:translate(-50%,-50%) translate(0,-43px) rotate(-12deg)}
+ 12.5%{transform:translate(-50%,-50%) translate(92px,-34px) rotate(32deg)}
+ 25%{transform:translate(-50%,-50%) translate(142px,0) rotate(85deg)}
+ 37.5%{transform:translate(-50%,-50%) translate(92px,34px) rotate(142deg)}
+ 50%{transform:translate(-50%,-50%) translate(0,43px) rotate(188deg)}
+ 62.5%{transform:translate(-50%,-50%) translate(-92px,34px) rotate(224deg)}
+ 75%{transform:translate(-50%,-50%) translate(-142px,0) rotate(275deg)}
+ 87.5%{transform:translate(-50%,-50%) translate(-92px,-34px) rotate(322deg)}
+ 100%{transform:translate(-50%,-50%) translate(0,-43px) rotate(348deg)}
+}
+@keyframes bird-peck-target{from{translate:0 0}to{translate:7px 3px}}
+@keyframes bird-tap-peck{0%,100%{transform:translateX(0) rotate(0)}35%{transform:translateX(7px) rotate(9deg)}65%{transform:translateX(11px) rotate(14deg)}}
+@keyframes availability-pulse{0%,100%{opacity:1;box-shadow:0 0 0 4px rgba(143,227,161,.10),0 0 13px rgba(143,227,161,.65)}50%{opacity:.82;box-shadow:0 0 0 7px rgba(143,227,161,.04),0 0 20px rgba(143,227,161,.9)}}
+.site.light .availability-badge{background:rgba(250,246,237,.84);border-color:rgba(153,105,69,.24);color:#8e5e40;box-shadow:0 8px 24px rgba(99,76,52,.10),inset 0 1px 0 rgba(255,255,255,.72)}
+.site.light .availability-badge:hover{background:rgba(255,251,244,.96);border-color:rgba(153,105,69,.4);box-shadow:0 10px 28px rgba(99,76,52,.14),0 0 22px rgba(190,128,82,.12)}
+.site.light .availability-bird-flight{color:#b96f45;filter:drop-shadow(0 2px 7px rgba(185,111,69,.4))}
+@media(max-width:650px){.site .availability-badge{padding:10px 14px;gap:10px;font-size:12px}.site .availability-bird-flight{width:32px;height:26px}}
+@media(prefers-reduced-motion:reduce){.site .availability-dot{animation:none}.site .availability-bird-flight{animation:none;left:calc(100% + 16px);top:50%}.site .availability-wrap.bird-hunt .availability-bird-flight{transition:none}.site .availability-wrap.bird-hunt .availability-bird{animation:none}}
 .site .availability-badge{position:relative;display:inline-flex;align-items:center;gap:13px;width:max-content;max-width:100%;padding:11px 16px;border:1px solid rgba(236,177,132,.20);border-radius:999px;background:rgba(25,25,31,.48);color:#f0c49f;font-size:12px;font-weight:750;letter-spacing:.8px;line-height:1.4;cursor:pointer;overflow:visible;isolation:isolate;box-shadow:0 8px 26px rgba(0,0,0,.14),inset 0 1px 0 rgba(255,255,255,.05);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);animation:availability-drift 5.5s ease-in-out infinite;transition:background .3s,border-color .3s,box-shadow .3s,transform .3s}.site .availability-badge:hover{border-color:rgba(236,177,132,.42);box-shadow:0 10px 30px rgba(0,0,0,.2),0 0 22px rgba(231,151,98,.12),inset 0 1px 0 rgba(255,255,255,.08)}.site .availability-text{white-space:nowrap}.site .availability-bird{width:29px;height:23px;flex:0 0 auto;color:#f2a56e;filter:drop-shadow(0 0 8px rgba(242,165,110,.25));transform-origin:55% 55%;animation:bird-glide 3.8s ease-in-out infinite}.site .availability-dot{width:9px;height:9px;flex:0 0 auto;border-radius:50%;background:#8fe3a1;box-shadow:0 0 0 4px rgba(143,227,161,.10),0 0 15px rgba(143,227,161,.75);animation:availability-pulse 2.2s ease-in-out infinite}.site .availability-badge.bird-peck .availability-bird{animation:bird-peck .62s cubic-bezier(.2,.8,.25,1)}.site .availability-badge.bird-peck{transform:translateY(-2px) scale(1.025)}@keyframes availability-drift{0%,100%{translate:0 0}50%{translate:0 -3px}}@keyframes availability-pulse{0%,100%{opacity:1;box-shadow:0 0 0 4px rgba(143,227,161,.10),0 0 13px rgba(143,227,161,.65)}50%{opacity:.82;box-shadow:0 0 0 7px rgba(143,227,161,.04),0 0 20px rgba(143,227,161,.9)}}@keyframes bird-glide{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-2px) rotate(2deg)}}@keyframes bird-peck{0%,100%{transform:translate(0,0) rotate(0)}25%{transform:translate(5px,2px) rotate(9deg)}48%{transform:translate(10px,5px) rotate(16deg)}65%{transform:translate(4px,1px) rotate(-5deg)}}.site.light .availability-badge{background:rgba(250,246,237,.78);border-color:rgba(153,105,69,.22);color:#8e5e40;box-shadow:0 8px 24px rgba(99,76,52,.10),inset 0 1px 0 rgba(255,255,255,.72)}.site.light .availability-badge:hover{background:rgba(255,251,244,.94);border-color:rgba(153,105,69,.38);box-shadow:0 10px 28px rgba(99,76,52,.14),0 0 22px rgba(190,128,82,.12)}.site.light .availability-bird{color:#bd7950;filter:drop-shadow(0 0 8px rgba(189,121,80,.24))}@media(max-width:650px){.site .availability-badge{padding:10px 13px;gap:10px;font-size:12px}.site .availability-bird{width:25px;height:20px}}
