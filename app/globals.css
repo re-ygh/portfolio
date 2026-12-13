@@ -257,12 +257,12 @@ body{font-family:var(--font-latin),sans-serif}
 .site.light .brand-icon{background:linear-gradient(145deg,#ddc2a4,#c48b65);color:#2f241d;box-shadow:0 3px 13px rgba(150,100,65,.15)}
 
 
-/* Magnetic pull for interactive controls only — content cards stay still. */
+/* Magnetic pull for controls, skill groups and technology badges. */
 .magnetic-control{
  translate:var(--mag-x,0px) var(--mag-y,0px);
  transition:translate .23s cubic-bezier(.2,.72,.25,1);
- will-change:translate;
 }
+.magnetic-control.magnetic-active{will-change:translate}
 .magnetic-control:active{transition-duration:.08s}
 @media(prefers-reduced-motion:reduce){
  .magnetic-control{translate:0 0!important;transition:none!important;will-change:auto}
