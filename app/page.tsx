@@ -126,6 +126,62 @@ export default function Home(){
   const onMove=(e:MouseEvent)=>{document.documentElement.style.setProperty("--mx",e.clientX+"px");document.documentElement.style.setProperty("--my",e.clientY+"px")};
   window.addEventListener("mousemove",onMove);return()=>window.removeEventListener("mousemove",onMove);
  },[]);
+  useEffect(()=>{
+  if(!window.matchMedia("(pointer: fine)").matches||window.matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+  const root=document.querySelector<HTMLElement>(".site");
+  if(!root)return;
+  const selector='button:not(.rope-handle), a.btn, .nav-links a, .project-links a, .project-links button, .scroll-hint';
+  let controls:HTMLElement[]=[];
+  const refreshControls=()=>{
+   controls=Array.from(root.querySelectorAll<HTMLElement>(selector));
+   controls.forEach(control=>control.classList.add("magnetic-control"));
+  };
+  const resetControls=()=>{
+   controls.forEach(control=>{
+    control.style.setProperty("--mag-x","0px");
+    control.style.setProperty("--mag-y","0px");
+   });
+  };
+  refreshControls();
+  const observer=new MutationObserver(refreshControls);
+  observer.observe(root,{childList:true,subtree:true});
+  let pointerX=0,pointerY=0,frame=0;
+  const updateMagnetism=()=>{
+   frame=0;
+   controls.forEach(control=>{
+    const rect=control.getBoundingClientRect();
+    const centerX=rect.left+rect.width/2;
+    const centerY=rect.top+rect.height/2;
+    const dx=pointerX-centerX,dy=pointerY-centerY;
+    const distance=Math.hypot(dx,dy);
+    const radius=142;
+    if(distance>=radius){control.style.setProperty("--mag-x","0px");control.style.setProperty("--mag-y","0px");return}
+    const strength=Math.pow(1-distance/radius,1.55);
+    const pull=Math.min(8.5,distance*.14*strength);
+    const ratio=distance===0?0:pull/distance;
+    control.style.setProperty("--mag-x",(dx*ratio).toFixed(2)+"px");
+    control.style.setProperty("--mag-y",(dy*ratio).toFixed(2)+"px");
+   });
+  };
+  const onPointerMove=(event:PointerEvent)=>{
+   if(event.pointerType==="touch")return;
+   pointerX=event.clientX;pointerY=event.clientY;
+   if(!root.contains(event.target as Node)){resetControls();return}
+   if(!frame)frame=requestAnimationFrame(updateMagnetism);
+  };
+  const onLeave=()=>resetControls();
+  window.addEventListener("pointermove",onPointerMove,{passive:true});
+  window.addEventListener("blur",onLeave);
+  document.addEventListener("mouseleave",onLeave);
+  return()=>{
+   window.removeEventListener("pointermove",onPointerMove);
+   window.removeEventListener("blur",onLeave);
+   document.removeEventListener("mouseleave",onLeave);
+   observer.disconnect();
+   if(frame)cancelAnimationFrame(frame);
+   resetControls();
+  };
+ },[]);
  const navIds=["about","experience","projects","skills","education","contact"];
  return <div className={`site ${theme} ${rtl?"rtl":"ltr"}`} dir={rtl?"rtl":"ltr"}>
   <div className="ambient"><i/><i/><i/></div><div className="grain"/>
