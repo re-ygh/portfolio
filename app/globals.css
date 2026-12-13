@@ -242,3 +242,9 @@ body{font-family:var(--font-latin),sans-serif}
  ::view-transition-new(root){animation-duration:.01ms}
  .rope-handle{transition:none}
 }
+
+/* Additional light-theme contrast and muted accent tuning */
+.site.light{--orange:#a66f49;--gold:#946441}
+.site.light .gradient{background:linear-gradient(100deg,#996344 0%,#b77a53 52%,#8f583d 100%);background-clip:text;-webkit-background-clip:text;color:transparent}
+.site.light .btn.primary{background:linear-gradient(110deg,#dfc3a7,#c99572);border-color:#d2ad8b;color:#34271e}
+.site.light .brand-icon{background:linear-gradient(145deg,#ddc2a4,#c48b65);color:#2f241d;box-shadow:0 3px 13px rgba(150,100,65,.15)}
