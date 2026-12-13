@@ -5,16 +5,17 @@ Bilingual (English/Persian) personal engineering portfolio built with Next.js, T
 ## Features
 - English and Persian content with independent LTR / RTL document direction.
 - Responsive layout and accessible reduced-motion fallback.
-- Liquid-glass navigation, cards, ambient lighting, floating 3D hero artwork, and reveal-on-scroll sections.
+- Refined, restrained glass surfaces, ambient lighting, floating 3D hero artwork, and reveal-on-scroll sections.
 - Project filters and interactive case-study dialogs.
-- Dark / light themes.
+- Dark-first theme system with a draggable elastic pull-cord and expanding ripple transition between themes.
+- Warm, low-glare light theme with softened neutral surfaces.
 - No database or server-side content store. Portfolio content is versioned with the source.
 
 ## Design system
-- Display typeface: Rooyin Free (OFL-1.1), loaded locally through `next-persian-fonts`.
-- Latin body typeface: Space Grotesk.
+- English typeface: Space Grotesk for headings, navigation, and body copy.
+- Persian typeface: Vazirmatn Variable for headings, navigation, and body copy.
 - Persian body typeface: Vazirmatn Variable, bundled locally through `next-persian-fonts`.
-- Theme switching: accessible draggable pull-cord; first visit defaults to dark mode and the user's chosen theme is remembered in local storage.
+- Theme switching: accessible draggable pull-cord; first visit defaults to dark mode, the selected theme is remembered in local storage, and supported browsers use a circular View Transition reveal from the pull-cord.
 
 ## Featured work
 - [UniApp](https://myuniapp.ir) — [source](https://github.com/re-ygh/UniApp)
