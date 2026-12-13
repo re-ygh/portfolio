@@ -385,12 +385,12 @@ body{font-family:var(--font-latin),sans-serif}
  opacity:.76;
  pointer-events:none;
 }
-.site .orbit-one{animation:orbit-horizontal-one 19s linear infinite}
+.site .orbit-one{animation:orbit-horizontal-one 15s linear infinite}
 .site .orbit-two{
  width:310px;height:310px;
  border-color:rgba(255,190,137,.25);
  box-shadow:0 0 19px rgba(255,148,91,.08),inset 0 0 12px rgba(255,178,116,.035);
- animation:orbit-horizontal-two 13s linear infinite reverse;
+ animation:orbit-horizontal-two 10.5s linear infinite reverse;
 }
 .site .orbit-two:before{opacity:.58;filter:blur(.35px)}
 .site .orbit-satellite{
@@ -429,7 +429,7 @@ body{font-family:var(--font-latin),sans-serif}
   linear-gradient(90deg,rgba(255,255,255,.02),rgba(255,190,130,.16) 48%,rgba(17,26,43,.12));
  background-size:220% 100%,100% 100%;
  background-position:0 0,0 0;
- animation:planet-longitude 15s linear infinite;
+ animation:planet-longitude 12s linear infinite;
  -webkit-mask-image:radial-gradient(ellipse at center,#000 43%,rgba(0,0,0,.82) 63%,transparent 78%);
  mask-image:radial-gradient(ellipse at center,#000 43%,rgba(0,0,0,.82) 63%,transparent 78%);
 }
@@ -455,7 +455,7 @@ body{font-family:var(--font-latin),sans-serif}
  transform:rotateX(68deg);
  box-shadow:0 0 9px rgba(255,192,137,.12);
  pointer-events:none;
- animation:planet-equator-turn 10s linear infinite;
+ animation:planet-equator-turn 8.5s linear infinite;
 }
 .site .planet-equator span{
  position:absolute;left:50%;top:-3px;width:24%;height:2px;
@@ -511,4 +511,11 @@ body{font-family:var(--font-latin),sans-serif}
 /* Respect reduced-motion preferences without freezing the visual at an awkward state. */
 @media(prefers-reduced-motion:reduce){
  .site .orbit-one,.site .orbit-two,.site .planet-surface,.site .planet-surface:before,.site .planet-equator,.site .planet-equator span,.site .planet-spark,.site .glass-sphere:after{animation:none!important}
+}
+
+@media(max-width:650px){
+ .site .orbit{width:min(88vw,390px);height:min(88vw,390px)}
+ .site .orbit-two{width:min(70vw,310px);height:min(70vw,310px)}
+ .site .orbit-one .orbit-satellite{transform:translate(-50%,-50%) translateX(136px)}
+ .site .orbit-two .orbit-satellite{transform:translate(-50%,-50%) translateX(108px)}
 }
