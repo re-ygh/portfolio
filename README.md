@@ -1,0 +1,44 @@
+# Reza Yaghoubi — Personal Portfolio
+
+Bilingual (English/Persian) personal engineering portfolio built with Next.js, TypeScript, custom CSS, GSAP-ready motion architecture, and a liquid-glass visual system.
+
+## Features
+- English and Persian content with independent LTR / RTL document direction.
+- Responsive layout and accessible reduced-motion fallback.
+- Liquid-glass navigation, cards, ambient lighting, floating 3D hero artwork, and reveal-on-scroll sections.
+- Project filters and interactive case-study dialogs.
+- Dark / light themes.
+- No database or server-side content store. Portfolio content is versioned with the source.
+
+## Featured work
+- [UniApp](https://myuniapp.ir) — [source](https://github.com/re-ygh/UniApp)
+- [MineWear](https://minewear.ir) — [source](https://github.com/re-ygh/mine-wear-src)
+- [RL Workflow Scheduling](https://github.com/re-ygh/rl-workflow-scheduling-challenge)
+- [Low-Light Image Enhancement](https://github.com/re-ygh/low-light-image-enhancement)
+- [ALFS Scheduler](https://github.com/re-ygh/Anushiravan_Level_Fair_Scheduler)
+- [Mobyar](https://github.com/re-ygh/mobyar)
+- [Smart Campus Platform](https://github.com/re-ygh/smart-campus-platform)
+- [Chess Crusader](https://github.com/re-ygh/chess-crusader)
+- [Twitter-like Client / Server](https://github.com/re-ygh/twitter)
+
+## Local development
+```bash
+npm install
+npm run dev
+```
+
+Open http://localhost:3000.
+
+## Build
+```bash
+npm run build
+```
+
+## Content accuracy notes
+Project descriptions are based on the owner's supplied master CV and repository README files. The public LinkedIn profile metadata and listed skills/experience were reviewed. Individual LinkedIn activity posts and full certificate records were not available through the public profile extraction, so they are not fabricated or represented as a complete feed. Screenshots and original certificate image files should be added when supplied or when publicly accessible source URLs are confirmed.
+
+## Contact
+- Email: yaghoubi13.reza83@gmail.com
+- Telegram: https://t.me/Re_ygh
+- LinkedIn: https://www.linkedin.com/in/reza-yaghoubi-81a761353
+- GitHub: https://github.com/re-ygh
