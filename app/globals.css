@@ -467,3 +467,22 @@ body{font-family:var(--font-latin),sans-serif}
 }
 .site.light .floating-chip small{color:#68665f}
 @media(max-width:650px){.site .glass-sphere{width:clamp(148px,48vw,218px);height:clamp(148px,48vw,218px)}}
+
+/* Touch: a short hold arms drag; movement before the hold remains native scrolling. */
+@media(pointer:coarse){
+ .site .hero-art .floating-chip{
+  -webkit-touch-callout:none;
+  -webkit-user-select:none;
+  user-select:none;
+  touch-action:pan-y;
+ }
+ .site .hero-art .floating-chip.chip-pressing{
+  border-color:rgba(255,205,151,.58);
+  box-shadow:inset 0 1px 1px rgba(255,255,255,.22),0 0 0 4px rgba(255,177,108,.11),0 12px 30px rgba(0,0,0,.2);
+  transform:scale(1.025);
+ }
+ .site.light .hero-art .floating-chip.chip-pressing{
+  border-color:rgba(155,105,65,.42);
+  box-shadow:inset 0 1px 1px rgba(255,255,255,.7),0 0 0 4px rgba(165,112,72,.10),0 12px 30px rgba(70,58,42,.10);
+ }
+}
