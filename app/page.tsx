@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState, type PointerEvent as ReactPointerEvent, type MouseEvent as ReactMouseEvent } from "react";
 import { ArrowDown, ArrowUpRight, Github, Linkedin, Mail, Menu, Moon, Sun, X, Send, Globe2, Code2, Sparkles, ExternalLink, GraduationCap, BriefcaseBusiness, Terminal, Layers3 } from "lucide-react";
 
 type Lang = "en" | "fa";
@@ -62,6 +62,12 @@ const groups = ["product","research","systems"];
 export default function Home(){
  const [lang,setLang]=useState<Lang>("en");
  const [theme,setTheme]=useState<"dark"|"light">("dark");
+ const [ropePull,setRopePull]=useState(0);
+ const [ropeOffset,setRopeOffset]=useState(0);
+ const [ropeDragging,setRopeDragging]=useState(false);
+ const ropeStart=useRef({x:0,y:0,pull:0});
+ const ropeDraggingRef=useRef(false);
+ const ropeTriggered=useRef(false);
  const [filter,setFilter]=useState("all");
  const [menu,setMenu]=useState(false);
  const [selected,setSelected]=useState<string|null>(null);
@@ -69,6 +75,13 @@ export default function Home(){
  const visible=useMemo(()=>t.items.filter(p=>filter==="all"||p.category===filter),[t.items,filter]);
  const selectedProject=t.items.find(p=>p.id===selected);
  useEffect(()=>{document.documentElement.lang=lang;document.documentElement.dir=rtl?"rtl":"ltr"},[lang,rtl]);
+ useEffect(()=>{const saved=window.localStorage.getItem("portfolio-theme");if(saved==="light")setTheme("light")},[]);
+ useEffect(()=>{window.localStorage.setItem("portfolio-theme",theme)},[theme]);
+ const toggleTheme=()=>setTheme(current=>current==="dark"?"light":"dark");
+ const onRopePointerDown=(event:ReactPointerEvent<HTMLButtonElement>)=>{event.preventDefault();ropeDraggingRef.current=true;ropeTriggered.current=false;setRopeDragging(true);ropeStart.current={x:event.clientX,y:event.clientY,pull:ropePull};event.currentTarget.setPointerCapture(event.pointerId)};
+ const onRopePointerMove=(event:ReactPointerEvent<HTMLButtonElement>)=>{if(!ropeDraggingRef.current)return;const pull=Math.max(0,Math.min(138,ropeStart.current.pull+event.clientY-ropeStart.current.y));const offset=Math.max(-24,Math.min(24,(event.clientX-ropeStart.current.x)*.45));setRopePull(pull);setRopeOffset(offset);if(pull>=76&&!ropeTriggered.current){ropeTriggered.current=true;toggleTheme()}};
+ const finishRopeDrag=()=>{ropeDraggingRef.current=false;setRopeDragging(false);setRopePull(0);setRopeOffset(0)};
+ const onRopeClick=(event:ReactMouseEvent<HTMLButtonElement>)=>{if(event.detail===0)toggleTheme()};
  useEffect(()=>{
   const els=document.querySelectorAll(".reveal");
   const io=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add("shown");io.unobserve(e.target)}}),{threshold:.1});
@@ -84,8 +97,20 @@ export default function Home(){
   <header className="navbar glass">
    <a className="brand" href="#home"><span className="brand-icon">R.</span><span>REZA YAGHOUBI</span></a>
    <nav className={menu?"nav-links open":"nav-links"}>{t.nav.map((n,i)=><a key={n} href={`#${navIds[i]}`} onClick={()=>setMenu(false)}>{n}</a>)}</nav>
-   <div className="nav-actions"><button className="icon-btn" onClick={()=>setTheme(theme==="dark"?"light":"dark")} aria-label="Toggle theme">{theme==="dark"?<Sun size={16}/>:<Moon size={16}/>}</button><button className="lang-btn" onClick={()=>setLang(rtl?"en":"fa")}>{t.language}</button><button className="icon-btn mobile-menu" onClick={()=>setMenu(!menu)} aria-label="Menu">{menu?<X size={17}/>:<Menu size={17}/>}</button></div>
+   <div className="nav-actions"><button className="lang-btn" onClick={()=>setLang(rtl?"en":"fa")}>{t.language}</button><button className="icon-btn mobile-menu" onClick={()=>setMenu(!menu)} aria-label="Menu">{menu?<X size={17}/>:<Menu size={17}/>}</button></div>
   </header>
+  <div className={"rope-control"+(ropeDragging?" dragging":"")} aria-label="Theme switch rope">
+   <svg className="rope-svg" viewBox="0 0 100 250" aria-hidden="true">
+    <defs><linearGradient id="rope-metal" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stopColor="#6d6255"/><stop offset=".45" stopColor="#f1d6a9"/><stop offset="1" stopColor="#8b7558"/></linearGradient></defs>
+    <path d={"M50 0 C50 27 "+(50+ropeOffset*.08)+" 49 "+(50+ropeOffset*.28)+" 68 S "+(50+ropeOffset*.72)+" "+(88+ropePull*.65)+" "+(50+ropeOffset)+" "+(105+ropePull)} fill="none" stroke="rgba(0,0,0,.38)" strokeWidth="5" strokeLinecap="round"/>
+    <path d={"M50 0 C50 27 "+(50+ropeOffset*.08)+" 49 "+(50+ropeOffset*.28)+" 68 S "+(50+ropeOffset*.72)+" "+(88+ropePull*.65)+" "+(50+ropeOffset)+" "+(105+ropePull)} fill="none" stroke="url(#rope-metal)" strokeWidth="2.2" strokeLinecap="round"/>
+    <circle cx={50+ropeOffset} cy={105+ropePull} r="3.3" fill="#f5d7a6"/>
+   </svg>
+   <button className="rope-handle" style={{top:(105+ropePull)+"px",left:"calc(50% + "+ropeOffset+"px)"}} onPointerDown={onRopePointerDown} onPointerMove={onRopePointerMove} onPointerUp={finishRopeDrag} onPointerCancel={finishRopeDrag} onClick={onRopeClick} aria-label={theme==="dark"?"Pull down to switch to light mode":"Pull down to switch to dark mode"} title={theme==="dark"?"Pull for Light Mode":"Pull for Dark Mode"}>
+    <span className="rope-handle-core">{theme==="dark"?<Sun size={13}/>:<Moon size={13}/>}</span>
+   </button>
+   <span className="rope-label">{theme==="dark"?"PULL FOR LIGHT":"PULL FOR DARK"}</span>
+  </div>
   <main id="home">
    <section className="hero wrap">
     <div className="hero-copy">
