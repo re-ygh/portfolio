@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useRef, useState, type PointerEvent as ReactPointerEvent, type MouseEvent as ReactMouseEvent } from "react";
 import { flushSync } from "react-dom";
-import { ArrowDown, ArrowUpRight, Github, Linkedin, Mail, Menu, Moon, Sun, X, Send, Globe2, Code2, Sparkles, ExternalLink, GraduationCap, BriefcaseBusiness, Terminal, Layers3 } from "lucide-react";
+import { ArrowDown, ArrowUpRight, Github, Linkedin, Mail, Menu, Moon, Sun, X, Send, Globe2, Code2, Sparkles, ExternalLink, GraduationCap, BriefcaseBusiness, Layers3 } from "lucide-react";
 
 type Lang = "en" | "fa";
 const copy = {
@@ -59,7 +59,6 @@ const copy = {
  ],education:"۰۵ / تحصیلات",educationTitle:"یادگیری،",educationAccent:"مسیر همیشگی.",degree:"کارشناسی مهندسی کامپیوتر",university:"دانشگاه گیلان",period:"۱۴۰۱ — ۱۴۰۶",languageTitle:"زبان‌ها",persian:"فارسی — زبان مادری",english:"انگلیسی — مسلط",certs:"دوره‌ها و توسعه حرفه‌ای",certText:"دوره‌های منتخب HTML/CSS، JavaScript، React، یادگیری ماشین، DevOps و LPIC-1. جزئیات تکمیلی دوره‌ها و گواهی‌ها در LinkedIn قرار دارند.",contactLabel:"۰۶ / ارتباط با من",contactTitle:"ایده‌ای در ذهن داری؟",contactAccent:"با هم واقعی‌اش کنیم.",contactText:"برای فرصت‌های ریموت، همکاری‌های جذاب و گفت‌وگو درباره ساخت محصولات خوب آماده‌ام.",email:"ارسال ایمیل",footer:"با کنجکاوی ساخته شده؛ با دقت مهندسی شده.",resume:"دریافت رزومه",language:"English"
  }
 };
-const groups = ["product","research","systems"];
 export default function Home(){
  const [lang,setLang]=useState<Lang>("en");
  const [theme,setTheme]=useState<"dark"|"light">("dark");
