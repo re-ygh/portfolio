@@ -5,6 +5,8 @@ Bilingual (English/Persian) personal engineering portfolio built with Next.js, T
 ## Features
 - English and Persian content with independent LTR / RTL document direction.
 - Responsive layout and accessible reduced-motion fallback.
+- Sticky navigation with the theme pull-cord anchored to the same header across desktop, tablet, and mobile.
+- Slowly rotating hero sphere with a moving specular highlight and subtle surface refraction.
 - Refined, restrained glass surfaces, ambient lighting, floating 3D hero artwork, and reveal-on-scroll sections.
 - Project filters and interactive case-study dialogs.
 - Subtle proximity-based magnetic movement for buttons and interactive links; project, skill, and statistic cards remain stationary.
