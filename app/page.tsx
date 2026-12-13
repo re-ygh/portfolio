@@ -361,7 +361,7 @@ export default function Home(){
    <section className="section wrap reveal" id="education">
     <div className="section-heading"><div><small>{t.education}</small><h2>{t.educationTitle}<br/><em>{t.educationAccent}</em></h2></div><p>{t.period}</p></div>
     <div className="education-grid">
-     <article className="education-card glass"><GraduationCap size={22}/><small>{t.degree}</small><h3>{t.university}</h3><span>{t.period}</span></article>
+     <article className="education-card glass education-university-card"><img className="education-university-logo" src="/university-guilan-logo.webp" alt={rtl?"نشان دانشگاه گیلان":"University of Guilan logo"} width={138} height={138}/><small>{t.degree}</small><h3>{t.university}</h3><span>{t.period}</span></article>
      <article className="education-card glass"><Globe2 size={22}/><small>{t.languageTitle}</small><h3>{t.persian}</h3><h3>{t.english}</h3></article>
      <article className="education-card glass"><BriefcaseBusiness size={22}/><small>{t.certs}</small><p>{t.certText}</p><a href="https://www.linkedin.com/in/reza-yaghoubi-81a761353/" target="_blank" rel="noreferrer">LinkedIn <ArrowUpRight size={13}/></a></article>
     </div>

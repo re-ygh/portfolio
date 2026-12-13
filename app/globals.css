@@ -736,3 +736,14 @@ body{font-family:var(--font-latin),sans-serif}
 .site.light .availability-bird-flight{color:#b96f45;filter:drop-shadow(0 2px 8px rgba(185,111,69,.46))}
 @media(max-width:650px){.site .availability-badge{padding:10px 14px;gap:10px;font-size:12px}.site.rtl .availability-badge-fa{font-size:14.5px;min-height:54px;padding:11px 15px;gap:12px}.site .availability-bird-flight{width:37px;height:30px}}
 @media(prefers-reduced-motion:reduce){.site .availability-dot{animation:none}.site .availability-bird-flight{animation:none;left:calc(100% + 20px);top:50%}.site .availability-bird-flight:before,.site .availability-bird-flight:after{display:none}.site .availability-bird,.site .availability-bird .bird-wing{animation:none}.site .availability-wrap.bird-hunt .availability-bird-flight{transition:none}}
+
+/* University of Guilan identity: three smooth turns on card hover, then a gentle reverse return. */
+.site .education-university-card{position:relative;transform:translateY(0);transition:transform .45s cubic-bezier(.2,.75,.2,1),border-color .35s,box-shadow .35s}
+.site .education-university-card:hover{transform:translateY(-4px);border-color:rgba(239,163,104,.42);box-shadow:0 16px 38px rgba(0,0,0,.18),0 0 24px rgba(229,142,76,.10)}
+.site .education-university-logo{display:block;width:86px;height:86px;object-fit:cover;border-radius:50%;margin:0 0 17px;transform:translateY(0) rotate(0deg);transform-origin:50% 50%;transition:transform 1.55s cubic-bezier(.18,.72,.18,1),filter .5s;will-change:transform;backface-visibility:hidden;filter:drop-shadow(0 5px 10px rgba(0,0,0,.13))}
+.site .education-university-card:hover .education-university-logo{transform:translateY(-8px) rotate(1080deg);filter:drop-shadow(0 10px 14px rgba(231,151,92,.22))}
+.site.light .education-university-card:hover{border-color:rgba(177,111,65,.38);box-shadow:0 15px 32px rgba(110,86,62,.12),0 0 22px rgba(195,133,83,.10)}
+.site.light .education-university-logo{filter:drop-shadow(0 5px 10px rgba(75,62,47,.10))}
+.site.light .education-university-card:hover .education-university-logo{filter:drop-shadow(0 10px 14px rgba(156,104,62,.20))}
+@media(max-width:650px){.site .education-university-logo{width:78px;height:78px;margin-bottom:14px}}
+@media(prefers-reduced-motion:reduce){.site .education-university-card,.site .education-university-logo{transition:none}.site .education-university-card:hover{transform:none}.site .education-university-card:hover .education-university-logo{transform:none}}
