@@ -130,7 +130,7 @@ export default function Home(){
   if(!window.matchMedia("(pointer: fine)").matches||window.matchMedia("(prefers-reduced-motion: reduce)").matches)return;
   const root=document.querySelector<HTMLElement>(".site");
   if(!root)return;
-  const selector='button:not(.rope-handle), a.btn, .nav-links a, .project-links a, .project-links button, .scroll-hint, .skill-card, .skill-card label, .project-info .tags span, .modal .tags span';
+  const selector='button:not(.rope-handle), a.btn, .nav-links a, .project-links a, .project-links button, .scroll-hint, .skill-card, .skill-card label, .project-info .tags span, .modal .tags span, .hero-art .glass-sphere, .hero-art .floating-chip';
   let controls:HTMLElement[]=[];
   const refreshControls=()=>{
    controls=Array.from(root.querySelectorAll<HTMLElement>(selector));
@@ -215,7 +215,21 @@ export default function Home(){
      <div className="hero-stats"><div><b>{t.focus}</b><span>{t.focusSub}</span></div><div><b>{t.build}</b><span>{t.buildSub}</span></div><div><b>{t.remote}</b><span>{t.remoteSub}</span></div></div>
      <a className="scroll-hint" href="#about"><span/>{t.scroll}<ArrowDown size={13}/></a>
     </div>
-    <div className="hero-art" aria-label="Abstract liquid glass 3D artwork"><div className="orbit orbit-one"/><div className="orbit orbit-two"/><div className="glass-sphere"><div className="sphere-shine"/></div><div className="floating-chip chip-one glass"><Sparkles size={15}/><div><b>Creative Engineering</b><small>Ideas → Experiences</small></div></div><div className="floating-chip chip-two glass"><Code2 size={15}/><div><b>Build · Ship · Iterate</b><small>Always improving</small></div></div><div className="floating-chip chip-three glass"><Layers3 size={15}/><div><b>Full-stack</b><small>Web · Product</small></div></div><div className="art-caption">DESIGN × ENGINEERING × PRODUCT</div></div>
+    <div className="hero-art" aria-label="Animated orbital planet with rotating horizontal rings">
+     <div className="orbit orbit-one"><span className="orbit-satellite"/></div>
+     <div className="orbit orbit-two"><span className="orbit-satellite"/></div>
+     <div className="glass-sphere">
+      <div className="planet-surface"/>
+      <div className="planet-equator"><span/></div>
+      <i className="planet-spark spark-one"/>
+      <i className="planet-spark spark-two"/>
+      <div className="sphere-shine"/>
+     </div>
+     <div className="floating-chip chip-one glass"><Sparkles size={15}/><div><b>Creative Engineering</b><small>Ideas → Experiences</small></div></div>
+     <div className="floating-chip chip-two glass"><Code2 size={15}/><div><b>Build · Ship · Iterate</b><small>Always improving</small></div></div>
+     <div className="floating-chip chip-three glass"><Layers3 size={15}/><div><b>Full-stack</b><small>Web · Product</small></div></div>
+     <div className="art-caption">DESIGN × ENGINEERING × PRODUCT</div>
+    </div>
    </section>
    <div className="ticker"><div>{[...t.ticker,...t.ticker].map((x,i)=><span key={i}>{x}<i>✳</i></span>)}</div></div>
    <section className="section wrap reveal" id="about"><div className="section-heading"><div><small>{t.aboutLabel}</small><h2>{t.aboutTitle}<br/><em>{t.aboutAccent}</em></h2></div><p>{t.aboutSub}</p></div><div className="about-grid"><p className="body-copy">{t.aboutText}</p><div className="stats-grid">{[t.stat1,t.stat2,t.stat3,t.stat4].map((x,i)=><div className="stat-card glass" key={x}><strong>{["0 → 1","∞","Full","Global"][i]}</strong><span>{x}</span></div>)}</div></div></section>
