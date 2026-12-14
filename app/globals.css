@@ -5,7 +5,7 @@ body{margin:0;background:#080a10;color:#f5f4f2;font-family:"DM Sans",sans-serif}
 button,a{-webkit-tap-highlight-color:transparent}
 a{color:inherit;text-decoration:none}
 .site{min-height:100vh;position:relative;overflow:hidden;background:#080a10;color:#f5f4f2;isolation:isolate;--glass:linear-gradient(135deg,rgba(255,255,255,.12),rgba(255,255,255,.025) 50%,rgba(255,255,255,.07));--glass-border:rgba(255,255,255,.16)}
-.site:before{content:"";position:fixed;inset:0;z-index:-3;pointer-events:none;background:radial-gradient(500px circle at var(--mx) var(--my),rgba(255,137,70,.075),transparent 65%),radial-gradient(ellipse at 78% 10%,rgba(116,66,45,.18),transparent 36%),radial-gradient(ellipse at 6% 45%,rgba(51,75,125,.16),transparent 34%),#080a10}
+.site:before{content:"";position:fixed;inset:0;z-index:-3;pointer-events:none;background:radial-gradient(500px circle at var(--mx) var(--my),rgba(255,137,70,.075),transparent 65%),radial-gradient(ellipse at 78% 10%,rgba(116,66,45,.18),transparent 36%),radial-gradient(ellipse at 6% 45%,rgba(51,75,125,.16),transparent 34%),#080a10;will-change:background}
 .site.light{background:#e9ebf1;color:#252936;--muted:#666c7c;--line:rgba(0,0,0,.12);--glass:linear-gradient(135deg,rgba(255,255,255,.83),rgba(255,255,255,.38));--glass-border:rgba(255,255,255,.85)}
 .site.light:before{background:radial-gradient(500px circle at var(--mx) var(--my),rgba(255,137,70,.12),transparent 65%),radial-gradient(ellipse at 78% 10%,#f4d4bf,transparent 36%),radial-gradient(ellipse at 6% 45%,#cbd7ee,transparent 34%),#e9ebf1}
 .rtl{font-family:"Vazirmatn","DM Sans",sans-serif}

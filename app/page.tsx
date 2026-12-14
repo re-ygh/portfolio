@@ -227,9 +227,13 @@ export default function Home(){
   refreshControls();
   const observer=new MutationObserver(refreshControls);
   observer.observe(root,{childList:true,subtree:true});
-  let pointerX=0,pointerY=0,frame=0;
+  let pointerX=window.innerWidth/2,pointerY=window.innerHeight/3,frame=0,pointerInside=true;
   const updateMagnetism=()=>{
    frame=0;
+   // Drive both theme ambient gradients with viewport pointer coordinates.
+   root.style.setProperty("--mx",pointerX+"px");
+   root.style.setProperty("--my",pointerY+"px");
+   if(!pointerInside){resetControls();return}
    controls.forEach(control=>{
     if(control.classList.contains("chip-in-flight"))return;
     const rect=control.getBoundingClientRect();
@@ -250,10 +254,10 @@ export default function Home(){
   const onPointerMove=(event:PointerEvent)=>{
    if(event.pointerType==="touch")return;
    pointerX=event.clientX;pointerY=event.clientY;
-   if(!root.contains(event.target as Node)){resetControls();return}
+   pointerInside=root.contains(event.target as Node);
    if(!frame)frame=requestAnimationFrame(updateMagnetism);
   };
-  const onLeave=()=>resetControls();
+  const onLeave=()=>{pointerInside=false;resetControls()};
   window.addEventListener("pointermove",onPointerMove,{passive:true});
   window.addEventListener("blur",onLeave);
   document.addEventListener("mouseleave",onLeave);
