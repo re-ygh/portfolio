@@ -10,7 +10,7 @@ const featured = [
     name: "UniApp",
     en: {
       type: "PRODUCT · INDEPENDENT",
-      desc: "A multi-semester academic platform bringing schedules, courses, assignments, exams, grades, GPA, and student workflows together.",
+      desc: "I founded and built UniApp so students can plan classes, track assignments and exams, and review grades and GPA across semesters.",
     },
     fa: {
       type: "محصول مستقل · پلتفرم وب",
@@ -35,11 +35,11 @@ const featured = [
     name: "MineWear",
     en: {
       type: "E-COMMERCE · PRODUCTION",
-      desc: "An end-to-end fashion e-commerce platform covering the product catalog, variants, inventory, cart, wishlist, discounts, checkout, payments, and admin workflows.",
+      desc: "I built this clothing store from the storefront to the backend and admin tools. It tracks stock by size and color and supports online and installment payments.",
     },
     fa: {
       type: "فروشگاه آنلاین · نسخه عملیاتی",
-      desc: "فروشگاه آنلاین پوشاک با پیاده‌سازی کامل؛ شامل کاتالوگ و تنوع محصولات، مدیریت موجودی، سبد خرید، علاقه‌مندی‌ها، تخفیف‌ها، فرایند ثبت سفارش و پرداخت و گردش‌کارهای پنل مدیریت.",
+      desc: "فروشگاه ماین‌ور را از ویترین خرید تا بک‌اند و پنل مدیریت ساختم. موجودی هر رنگ و سایز جداگانه ثبت می‌شود و مشتری می‌تواند نقدی یا قسطی پرداخت کند.",
     },
   },
   {

@@ -112,7 +112,12 @@ export default function ProjectGallery({ project, lang, number }: GalleryProps) 
                 </small>
               </div>
               <div className="window-content">
-                <Image src={`/projects/${id}/${slide.file}.webp`} alt="" fill draggable={false} />
+                <Image
+                  src={`/projects/${id}/${slide.file}.webp`}
+                  alt={slide[lang]}
+                  fill
+                  draggable={false}
+                />
               </div>
             </div>
           ))}
@@ -121,7 +126,7 @@ export default function ProjectGallery({ project, lang, number }: GalleryProps) 
           type="button"
           className="gallery-expand"
           aria-haspopup="dialog"
-          aria-label={rtl ? "نمایش بزرگ‌تر تصویر" : "Enlarge screenshot"}
+          aria-label={(rtl ? "نمایش بزرگ‌تر تصویر " : "Enlarge screenshot of ") + name + " — " + caption}
           onClick={() => {
             setExpanded(true);
             viewer.current?.showModal();

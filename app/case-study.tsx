@@ -24,7 +24,7 @@ const studies = {
   minewear: {
     en: {
       problem: "A shopper can return from a payment gateway before the store has a definitive answer. A retry leaves the store with one order and several payment attempts to account for.",
-      role: "I worked across the storefront, catalog, inventory, checkout, payment integrations and the admin tools used to run the store.",
+      role: "I built the storefront, backend and database, integrated the payment gateways, and developed the inventory and order management tools.",
       approach: "I tracked each payment attempt separately from its order. The backend keeps the provider and verification state for each attempt, so an uncertain result can be checked again or flagged for review.",
       result: "The store supports both online payment through ZarinPal and installments through TorobPay. A later attempt preserves the earlier payment history for follow-up.",
     },

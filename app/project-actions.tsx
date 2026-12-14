@@ -61,11 +61,17 @@ function ProjectLinks({ project, lang }: Props) {
   const fa = lang === "fa";
   return (
     <>
-      {project.url && <a href={project.url} target="_blank" rel="noreferrer">
+      {project.url && <a
+        aria-label={fa ? "مشاهده نسخه آنلاین " + project.name : "View live site for " + project.name}
+        href={project.url} target="_blank" rel="noreferrer"
+      >
         {fa ? "مشاهده نسخه آنلاین" : "View live site"} <ExternalLink size={12} aria-hidden="true" />
       </a>}
       {project.repo
-        ? <a href={project.repo} target="_blank" rel="noreferrer">
+        ? <a
+            aria-label={fa ? "کد منبع " + project.name : "Source code for " + project.name}
+            href={project.repo} target="_blank" rel="noreferrer"
+          >
             {fa ? "کد منبع" : "Source code"} <Github size={13} aria-hidden="true" />
           </a>
         : <PrivateSource live={!!project.url} fa={fa} />}
@@ -117,6 +123,7 @@ export default function ProjectActions({ project, lang }: Props) {
     <>
       <div className={project.gallery ? "project-links" : "academic-links"}>
         <button type="button" className="study-trigger" aria-haspopup="dialog"
+          aria-label={lang === "fa" ? "مشاهده مطالعهٔ موردی " + project.name : "View case study for " + project.name}
           onClick={() => setOpen(true)}>
           {lang === "fa" ? "مشاهده مطالعهٔ موردی" : "View case study"} <ArrowUpRight size={14} aria-hidden="true" />
         </button>

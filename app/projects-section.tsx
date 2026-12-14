@@ -69,7 +69,7 @@ export function Projects({ lang }: { lang: Lang }) {
           {academicItems.map((p, i) => (
             <article className="academic-card glass" data-project={p.id} key={p.id}>
               <div className="academic-meta">
-                <span>0{i + 1}</span>
+                <span>{(i + 1).toLocaleString(lang, { minimumIntegerDigits: 2 })}</span>
                 <span>{p.type}</span>
               </div>
               <h4>{p.name}</h4>
