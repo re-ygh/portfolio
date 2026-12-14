@@ -18,6 +18,9 @@ test.describe("public pages without JavaScript", () => {
       await expect(page.locator("html")).toHaveAttribute("dir", dir);
       await expect(page).toHaveTitle(new RegExp(name));
       await expect(page.locator("h1")).toHaveCount(1);
+      await expect(page.locator(".rope-handle")).toBeDisabled();
+      await expect(page.locator(".filters button").first()).toBeDisabled();
+      await expect(page.locator(".lang-btn")).toHaveAttribute("href", lang === "fa" ? "/" : "/fa");
       await expect(page.locator(".lead")).toContainText(name);
       await expect(page.locator('meta[name="robots"][content*="noindex"]')).toHaveCount(0);
       const canonical = domain + (lang === "fa" ? "/fa" : "");

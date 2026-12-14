@@ -1,3 +1,4 @@
+import { ClientButton } from "./client-button";
 import {
   useRef,
   useState,
@@ -179,7 +180,7 @@ export function ThemeCord({
         <circle cx="50" cy="3" r="4" fill="#b79b72" stroke="#f4d9a8" strokeWidth="1" />
         <circle cx={50 + ropeOffset} cy={105 + ropePull} r="3.5" fill="#f5d7a6" />
       </svg>
-      <button
+      <ClientButton
         className="rope-handle"
         style={{ top: 105 + ropePull + "px", left: "calc(50% + " + ropeOffset + "px)" }}
         onPointerDown={onRopePointerDown}
@@ -210,7 +211,7 @@ export function ThemeCord({
         <span className="rope-handle-core" key={theme}>
           {theme === "dark" ? <Sun size={15} strokeWidth={1.8} /> : <Moon size={15} strokeWidth={1.8} />}
         </span>
-      </button>
+      </ClientButton>
       <span className="rope-label" aria-hidden="true">
         {rtl
           ? theme === "dark"

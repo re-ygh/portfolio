@@ -1,3 +1,4 @@
+import { ClientButton } from "./client-button";
 import Image from "next/image";
 import { ChevronLeft, ChevronRight, Maximize2, X, ZoomIn, ZoomOut } from "lucide-react";
 import { useRef, useState } from "react";
@@ -122,8 +123,7 @@ export default function ProjectGallery({ project, lang, number }: GalleryProps) 
             </div>
           ))}
         </div>
-        <button
-          type="button"
+        <ClientButton
           className="gallery-expand"
           aria-haspopup="dialog"
           aria-label={(rtl ? "نمایش بزرگ‌تر تصویر " : "Enlarge screenshot of ") + name + " — " + caption}
@@ -133,18 +133,18 @@ export default function ProjectGallery({ project, lang, number }: GalleryProps) 
           }}
         >
           <Maximize2 size={16} />
-        </button>
+        </ClientButton>
       </div>
       <div className="project-gallery-controls">
-        <button type="button" className="gallery-arrow" onClick={() => move(-1)} aria-label={previous}>
+        <ClientButton className="gallery-arrow" onClick={() => move(-1)} aria-label={previous}>
           {rtl ? <ChevronRight /> : <ChevronLeft />}
-        </button>
+        </ClientButton>
         <span className="gallery-status" aria-live="polite" aria-atomic="true">
           {gallery[current][lang]} ({format(current + 1)} / {format(count)})
         </span>
-        <button type="button" className="gallery-arrow" onClick={() => move(1)} aria-label={next}>
+        <ClientButton className="gallery-arrow" onClick={() => move(1)} aria-label={next}>
           {rtl ? <ChevronLeft /> : <ChevronRight />}
-        </button>
+        </ClientButton>
       </div>
       {number !== undefined && (
         <span className="project-no" aria-hidden="true">

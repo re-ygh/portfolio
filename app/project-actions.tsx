@@ -1,3 +1,4 @@
+import { ClientButton } from "./client-button";
 import { lazy, Suspense, useEffect, useRef, useState } from "react";
 import { ArrowUpRight, ExternalLink, Github, LockKeyhole, X } from "lucide-react";
 import ProjectGallery, { type Screenshot } from "./project-gallery";
@@ -44,7 +45,7 @@ function PrivateSource({ live, fa }: { live: boolean; fa: boolean }) {
   }
 
   return (
-    <button type="button" className="private-source" data-feedback={attempt > 0} onClick={explain}>
+    <ClientButton className="private-source" data-feedback={attempt > 0} onClick={explain}>
       <LockKeyhole ref={lock} size={15} aria-hidden="true" />
       <span>
         {fa ? "کد منبع" : "Source code"}
@@ -53,7 +54,7 @@ function PrivateSource({ live, fa }: { live: boolean; fa: boolean }) {
           {attempt > 0 && <span>{fa ? "کد در دسترس عموم نیست" : "Source access is private"}</span>}
         </small>
       </span>
-    </button>
+    </ClientButton>
   );
 }
 
@@ -122,11 +123,11 @@ export default function ProjectActions({ project, lang }: Props) {
   return (
     <>
       <div className={project.gallery ? "project-links" : "academic-links"}>
-        <button type="button" className="study-trigger" aria-haspopup="dialog"
+        <ClientButton className="study-trigger" aria-haspopup="dialog"
           aria-label={lang === "fa" ? "مشاهده مطالعهٔ موردی " + project.name : "View case study for " + project.name}
           onClick={() => setOpen(true)}>
           {lang === "fa" ? "مشاهده مطالعهٔ موردی" : "View case study"} <ArrowUpRight size={14} aria-hidden="true" />
-        </button>
+        </ClientButton>
         <ProjectLinks project={project} lang={lang} />
       </div>
       {open && <StudyDialog project={project} lang={lang} dismiss={() => setOpen(false)} />}

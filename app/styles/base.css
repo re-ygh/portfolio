@@ -18,6 +18,9 @@ button,
 a {
   -webkit-tap-highlight-color: transparent;
 }
+.site button:disabled {
+  cursor: wait;
+}
 a {
   color: inherit;
   text-decoration: none;

@@ -22,6 +22,7 @@ test("the saved language and theme survive a reload and mobile navigation return
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("/");
   await page.locator(".lang-btn").click();
+  await expect(page.locator(".rope-handle")).toBeEnabled();
   await page.locator(".rope-handle").press("Enter");
   await expect(page.locator(".site")).toHaveClass(/light rtl/);
   await page.reload();
@@ -44,7 +45,10 @@ for (const fa of [false, true]) {
   test(`project and case study navigation in ${fa ? "Persian" : "English"}`, async ({ page }) => {
     if (fa) await page.setViewportSize({ width: 360, height: 760 });
     await page.goto("/");
-    if (fa) await page.locator(".lang-btn").click();
+    if (fa) {
+      await page.locator(".lang-btn").click();
+      await expect(page.locator("html")).toHaveAttribute("lang", "fa");
+    }
     const card = page.locator('[data-project="lifehq"]');
     await expect(page.locator(".project-card")).toHaveCount(6);
     await expect(page.locator(".study-trigger")).toHaveCount(19);

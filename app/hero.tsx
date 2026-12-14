@@ -1,3 +1,4 @@
+import { ClientButton } from "./client-button";
 import { useRef, useState, useEffect } from "react";
 import { Sparkles, Code2, Layers3, Pause, Play } from "lucide-react";
 import { useOrbitalHero } from "./orbital-hero";
@@ -12,8 +13,7 @@ export function Hero({ t, rtl }: { t: Copy; rtl: boolean }) {
       <section className="hero wrap">
         <div className="hero-copy">
           <div className="availability-wrap">
-            <button
-              type="button"
+            <ClientButton
               className={"eyebrow availability-badge" + (rtl ? " availability-badge-fa" : "")}
               onClick={(e) => {
                 const wrap = e.currentTarget.parentElement;
@@ -28,7 +28,7 @@ export function Hero({ t, rtl }: { t: Copy; rtl: boolean }) {
             >
               <span className="pulse availability-dot" />
               <span className="availability-text">{t.available}</span>
-            </button>
+            </ClientButton>
             <span className="availability-bird-flight" aria-hidden="true">
               <svg className="availability-bird" viewBox="0 0 100 72">
                 <g className="bird-tail">
@@ -152,15 +152,14 @@ export function Hero({ t, rtl }: { t: Copy; rtl: boolean }) {
         </div>
       </section>
       <div className="ticker" role="group" aria-label={rtl ? "حوزه‌های تخصصی" : "Areas of focus"}>
-        <button
-          type="button"
+        <ClientButton
           className="ticker-toggle"
           aria-pressed={paused}
           aria-label={rtl ? "توقف حرکت نوار" : "Pause scrolling"}
           onClick={() => setPaused(!paused)}
         >
           {paused ? <Play size={14} aria-hidden="true" /> : <Pause size={14} aria-hidden="true" />}
-        </button>
+        </ClientButton>
         <div className="ticker-track">
           <div className="ticker-sequence">
             {t.ticker.map((x, i) => (

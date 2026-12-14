@@ -1,3 +1,4 @@
+import { ClientButton } from "./client-button";
 import { useMemo, useState } from "react";
 import { copy, type Lang } from "./copy";
 import { getProjects } from "./projects";
@@ -27,14 +28,14 @@ export function Projects({ lang }: { lang: Lang }) {
           ["product", t.product],
           ["frontend", t.frontend],
         ].map(([k, v]) => (
-          <button
+          <ClientButton
             key={k}
             aria-pressed={filter === k}
             className={filter === k ? "active" : ""}
             onClick={() => setFilter(k)}
           >
             {v}
-          </button>
+          </ClientButton>
         ))}
       </div>
       <div className="project-grid">

@@ -1,4 +1,5 @@
 "use client";
+import { ClientButton } from "./client-button";
 import { useState, useEffect, useRef, useLayoutEffect } from "react";
 import { profiles } from "./site";
 import Image from "next/image";
@@ -103,7 +104,7 @@ export default function Portfolio({ lang }: { lang: Lang }) {
           >
             {t.language}
           </a>
-          <button
+          <ClientButton
             ref={menuButton}
             aria-controls="navigation"
             aria-expanded={menu}
@@ -112,7 +113,7 @@ export default function Portfolio({ lang }: { lang: Lang }) {
             aria-label={rtl ? "منو" : "Menu"}
           >
             {menu ? <X size={17} /> : <Menu size={17} />}
-          </button>
+          </ClientButton>
         </div>
         <ThemeCord rtl={rtl} theme={theme} setTheme={changeTheme} />
       </header>
