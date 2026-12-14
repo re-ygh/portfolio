@@ -73,7 +73,7 @@ export default function Home() {
       <div className="grain" />
       <header className="navbar">
         <a className="brand" href="#home">
-          <span className="brand-icon">R.</span>
+          <span className="brand-icon">R</span>
           <span>REZA YAGHOUBI</span>
         </a>
         <nav id="navigation" className={menu ? "nav-links open" : "nav-links"}>
