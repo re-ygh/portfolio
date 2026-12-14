@@ -162,12 +162,12 @@ export default function HologramPortrait({ rtl }: { rtl: boolean }) {
         const horizontalMix = clamp((particle.x / WIDTH) * 0.76 + intensity * 0.12, 0, 1);
 
         // Retain the original point-cloud silhouette and strengthen only its pixel ink.
-        const warm = isLight ? [5, 104, 124] : [255, 174, 112];
-        const cool = isLight ? [43, 75, 143] : [92, 211, 255];
-        const colorR = Math.round(warm[0] + (cool[0] - warm[0]) * horizontalMix);
-        const colorG = Math.round(warm[1] + (cool[1] - warm[1]) * horizontalMix);
-        const colorB = Math.round(warm[2] + (cool[2] - warm[2]) * horizontalMix);
-        const colorBoost = isLight ? 0.88 + intensity * 0.18 : 0.78 + intensity * 0.3;
+        const warm = [255, 174, 112];
+        const cool = [92, 211, 255];
+        const colorR = isLight ? 14 : Math.round(warm[0] + (cool[0] - warm[0]) * horizontalMix);
+        const colorG = isLight ? 15 : Math.round(warm[1] + (cool[1] - warm[1]) * horizontalMix);
+        const colorB = isLight ? 17 : Math.round(warm[2] + (cool[2] - warm[2]) * horizontalMix);
+        const colorBoost = isLight ? 1 : 0.78 + intensity * 0.3;
         const r = Math.min(255, Math.round(colorR * colorBoost));
         const g = Math.min(255, Math.round(colorG * colorBoost));
         const b = Math.min(255, Math.round(colorB * colorBoost));
@@ -193,14 +193,14 @@ export default function HologramPortrait({ rtl }: { rtl: boolean }) {
         ctx.fillRect(x - size * 0.5, y - size * 0.5, size, size);
 
         if (luminance > 175 && particle.size > 1.4 && i % 5 === 0) {
-          ctx.fillStyle = "rgba(" + (isLight ? 12 : 255) + "," + (isLight ? 107 : 225) + "," + (isLight ? 130 : 190) + "," + (alpha * 0.58) + ")";
+          ctx.fillStyle = "rgba(" + (isLight ? 14 : 255) + "," + (isLight ? 15 : 225) + "," + (isLight ? 17 : 190) + "," + (alpha * 0.58) + ")";
           ctx.fillRect(x - size * 0.58, y - size * 0.58, size * 1.16, size * 1.16);
         }
       }
 
       // Faint scanlines keep the projection feeling digital without obscuring the portrait.
       if (!reducedMotion) {
-        ctx.fillStyle = "rgba(255,190,135,0.025)";
+        ctx.fillStyle = isLight ? "rgba(0,0,0,0.025)" : "rgba(255,190,135,0.025)";
         for (let y = 3; y < HEIGHT; y += 8) ctx.fillRect(0, y, WIDTH, 0.45);
       }
 
