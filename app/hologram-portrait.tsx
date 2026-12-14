@@ -106,6 +106,9 @@ export default function HologramPortrait({ rtl }: { rtl: boolean }) {
     const worldX = (px: number) => (px / WIDTH - 0.5) * 3.25;
     const worldY = (py: number) => (0.5 - py / HEIGHT) * 4.06;
 
+    const worldX = (px: number) => (px / WIDTH - 0.5) * 3.25;
+    const worldY = (py: number) => (0.5 - py / HEIGHT) * 4.06;
+
     [160, 244].forEach((eyeX) => {
       const eyeRoot = new THREE.Group();
       eyeRoot.position.set(worldX(eyeX), worldY(188), 0.43);
