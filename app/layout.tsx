@@ -34,7 +34,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
           history.scrollRestoration = previousRestoration;
         }, { once: true });
       })();`}
-    </Script>ipt>
+    </Script>
     {children}
   </body></html>;
 }
