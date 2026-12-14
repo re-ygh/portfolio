@@ -161,7 +161,7 @@ export default function HologramPortrait({ rtl }: { rtl: boolean }) {
       eyes.push({ iris, socketMaterial, irisMaterial, pupilMaterial, glintMaterial });
     });
 
-    const pointer = { x: 0.5, y: 0.5, active: false };
+    const pointer = { x: 0.5, y: 0.5, active: false, gazeX: 0, gazeY: 0 };
     let gravity = 0;
     let gravityTarget = 0;
     let animationFrame = 0;
@@ -264,8 +264,8 @@ export default function HologramPortrait({ rtl }: { rtl: boolean }) {
 
       positionAttribute.needsUpdate = true;
 
-      const gazeX = pointer.active ? (pointer.x - 0.5) * 0.072 : 0;
-      const gazeY = pointer.active ? (pointer.y - 0.5) * 0.048 : 0;
+      const gazeX = pointer.gazeX;
+      const gazeY = pointer.gazeY;
       eyes.forEach((eye) => {
         eye.iris.position.x += (gazeX - eye.iris.position.x) * (reducedMotion ? 1 : 0.2);
         eye.iris.position.y += (gazeY - eye.iris.position.y) * (reducedMotion ? 1 : 0.2);
@@ -296,15 +296,23 @@ export default function HologramPortrait({ rtl }: { rtl: boolean }) {
 
     const readPointer = (event: PointerEvent) => {
       const rect = stage.getBoundingClientRect();
-      pointer.x = clamp((event.clientX - rect.left) / rect.width, 0, 1);
-      pointer.y = clamp((event.clientY - rect.top) / rect.height, 0, 1);
-      pointer.active = true;
-      gravityTarget = 1;
+      const localX = (event.clientX - rect.left) / rect.width;
+      const localY = (event.clientY - rect.top) / rect.height;
+      pointer.x = clamp(localX, 0, 1);
+      pointer.y = clamp(localY, 0, 1);
+      pointer.active = localX >= 0 && localX <= 1 && localY >= 0 && localY <= 1;
+      gravityTarget = pointer.active ? 1 : 0;
+
+      // The eyes follow the pointer across the whole page, not only while hovering the portrait.
+      pointer.gazeX = clamp((event.clientX - (rect.left + rect.width / 2)) / (rect.width * 0.55), -1, 1) * 0.052;
+      pointer.gazeY = clamp((event.clientY - (rect.top + rect.height / 2)) / (rect.height * 0.55), -1, 1) * 0.035;
       if (reducedMotion) renderFrame(performance.now());
     };
 
     const releasePointer = () => {
       pointer.active = false;
+      pointer.gazeX = 0;
+      pointer.gazeY = 0;
       gravityTarget = 0;
       if (reducedMotion) renderFrame(performance.now());
     };
@@ -312,6 +320,8 @@ export default function HologramPortrait({ rtl }: { rtl: boolean }) {
     const onPointerUp = (event: PointerEvent) => {
       if (event.pointerType === "touch" || event.pointerType === "pen") releasePointer();
     };
+
+    const onWindowBlur = () => releasePointer();
 
     const image = new Image();
     image.decoding = "async";
@@ -469,11 +479,10 @@ export default function HologramPortrait({ rtl }: { rtl: boolean }) {
     image.onerror = onImageError;
     image.src = IMAGE_SRC;
 
-    stage.addEventListener("pointermove", readPointer, { passive: true });
-    stage.addEventListener("pointerdown", readPointer, { passive: true });
-    stage.addEventListener("pointerup", onPointerUp, { passive: true });
-    stage.addEventListener("pointercancel", releasePointer, { passive: true });
-    stage.addEventListener("pointerleave", releasePointer, { passive: true });
+    window.addEventListener("pointermove", readPointer, { passive: true });
+    window.addEventListener("pointerdown", readPointer, { passive: true });
+    window.addEventListener("pointerup", onPointerUp, { passive: true });
+    window.addEventListener("blur", onWindowBlur);
 
     resizeObserver = new ResizeObserver(resize);
     resizeObserver.observe(stage);
@@ -492,11 +501,10 @@ export default function HologramPortrait({ rtl }: { rtl: boolean }) {
       if (animationFrame) cancelAnimationFrame(animationFrame);
       image.onload = null;
       image.onerror = null;
-      stage.removeEventListener("pointermove", readPointer);
-      stage.removeEventListener("pointerdown", readPointer);
-      stage.removeEventListener("pointerup", onPointerUp);
-      stage.removeEventListener("pointercancel", releasePointer);
-      stage.removeEventListener("pointerleave", releasePointer);
+      window.removeEventListener("pointermove", readPointer);
+      window.removeEventListener("pointerdown", readPointer);
+      window.removeEventListener("pointerup", onPointerUp);
+      window.removeEventListener("blur", onWindowBlur);
       window.removeEventListener("resize", resize);
       resizeObserver?.disconnect();
       themeObserver?.disconnect();
