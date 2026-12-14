@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useRef, useState, type PointerEvent as ReactPointerEvent, type MouseEvent as ReactMouseEvent } from "react";
 import { flushSync } from "react-dom";
 import { useOrbitalHero } from "./orbital-hero";
+import HologramPortrait from "./hologram-portrait";
 import { ArrowUpRight, ChevronLeft, ChevronRight, Github, Linkedin, Mail, Menu, Moon, Sun, X, Send, Globe2, Code2, Sparkles, ExternalLink, GraduationCap, BriefcaseBusiness, Layers3 } from "lucide-react";
 
 type Lang = "en" | "fa";
@@ -313,7 +314,7 @@ export default function Home(){
     </div>
    </section>
    <div className="ticker" aria-label={rtl?"حوزه‌های تخصصی":"Areas of focus"}><div className="ticker-track"><div className="ticker-sequence">{t.ticker.map((x,i)=><span key={i}>{x}<i>✳</i></span>)}</div><div className="ticker-sequence" aria-hidden="true">{t.ticker.map((x,i)=><span key={i}>{x}<i>✳</i></span>)}</div></div></div>
-   <section className="section wrap reveal" id="about"><div className="section-heading"><div><small>{t.aboutLabel}</small><h2>{t.aboutTitle}<br/><em>{t.aboutAccent}</em></h2></div><p>{t.aboutSub}</p></div><div className="about-grid"><p className="body-copy">{t.aboutText}</p></div></section>
+   <section className="section wrap reveal" id="about"><div className="section-heading about-heading"><div><small>{t.aboutLabel}</small><h2>{t.aboutTitle}<br/><em>{t.aboutAccent}</em></h2></div><div className="about-intro-visual"><p className="about-intro-copy">{t.aboutSub}</p><HologramPortrait rtl={rtl}/></div></div><div className="about-grid"><p className="body-copy">{t.aboutText}</p></div></section>
    <section className="section wrap reveal" id="experience"><div className="section-heading"><div><small>{t.experience}</small><h2>{t.experienceTitle}<br/><em>{t.experienceAccent}</em></h2></div><p>{t.experienceSub}</p></div><div className="experience-grid">{t.jobs.map((j,i)=><article className="experience-card glass" key={j[2]+"-"+j[1]+"-"+i}><div className="job-index">0{i+1}</div><div className="job-content"><small>{j[0]}</small><h3>{j[1]}</h3><b>{j[2]}</b><p>{j[3]}</p></div><ArrowUpRight className="job-arrow" size={17}/></article>)}</div></section>
    <section className="section wrap reveal" id="projects">
     <div className="section-heading"><div><small>{t.projects}</small><h2>{t.projectsTitle}<br/><em>{t.projectsAccent}</em></h2></div><p>{t.projectsSub}</p></div>
