@@ -3,9 +3,9 @@ import "./globals.css";
 import { vazirmatnVariable } from "next-persian-fonts/vazirmatn-variable";
 
 export const metadata: Metadata = {
-  title: "Reza Yaghoubi — Software Engineer",
+  title: "Reza Yaghoubi",
   description: "Software Engineer & Full-Stack Developer. Building thoughtful digital products from idea to production.",
-  openGraph: { title: "Reza Yaghoubi — Software Engineer", description: "Building digital experiences that make an impact.", type: "website" },
+  openGraph: { title: "Reza Yaghoubi", description: "Building digital experiences that make an impact.", type: "website" },
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {

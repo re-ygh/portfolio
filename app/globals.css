@@ -768,3 +768,7 @@ body{font-family:var(--font-latin),sans-serif}
 /* Match the language switch label to the typeface of the language it names. */
 .site .lang-btn:lang(fa){font-family:var(--font-persian),sans-serif}
 .site .lang-btn:lang(en){font-family:var(--font-latin),sans-serif}
+
+/* Make the footer email easy to spot and copy without overpowering the footer. */
+.site .footer a{font-size:12px;font-weight:600;color:var(--gold);overflow-wrap:anywhere}
+.site .footer a:hover{text-decoration:underline;text-underline-offset:3px}
