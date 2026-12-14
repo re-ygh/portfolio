@@ -20,6 +20,13 @@ export const galleries = {
     { file: "product", en: "Sweatshirt color and size selection", fa: "انتخاب رنگ و سایز سویشرت" },
     { file: "favorites", en: "Saved products", fa: "محصولات نشان‌شده" },
   ],
+  lifehq: [
+    { file: "workspaces", en: "Five personal workspaces", fa: "پنج فضای کاری شخصی" },
+    { file: "study", en: "Weekly study plan", fa: "تقسیم ساعت‌های مطالعه بین درس‌ها" },
+    { file: "career", en: "Job application tracker", fa: "پیگیری فرصت‌های شغلی" },
+    { file: "games", en: "Game library and filters", fa: "کتابخانه و فیلتر بازی‌ها" },
+    { file: "welcome", en: "Life HQ home", fa: "صفحهٔ اصلی Life HQ" },
+  ],
   amazon: [
     { file: "home", en: "Product grid", fa: "فهرست محصولات" },
     { file: "checkout", en: "Checkout and delivery options", fa: "تسویه‌حساب و انتخاب زمان تحویل" },

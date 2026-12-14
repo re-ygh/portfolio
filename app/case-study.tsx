@@ -35,6 +35,20 @@ const studies = {
       result: "خریدار می‌تواند با زرین‌پال نقدی یا با ترب‌پی قسطی خرید کند. برای پیگیری یک سفارش هم سابقهٔ تلاش‌های قبلی در دسترس می‌ماند.",
     },
   },
+  lifehq: {
+    en: {
+      problem: "Planning a study week means dividing a fixed number of hours across subjects. Following up on a job application means finding the next step. A single to-do list made both decisions harder to see.",
+      role: "I designed and built Life HQ for my own use with AI assistance in MagicPath. I organized five workspaces around a shared right-to-left navigation bar.",
+      approach: "I gave each workspace a view suited to the decision at hand. A chart shows how I split my study hours, filters surface applications by status, and a Persian calendar counts down to upcoming occasions. The dashboard saves data in the browser and lets me export a backup.",
+      result: "I can switch from balancing exam prep with university work to checking which applications need a reply. My investments, game library and personal dates are a click away without crowding the study plan.",
+    },
+    fa: {
+      problem: "نزدیک امتحان‌های دانشگاه، باید برای کنکور ارشد هم وقت می‌گذاشتم. می‌خواستم یک‌جا ببینم این هفته چقدر زمان دارم و سهم هر درس از آن چقدر است. برای پیگیری کار هم باید می‌دانستم کدام درخواست‌ها هنوز بی‌پاسخ مانده‌اند.",
+      role: "این داشبورد را برای کارهای روزمره‌ام در مجیک‌پث و با کمک هوش مصنوعی ساختم. رابط فارسی و راست‌به‌چپ آن را طوری طراحی کردم که هر پنج بخش از یک نوار مشترک در دسترس باشند.",
+      approach: "برای درس‌ها نمودار تقسیم ساعت‌های هفته را گذاشتم و برای فرصت‌های شغلی، امکان جست‌وجو و فیلتر بر اساس وضعیت درخواست را. تاریخ مناسبت‌ها را شمسی نمایش دادم. داده‌ها در مرورگر می‌مانند و می‌توانم از آن‌ها نسخهٔ پشتیبان بگیرم.",
+      result: "حالا با تغییر مرحلهٔ برنامه، سهم دانشگاه و کنکور را کنار هم می‌بینم. از همان صفحهٔ اصلی هم به درخواست‌های شغلی، سبد سرمایه‌گذاری، فهرست بازی‌ها و مناسبت‌های پیش رو دسترسی دارم.",
+    },
+  },
   amazon: {
     en: {
       problem: "The same product can appear in several orders with different delivery choices. A tracking page that only knows the product cannot tell which shipment to show.",

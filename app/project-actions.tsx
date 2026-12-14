@@ -20,7 +20,7 @@ function PrivateSource({ live, fa }: { live: boolean; fa: boolean }) {
   const [attempt, setAttempt] = useState(0);
   const note = live
     ? (fa ? "مخزن خصوصی · محصول فعال و عمومی" : "Private repo · Live public app")
-    : (fa ? "مخزن خصوصی" : "Private repository");
+    : (fa ? "کد منبع خصوصی" : "Private source code");
 
   useEffect(() => {
     if (!attempt) return;

@@ -33,12 +33,13 @@ Bilingual (English/Persian) personal engineering portfolio built with Next.js, T
 
 ## Project image galleries
 - Each featured project has a set of WebP screenshots in `public/projects/<id>/`. The file names, slide order and English/Persian descriptions live in `app/project-gallery.tsx`.
-- UniApp and MineWear use owner-supplied screenshots. Movie App was captured on Vercel with the unavailable trending feed omitted. Amazon Shopping and Mobyar were captured locally using their bundled catalog and demo data.
+- UniApp, MineWear and Life HQ use owner-supplied screenshots. Movie App was captured on Vercel with the unavailable trending feed omitted. Amazon Shopping and Mobyar were captured locally using their bundled catalog and demo data.
 - The arrow buttons and keyboard arrow keys rotate the browser windows. Reduced motion switches screenshots instantly.
 
 ## Featured work
 - [UniApp](https://myuniapp.ir) — private repository
 - [MineWear](https://minewear.ir) — private repository
+- Life HQ — personal dashboard built in MagicPath, private source
 - [Amazon Shopping Project](https://github.com/re-ygh/javascript-amazon-project)
 - [Movie App](https://github.com/re-ygh/Movie-App-withREACT)
 - [Mobyar](https://github.com/re-ygh/mobyar)
@@ -80,6 +81,6 @@ Project descriptions are based on the owner's supplied master CV and repository 
 - GitHub: https://github.com/re-ygh
 
 ## Portfolio content notes
-- Featured projects focus on UniApp, MineWear, Amazon Shopping, Movie App, and Mobyar. SafariiStore is represented as a smaller freelance experience rather than a featured project.
+- Featured projects include UniApp, MineWear, Life HQ, Amazon Shopping, Movie App, and Mobyar. SafariiStore appears under freelance experience.
 - Experience includes Teaching Assistant work in Artificial Intelligence and Operating Systems at the University of Guilan.
 - Academic work includes Minesweeper, TreasureHunt, YouTube UI Recreation, Connect Four Against AI, Intelligent Transportation System, Bank Account Management, Event Management, and the team Smart Campus Platform. The Smart Campus entry links to the shared Shalasinc repository and describes Reza's API Gateway and Authentication Service contribution.

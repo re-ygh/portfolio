@@ -503,6 +503,8 @@ body{font-family:var(--font-latin),sans-serif}
 .site.light .academic-links{border-color:rgba(80,74,62,.13)}
 .site.light .academic-links button,.site.light .academic-links a{color:#77736a}
 .site .art-amazon{background:radial-gradient(circle at 52% 45%,#74552f,#282018 76%)}
+.site .art-lifehq{background:radial-gradient(circle at 48% 40%,#457963,#172e28 76%)}
+.site.light .art-lifehq{background:radial-gradient(circle at 48% 40%,#c9ddcf,#84aa98 76%)}
 .site .art-movieapp{background:radial-gradient(circle at 50% 45%,#45577f,#1b2032 76%)}
 .site.light .art-amazon{background:radial-gradient(circle at 52% 45%,#d6b991,#a98a65 76%)}
 .site.light .art-movieapp{background:radial-gradient(circle at 50% 45%,#b9c5dc,#8998b2 76%)}
@@ -580,6 +582,7 @@ body{font-family:var(--font-latin),sans-serif}
 }
 .art-uniapp .gallery-ring{aspect-ratio:2.39}
 .art-minewear .gallery-ring{aspect-ratio:2.24}
+.art-lifehq .gallery-ring{aspect-ratio:2.32}
 .art-window{
   position:absolute;
   inset:0;
