@@ -1,9 +1,10 @@
 # Reza Yaghoubi — Personal Portfolio
 
-Bilingual (English/Persian) personal engineering portfolio built with Next.js, TypeScript, custom CSS, GSAP-ready motion architecture, and a liquid-glass visual system.
+Bilingual (English/Persian) engineering portfolio built with Next.js, TypeScript, CSS, Canvas and the Web Animations API.
 
 ## Features
-- English and Persian content with independent LTR / RTL document direction.
+- English and Persian content with independent LTR / RTL direction. The language and theme are remembered in local storage.
+- Sections and cards animate once as they enter the viewport. Reduced motion skips the entrances.
 - Responsive layout and accessible reduced-motion fallback.
 - Hero planet and floating glass callouts respond to the same proximity-based magnetic interaction as the buttons.
 - Animated horizontal orbital rings and a rotating 3D-projected city-light field, with contrast tuned for dark and warm light themes.
@@ -18,7 +19,7 @@ Bilingual (English/Persian) personal engineering portfolio built with Next.js, T
 - No database or server-side content store. Portfolio content is versioned with the source.
 
 ## Design system
-- English typeface: Space Grotesk for headings, navigation, and body copy.
+- Space Grotesk is served locally through `next/font` and Fontsource.
 - Persian typeface: Vazirmatn Variable for headings, navigation, and body copy.
 - Persian body typeface: Vazirmatn Variable, bundled locally through `next-persian-fonts`.
 - Theme switching: accessible draggable pull-cord; first visit defaults to dark mode, the selected theme is remembered in local storage, and supported browsers use a slower, expanded circular View Transition reveal from the pull-cord.
@@ -35,6 +36,8 @@ Bilingual (English/Persian) personal engineering portfolio built with Next.js, T
 - Each featured project has a set of WebP screenshots in `public/projects/<id>/`. The file names, slide order and English/Persian descriptions live in `app/project-gallery.tsx`.
 - UniApp, MineWear and Life HQ use owner-supplied screenshots. Movie App was captured on Vercel with the unavailable trending feed omitted. Amazon Shopping and Mobyar were captured locally using their bundled catalog and demo data.
 - The arrow buttons and keyboard arrow keys rotate the browser windows. Reduced motion switches screenshots instantly.
+- Select a screenshot to enlarge it. Escape returns to the gallery or case study.
+- Shared project details and localized descriptions live in `app/projects.ts`. General content is in `app/copy.ts`.
 
 ## Featured work
 - [UniApp](https://myuniapp.ir) — private repository
@@ -60,16 +63,21 @@ Bilingual (English/Persian) personal engineering portfolio built with Next.js, T
 - [Event Management](https://github.com/re-ygh/event-management)
 ## Local development
 ```bash
-npm install
+npm ci
 npm run dev
 ```
 
 Open http://localhost:3000.
 
-## Build
+## Verification
 ```bash
+npm run lint
 npm run build
+npx playwright install chromium
+npm run test:e2e
 ```
+
+Playwright starts the production build on 127.0.0.1:3226. To use an installed Chrome instead of bundled Chromium, set `PW_CHANNEL=chrome`.
 
 ## Content accuracy notes
 Project descriptions are based on the owner's supplied master CV and repository README files. The public LinkedIn profile metadata and listed skills/experience were reviewed. Individual LinkedIn activity posts and full certificate records were not available through the public profile extraction, so they are not fabricated or represented as a complete feed. Screenshots and original certificate image files should be added when supplied or when publicly accessible source URLs are confirmed.
