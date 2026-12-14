@@ -4,7 +4,6 @@ import {
   useState,
   useEffect,
   type PointerEvent as ReactPointerEvent,
-  type MouseEvent as ReactMouseEvent,
 } from "react";
 import { Moon, Sun } from "lucide-react";
 import { flushSync } from "react-dom";
@@ -108,10 +107,6 @@ export function ThemeCord({
     };
     ropeSpringFrame.current = requestAnimationFrame(springHome);
   };
-  const onRopeClick = (event: ReactMouseEvent<HTMLButtonElement>) => {
-    const distance = Math.hypot(event.clientX - ropeStart.current.x, event.clientY - ropeStart.current.y);
-    if (event.detail === 0 || (!ropeTriggered.current && distance < 8)) toggleTheme();
-  };
   useEffect(
     () => () => {
       if (ropeSpringFrame.current !== null) cancelAnimationFrame(ropeSpringFrame.current);
@@ -188,15 +183,14 @@ export function ThemeCord({
         onPointerUp={finishRopeDrag}
         onPointerCancel={finishRopeDrag}
         onLostPointerCapture={finishRopeDrag}
-        onClick={onRopeClick}
         aria-label={
           rtl
             ? theme === "dark"
-              ? "تغییر به حالت روشن با کلیک یا کشیدن"
-              : "تغییر به حالت تیره با کلیک یا کشیدن"
+              ? "برای تغییر به حالت روشن طناب را به پایین بکش"
+              : "برای تغییر به حالت تیره طناب را به پایین بکش"
             : theme === "dark"
-              ? "Click or pull down to switch to light mode"
-              : "Click or pull down to switch to dark mode"
+              ? "Pull the rope down to switch to light mode"
+              : "Pull the rope down to switch to dark mode"
         }
         title={
           rtl

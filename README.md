@@ -36,7 +36,7 @@ Playwright runs the production build on 127.0.0.1:3226. To use installed Chrome 
 
 ## Interaction and accessibility
 
-The dark theme is the default. `app/theme-cord.tsx` supports click, tap, pull and keyboard activation. The theme is saved in local storage. Motion and glass styles live in `app/styles/` and are imported in order by `app/globals.css`.
+The dark theme is the default. `app/theme-cord.tsx` changes the theme only when the cord is pulled downward with a pointer or touch; clicking the handle does nothing. The theme is saved in local storage. Motion and glass styles live in `app/styles/` and are imported in order by `app/globals.css`.
 
 - `pointer-motion.ts` batches nearby magnetic controls, bird tracking and the glow. `scroll-motion.ts` handles one-time entrances and pausing. The bird's normal orbit takes six seconds.
 - `orbital-hero.ts` draws city lights and tracks independent card drags. Hold briefly on touch to drag a card. A returning card can be grabbed immediately. A normal swipe still scrolls.

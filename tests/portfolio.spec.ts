@@ -23,7 +23,16 @@ test("the saved language and theme survive a reload and mobile navigation return
   await page.goto("/");
   await page.locator(".lang-btn").click();
   await expect(page.locator(".rope-handle")).toBeEnabled();
-  await page.locator(".rope-handle").press("Enter");
+  const handle = page.locator(".rope-handle");
+  await handle.click();
+  await expect(page.locator(".site")).toHaveClass(/dark rtl/);
+  await handle.press("Enter");
+  await expect(page.locator(".site")).toHaveClass(/dark rtl/);
+  const rope = (await handle.boundingBox())!;
+  await page.mouse.move(rope.x + rope.width / 2, rope.y + rope.height / 2);
+  await page.mouse.down();
+  await page.mouse.move(rope.x + rope.width / 2, rope.y + rope.height / 2 + 125, { steps: 5 });
+  await page.mouse.up();
   await expect(page.locator(".site")).toHaveClass(/light rtl/);
   await page.reload();
   await expect(page.locator("html")).toHaveAttribute("lang", "fa");

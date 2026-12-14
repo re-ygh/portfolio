@@ -91,18 +91,21 @@ test("a returning card can be grabbed while another returns independently", asyn
   await expect(ghosts).toHaveCount(0);
 });
 
-test("theme tap, pull, keyboard navigation and narrow screens", async ({ page }) => {
+test("theme changes only on rope pull, with keyboard navigation and narrow screens", async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 568 });
   await page.goto("/");
   const handle = page.locator(".rope-handle");
   await handle.click();
-  await expect(page.locator(".site")).toHaveClass(/light/);
+  await expect(page.locator(".site")).toHaveClass(/dark/);
+  await handle.focus();
+  await page.keyboard.press("Enter");
+  await expect(page.locator(".site")).toHaveClass(/dark/);
   const box = (await handle.boundingBox())!;
   await page.mouse.move(box.x + 10, box.y + 10);
   await page.mouse.down();
   await page.mouse.move(box.x + 10, box.y + 125, { steps: 5 });
   await page.mouse.up();
-  await expect(page.locator(".site")).toHaveClass(/dark/);
+  await expect(page.locator(".site")).toHaveClass(/light/);
   for (const path of ["/", "/fa"]) {
     await page.goto(path);
     await page.evaluate(() => document.fonts.ready);
