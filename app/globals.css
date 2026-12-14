@@ -722,8 +722,6 @@ body{font-family:var(--font-latin),sans-serif}
 .site.light .hologram-stage:before{background:radial-gradient(ellipse at 43% 39%,rgba(21,137,165,.19),transparent 57%),radial-gradient(ellipse at 72% 54%,rgba(79,100,174,.13),transparent 60%);opacity:1}
 .site.light .hologram-stage:after{background:linear-gradient(180deg,transparent 0%,rgba(0,74,96,.035) 49.8%,transparent 50.2%);mix-blend-mode:multiply}
 .site.light .hologram-canvas{filter:drop-shadow(0 9px 24px rgba(0,91,119,.2))}
-@media(max-width:850px){.site .about-heading{gap:26px}.site .about-intro-visual{width:44%;flex-basis:44%}.site .hologram-stage{max-width:360px}}
-@media(max-width:650px){.site .about-heading{flex-direction:column;align-items:stretch;gap:16px}.site .about-intro-visual{width:100%;max-width:430px;flex:0 0 auto;margin:0 auto}.site .about-intro-copy{max-width:430px}.site .hologram-stage{width:100%;max-width:380px;margin:0 auto}.site .about-grid{margin-top:8px}}
 @media(prefers-reduced-motion:reduce){.site .hologram-stage:after{opacity:.35}}
 
 /* Match the language switch label to the typeface of the language it names. */
@@ -764,8 +762,8 @@ body{font-family:var(--font-latin),sans-serif}
 }
 .site .about-content{min-width:0}
 .site .about-heading{display:block;margin:0 0 24px}
-.site .about-heading h2{max-width:720px}
-.site .about-grid{margin:0}
+.site .about-heading h2{max-width:720px;text-wrap:balance}
+.site .about-grid{margin:0;gap:1em}
 .site .about-content .body-copy{max-width:680px}
 .site .about-visual{
   display:flex;
@@ -774,23 +772,6 @@ body{font-family:var(--font-latin),sans-serif}
   justify-content:center;
   min-width:0;
   width:100%;
-}
-.site .about-intro-copy{
-  width:100%;
-  max-width:440px;
-  margin:0 auto 12px;
-  color:var(--muted);
-  font-size:clamp(12px,1.1vw,14px);
-  line-height:1.9;
-}
-.site .about-feature-caption{
-  width:100%;
-  max-width:440px;
-  margin:0 auto 4px;
-  color:var(--muted);
-  font-size:11px;
-  line-height:1.7;
-  letter-spacing:.02em;
 }
 .site .about-visual .hologram-stage{width:100%;max-width:430px;margin:0 auto}
 .site.light .hologram-stage:before{
@@ -804,14 +785,12 @@ body{font-family:var(--font-latin),sans-serif}
 @media(max-width:850px){
   .site .about-layout{grid-template-columns:minmax(0,1fr);gap:30px}
   .site .about-visual{justify-self:center;max-width:620px}
-  .site .about-intro-copy,.site .about-feature-caption{max-width:620px}
   .site .about-visual .hologram-stage{max-width:410px}
 }
 @media(max-width:650px){
   .site .about-heading{margin-bottom:18px}
   .site .about-layout{gap:26px}
   .site .about-visual{align-items:stretch}
-  .site .about-intro-copy,.site .about-feature-caption{max-width:100%}
   .site .about-visual .hologram-stage{max-width:380px}
 }
 

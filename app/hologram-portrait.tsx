@@ -300,7 +300,6 @@ export default function HologramPortrait({ rtl }: { rtl: boolean }) {
     <div
       ref={stageRef}
       className="hologram-stage"
-      aria-label={rtl ? "هولوگرام نقطه‌ای تعاملی رضا" : "Interactive particle hologram portrait of Reza"}
     >
       <canvas
         ref={canvasRef}
@@ -308,7 +307,7 @@ export default function HologramPortrait({ rtl }: { rtl: boolean }) {
         width={WIDTH}
         height={HEIGHT}
         role="img"
-        aria-label={rtl ? "پرتره نقطه‌ای با چشم‌های دنبال‌کننده موس و میدان گرانشی موضعی" : "Pixel particle portrait with cursor-tracking eyes and localized gravity"}
+        aria-label={rtl ? "پرترهٔ هولوگرامی رضا یعقوبی" : "Holographic portrait of Reza Yaghoubi"}
       />
     </div>
   );
