@@ -5,9 +5,11 @@ import { useEffect, useRef } from "react";
 type Particle = {
   x: number;
   y: number;
-  r: number;
-  g: number;
-  b: number;
+  ink: string;
+  luminance: number;
+  eyeWeight: number;
+  worryX: number;
+  worryY: number;
   size: number;
   alpha: number;
   phase: number;
@@ -19,6 +21,31 @@ const IMAGE_SRC = "/images/reza-hologram-front.webp";
 const clamp = (value: number, min: number, max: number) => Math.max(min, Math.min(max, value));
 const gaussian = (x: number, y: number, rx: number, ry: number) =>
   Math.exp(-0.5 * ((x * x) / (rx * rx) + (y * y) / (ry * ry)));
+
+function inkFor(x: number, luminance: number) {
+  const intensity = Math.pow(luminance / 255, 0.72);
+  const mix = (x / WIDTH) * 0.76 + intensity * 0.12;
+  const boost = 0.78 + intensity * 0.3;
+  const channel = (warm: number, cool: number) =>
+    Math.min(255, Math.round(Math.round(warm + (cool - warm) * mix) * boost));
+  return "rgb(" + channel(255, 92) + "," + channel(174, 211) + "," + channel(112, 255) + ")";
+}
+
+// The expression and iris masks depend on the original position, not on the cursor.
+function masks(x: number, y: number) {
+  const left = gaussian(x - 127, y - 146, 20, 6);
+  const right = gaussian(x - 193, y - 146, 20, 6);
+  const mouth = gaussian(x - 143, y - 238, 9, 4) + gaussian(x - 177, y - 238, 9, 4);
+  const eye = Math.min(
+    Math.hypot((x - 127) / 17, (y - 164) / 11),
+    Math.hypot((x - 193) / 17, (y - 164) / 11),
+  );
+  return {
+    eyeWeight: eye < 1 ? (1 - eye * eye) ** 2 : 0,
+    worryX: (left - right) * 0.7,
+    worryY: (left + right) * 1.1 + mouth * 0.8,
+  };
+}
 
 export default function HologramPortrait({ rtl }: { rtl: boolean }) {
   const stageRef = useRef<HTMLDivElement>(null);
@@ -74,8 +101,10 @@ export default function HologramPortrait({ rtl }: { rtl: boolean }) {
       gravityTarget = pointer.active ? 1 : 0;
 
       // Eyes follow the pointer across the page; the gravity distortion stays local to the portrait.
-      pointer.gazeX = clamp((event.clientX - (rect.left + rect.width / 2)) / (rect.width * 0.55), -1, 1) * 5.8;
-      pointer.gazeY = clamp((event.clientY - (rect.top + rect.height / 2)) / (rect.height * 0.55), -1, 1) * 4.2;
+      pointer.gazeX =
+        clamp((event.clientX - (rect.left + rect.width / 2)) / (rect.width * 0.55), -1, 1) * 5.8;
+      pointer.gazeY =
+        clamp((event.clientY - (rect.top + rect.height / 2)) / (rect.height * 0.55), -1, 1) * 4.2;
     };
 
     const releasePointer = () => {
@@ -135,47 +164,26 @@ export default function HologramPortrait({ rtl }: { rtl: boolean }) {
           }
         }
 
-        // A tiny brow and mouth-corner deformation adds a worried reaction near the face.
         if (worry > 0.01) {
-          const leftBrow = gaussian(particle.x - 127, particle.y - 146, 20, 6);
-          const rightBrow = gaussian(particle.x - 193, particle.y - 146, 20, 6);
-          const leftMouth = gaussian(particle.x - 143, particle.y - 238, 9, 4);
-          const rightMouth = gaussian(particle.x - 177, particle.y - 238, 9, 4);
-          x += (leftBrow - rightBrow) * worry * 0.7;
-          y += (leftBrow + rightBrow) * worry * 1.1;
-          y += (leftMouth + rightMouth) * worry * 0.8;
+          x += particle.worryX * worry;
+          y += particle.worryY * worry;
         }
 
-        // Move the iris/pupil texture inside each eye so the gaze follows the pointer.
-        let eyeWeight = 0;
-        const eyeLeft = Math.hypot((particle.x - 127) / 17, (particle.y - 164) / 11);
-        const eyeRight = Math.hypot((particle.x - 193) / 17, (particle.y - 164) / 11);
-        if (eyeLeft < 1) eyeWeight = Math.max(eyeWeight, Math.pow(1 - eyeLeft * eyeLeft, 2));
-        if (eyeRight < 1) eyeWeight = Math.max(eyeWeight, Math.pow(1 - eyeRight * eyeRight, 2));
-
-        const sampleX = Math.round(clamp(particle.x - gazeX * eyeWeight, 0, WIDTH - 1));
-        const sampleY = Math.round(clamp(particle.y - gazeY * eyeWeight, 0, HEIGHT - 1));
-        const pixelIndex = (sampleY * WIDTH + sampleX) * 4;
-        const sourceR = pixels[pixelIndex];
-        const sourceG = pixels[pixelIndex + 1];
-        const sourceB = pixels[pixelIndex + 2];
-        const luminance = sourceR * 0.2126 + sourceG * 0.7152 + sourceB * 0.0722;
-        const intensity = clamp(Math.pow(luminance / 255, 0.72), 0, 1);
-        const horizontalMix = clamp((particle.x / WIDTH) * 0.76 + intensity * 0.12, 0, 1);
-
-        // Retain the original point-cloud silhouette and strengthen only its pixel ink.
-        const warm = [255, 174, 112];
-        const cool = [92, 211, 255];
-        const colorR = isLight ? 14 : Math.round(warm[0] + (cool[0] - warm[0]) * horizontalMix);
-        const colorG = isLight ? 15 : Math.round(warm[1] + (cool[1] - warm[1]) * horizontalMix);
-        const colorB = isLight ? 17 : Math.round(warm[2] + (cool[2] - warm[2]) * horizontalMix);
-        const colorBoost = isLight ? 1 : 0.78 + intensity * 0.3;
-        const r = Math.min(255, Math.round(colorR * colorBoost));
-        const g = Math.min(255, Math.round(colorG * colorBoost));
-        const b = Math.min(255, Math.round(colorB * colorBoost));
+        const { eyeWeight } = particle;
+        let { luminance, ink } = particle;
+        // Only the iris samples move through the source texture.
+        if (eyeWeight && (gazeX || gazeY)) {
+          const sx = Math.round(clamp(particle.x - gazeX * eyeWeight, 0, WIDTH - 1));
+          const sy = Math.round(clamp(particle.y - gazeY * eyeWeight, 0, HEIGHT - 1));
+          const offset = (sy * WIDTH + sx) * 4;
+          luminance = pixels[offset] * 0.2126 + pixels[offset + 1] * 0.7152 + pixels[offset + 2] * 0.0722;
+          ink = inkFor(particle.x, luminance);
+        }
+        ctx.fillStyle = isLight ? "#0e0f11" : ink;
 
         if (attraction > 0.12 && i % 8 === 0) {
-          ctx.strokeStyle = "rgba(" + r + "," + g + "," + b + "," + (0.18 * attraction) + ")";
+          ctx.strokeStyle = ctx.fillStyle;
+          ctx.globalAlpha = 0.18 * attraction;
           ctx.beginPath();
           ctx.moveTo(particle.x, particle.y);
           ctx.lineTo(x, y);
@@ -188,18 +196,20 @@ export default function HologramPortrait({ rtl }: { rtl: boolean }) {
 
         // Soft halo plus a square core: bright, readable pixels rather than a blurred photo.
         if (i % 3 === 0) {
-          ctx.fillStyle = "rgba(" + r + "," + g + "," + b + "," + (alpha * (isLight ? 0.12 : 0.2)) + ")";
+          ctx.globalAlpha = alpha * (isLight ? 0.12 : 0.2);
           ctx.fillRect(x - size * 1.35, y - size * 1.35, size * 2.7, size * 2.7);
         }
-        ctx.fillStyle = "rgba(" + r + "," + g + "," + b + "," + alpha + ")";
+        ctx.globalAlpha = alpha;
         ctx.fillRect(x - size * 0.5, y - size * 0.5, size, size);
 
         if (luminance > 175 && particle.size > 1.4 && i % 5 === 0) {
-          ctx.fillStyle = "rgba(" + (isLight ? 14 : 255) + "," + (isLight ? 15 : 225) + "," + (isLight ? 17 : 190) + "," + (alpha * 0.58) + ")";
+          ctx.fillStyle = isLight ? "#0e0f11" : "#ffe1be";
+          ctx.globalAlpha = alpha * 0.58;
           ctx.fillRect(x - size * 0.58, y - size * 0.58, size * 1.16, size * 1.16);
         }
       }
 
+      ctx.globalAlpha = 1;
       // Faint scanlines keep the projection feeling digital without obscuring the portrait.
       if (!reducedMotion) {
         ctx.fillStyle = isLight ? "rgba(0,0,0,0.025)" : "rgba(255,190,135,0.025)";
@@ -239,12 +249,12 @@ export default function HologramPortrait({ rtl }: { rtl: boolean }) {
           next.push({
             x,
             y,
-            r,
-            g,
-            b,
-            size: 0.95 + (Math.pow(luminance / 255, 0.72) * 1.35),
-            alpha: Math.min(1, 0.78 + (Math.pow(luminance / 255, 0.72) * 0.22)),
-            phase: ((x * 17 + y * 31) % 97) / 97 * Math.PI * 2
+            ...masks(x, y),
+            ink: inkFor(x, luminance),
+            luminance,
+            size: 0.95 + Math.pow(luminance / 255, 0.72) * 1.35,
+            alpha: Math.min(1, 0.78 + Math.pow(luminance / 255, 0.72) * 0.22),
+            phase: (((x * 17 + y * 31) % 97) / 97) * Math.PI * 2,
           });
         }
       }
@@ -297,10 +307,7 @@ export default function HologramPortrait({ rtl }: { rtl: boolean }) {
   }, []);
 
   return (
-    <div
-      ref={stageRef}
-      className="hologram-stage"
-    >
+    <div ref={stageRef} className="hologram-stage">
       <canvas
         ref={canvasRef}
         className="hologram-canvas"
