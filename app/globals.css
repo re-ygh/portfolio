@@ -764,3 +764,7 @@ body{font-family:var(--font-latin),sans-serif}
 @media(max-width:850px){.site .about-heading{gap:26px}.site .about-intro-visual{width:44%;flex-basis:44%}.site .hologram-stage{max-width:360px}}
 @media(max-width:650px){.site .about-heading{flex-direction:column;align-items:stretch;gap:16px}.site .about-intro-visual{width:100%;max-width:430px;flex:0 0 auto;margin:0 auto}.site .about-intro-copy{max-width:430px}.site .hologram-stage{width:100%;max-width:380px;margin:0 auto}.site .about-grid{margin-top:8px}}
 @media(prefers-reduced-motion:reduce){.site .hologram-stage:after{display:none}.site .hologram-canvas{filter:none}}
+
+/* Match the language switch label to the typeface of the language it names. */
+.site .lang-btn:lang(fa){font-family:var(--font-persian),sans-serif}
+.site .lang-btn:lang(en){font-family:var(--font-latin),sans-serif}
