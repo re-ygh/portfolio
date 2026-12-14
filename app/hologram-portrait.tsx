@@ -140,11 +140,11 @@ export default function HologramPortrait({ rtl }: { rtl: boolean }) {
           ctx.stroke();
         }
 
-        const shimmer = reducedMotion ? 0.96 : 0.84 + Math.sin(time * 2.15 + particle.phase) * 0.13;
+        const shimmer = reducedMotion ? 1 : 0.92 + Math.sin(time * 2.15 + particle.phase) * 0.08;
         const size = particle.size * shimmer * (1 + attraction * 0.2);
         const alpha = luminance < 34
-          ? (eyeWeight > 0.08 ? 0.78 : 0.28)
-          : Math.min(0.94, particle.alpha * shimmer);
+          ? (eyeWeight > 0.08 ? 0.98 : 0.56)
+          : Math.min(0.99, particle.alpha * shimmer);
 
         ctx.fillStyle = `rgba(${r},${g},${b},${alpha})`;
         ctx.fillRect(x - size * 0.5, y - size * 0.5, size, size);
@@ -167,8 +167,24 @@ export default function HologramPortrait({ rtl }: { rtl: boolean }) {
     const buildParticles = () => {
       if (disposed) return;
       sourceCtx.drawImage(image, 0, 0, WIDTH, HEIGHT);
-      pixels = sourceCtx.getImageData(0, 0, WIDTH, HEIGHT).data;
-      const step = window.matchMedia("(max-width: 650px)").matches ? 3.05 : 2.75;
+      const imageData = sourceCtx.getImageData(0, 0, WIDTH, HEIGHT);
+      const data = imageData.data;
+      // Gamma-lift the portrait before sampling: this reveals hair, eyes and facial detail
+      // that was too dark in the source while preserving the warm/cool hologram palette.
+      const lift = (channel: number) => Math.round(255 * Math.pow(channel / 255, 0.76));
+      for (let i = 0; i < data.length; i += 4) {
+        const originalR = data[i];
+        const originalG = data[i + 1];
+        const originalB = data[i + 2];
+        const originalLuma = originalR * 0.2126 + originalG * 0.7152 + originalB * 0.0722;
+        if (originalLuma < 17 && Math.max(originalR, originalG, originalB) < 38) continue;
+        data[i] = Math.min(255, lift(originalR) * 1.06);
+        data[i + 1] = Math.min(255, lift(originalG) * 1.035);
+        data[i + 2] = Math.min(255, lift(originalB) * 1.08);
+      }
+      sourceCtx.putImageData(imageData, 0, 0);
+      pixels = imageData.data;
+      const step = window.matchMedia("(max-width: 650px)").matches ? 2.55 : 2.25;
       const next: Particle[] = [];
 
       for (let y = 1; y < HEIGHT - 1; y += step) {
@@ -178,7 +194,7 @@ export default function HologramPortrait({ rtl }: { rtl: boolean }) {
           const g = pixels[index + 1];
           const b = pixels[index + 2];
           const luminance = r * 0.2126 + g * 0.7152 + b * 0.0722;
-          if (luminance < 23 && Math.max(r, g, b) < 47) continue;
+          if (luminance < 20 && Math.max(r, g, b) < 43) continue;
 
           next.push({
             x,
@@ -186,8 +202,8 @@ export default function HologramPortrait({ rtl }: { rtl: boolean }) {
             r,
             g,
             b,
-            size: 0.55 + (luminance / 255) * 1.55,
-            alpha: Math.min(0.9, 0.17 + (luminance / 255) * 0.76),
+            size: 0.78 + (luminance / 255) * 1.85,
+            alpha: Math.min(0.99, 0.48 + (luminance / 255) * 0.5),
             phase: ((x * 17 + y * 31) % 97) / 97 * Math.PI * 2
           });
         }
