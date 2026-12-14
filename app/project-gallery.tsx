@@ -1,6 +1,6 @@
 import Image from "next/image";
-import { ChevronLeft, ChevronRight } from "lucide-react";
-import { useState } from "react";
+import { ChevronLeft, ChevronRight, Maximize2, X, ZoomIn, ZoomOut } from "lucide-react";
+import { useRef, useState } from "react";
 
 export type Screenshot = { file: string; en: string; fa: string };
 
@@ -63,27 +63,53 @@ export default function ProjectGallery({ project, lang, number }: GalleryProps) 
   const current = ((turn % count) + count) % count;
   const step = 360 / count;
   const radius = (56 / Math.tan(Math.PI / count)).toFixed(3) + "cqw";
-  const move = (delta: number) => setTurn(previous => previous + delta);
+  const viewer = useRef<HTMLDialogElement>(null);
+  const [expanded, setExpanded] = useState(false);
+  const [zoomed, setZoomed] = useState(false);
+  const move = (delta: number) => {
+    setZoomed(false);
+    setTurn((previous) => previous + delta);
+  };
+  const previous = rtl ? "تصویر قبلی" : "Previous screenshot";
+  const next = rtl ? "تصویر بعدی" : "Next screenshot";
+  const caption = gallery[current][lang];
   const format = (n: number) => n.toLocaleString(rtl ? "fa-IR" : "en", { minimumIntegerDigits: 2 });
 
   return (
-    <div className={`project-art art-${id}`} role="group" aria-label={name}
-      onKeyDown={event => {
+    <div
+      className={`project-art art-${id}`}
+      role="group"
+      aria-label={name}
+      onKeyDown={(event) => {
         if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
         event.preventDefault();
         move((event.key === "ArrowRight" ? 1 : -1) * (rtl ? -1 : 1));
-      }}>
+      }}
+    >
       <div className="art-grid" />
-      <div className="gallery-stage" aria-hidden="true">
-        <div className="gallery-ring" key={lang} style={{
-          transform: `translateZ(-${radius}) rotateY(${turn * step * (rtl ? 1 : -1)}deg)`,
-        }}>
+      <div className="gallery-stage">
+        <div
+          className="gallery-ring"
+          aria-hidden="true"
+          key={lang}
+          style={{
+            transform: `translateZ(-${radius}) rotateY(${turn * step * (rtl ? 1 : -1)}deg)`,
+          }}
+        >
           {gallery.map((slide, index) => (
-            <div key={slide.file} className={`art-window${index === current ? " is-current" : ""}`}
-              style={{ transform: `rotateY(${index * step * (rtl ? -1 : 1)}deg) translateZ(${radius})` }}>
+            <div
+              key={slide.file}
+              className={`art-window${index === current ? " is-current" : ""}`}
+              style={{ transform: `rotateY(${index * step * (rtl ? -1 : 1)}deg) translateZ(${radius})` }}
+            >
               <div className="window-bar">
-                <i /><i /><i /><span>{name}</span>
-                <small dir="ltr">{format(index + 1)} / {format(count)}</small>
+                <i />
+                <i />
+                <i />
+                <span>{name}</span>
+                <small dir="ltr">
+                  {format(index + 1)} / {format(count)}
+                </small>
               </div>
               <div className="window-content">
                 <Image src={`/projects/${id}/${slide.file}.webp`} alt="" fill draggable={false} />
@@ -91,21 +117,93 @@ export default function ProjectGallery({ project, lang, number }: GalleryProps) 
             </div>
           ))}
         </div>
+        <button
+          type="button"
+          className="gallery-expand"
+          aria-haspopup="dialog"
+          aria-label={rtl ? "نمایش بزرگ‌تر تصویر" : "Enlarge screenshot"}
+          onClick={() => {
+            setExpanded(true);
+            viewer.current?.showModal();
+          }}
+        >
+          <Maximize2 size={16} />
+        </button>
       </div>
       <div className="project-gallery-controls">
-        <button type="button" className="gallery-arrow" onClick={() => move(-1)}
-          aria-label={rtl ? "تصویر قبلی" : "Previous screenshot"}>
+        <button type="button" className="gallery-arrow" onClick={() => move(-1)} aria-label={previous}>
           {rtl ? <ChevronRight /> : <ChevronLeft />}
         </button>
         <span className="gallery-status" aria-live="polite" aria-atomic="true">
           {gallery[current][lang]} ({format(current + 1)} / {format(count)})
         </span>
-        <button type="button" className="gallery-arrow" onClick={() => move(1)}
-          aria-label={rtl ? "تصویر بعدی" : "Next screenshot"}>
+        <button type="button" className="gallery-arrow" onClick={() => move(1)} aria-label={next}>
           {rtl ? <ChevronLeft /> : <ChevronRight />}
         </button>
       </div>
-      {number !== undefined && <span className="project-no" aria-hidden="true">{format(number)}</span>}
+      {number !== undefined && (
+        <span className="project-no" aria-hidden="true">
+          {format(number)}
+        </span>
+      )}
+      <dialog
+        className="image-viewer"
+        ref={viewer}
+        aria-label={name}
+        onClose={() => {
+          setZoomed(false);
+          setExpanded(false);
+        }}
+        onClick={(event) => {
+          if (event.target === event.currentTarget) viewer.current?.close();
+        }}
+      >
+        <div className="viewer-toolbar">
+          <button
+            type="button"
+            aria-label={rtl ? "بستن تصویر" : "Close image"}
+            onClick={() => viewer.current?.close()}
+          >
+            <X />
+          </button>
+          <span aria-live="polite">
+            {caption} · {format(current + 1)} / {format(count)}
+          </span>
+          <button
+            type="button"
+            aria-label={zoomed ? (rtl ? "کوچک‌نمایی" : "Zoom out") : rtl ? "بزرگ‌نمایی" : "Zoom in"}
+            onClick={() => setZoomed((value) => !value)}
+          >
+            {zoomed ? <ZoomOut /> : <ZoomIn />}
+          </button>
+          <button type="button" onClick={() => move(-1)} aria-label={previous}>
+            {rtl ? <ChevronRight /> : <ChevronLeft />}
+          </button>
+          <button type="button" onClick={() => move(1)} aria-label={next}>
+            {rtl ? <ChevronLeft /> : <ChevronRight />}
+          </button>
+        </div>
+        <div
+          key={current}
+          className="viewer-image"
+          data-zoomed={zoomed}
+          tabIndex={0}
+          role="region"
+          aria-label={caption}
+          onKeyDown={(e) => {
+            if (zoomed) e.stopPropagation();
+          }}
+        >
+          {expanded && (
+            <Image
+              src={`/projects/${id}/${gallery[current].file}.webp`}
+              width={1440}
+              height={700}
+              alt={caption}
+            />
+          )}
+        </div>
+      </dialog>
     </div>
   );
 }
