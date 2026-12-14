@@ -1,0 +1,72 @@
+.backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: -3;
+  pointer-events: none;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 78% 10%, rgba(116, 66, 45, 0.18), transparent 36%),
+    radial-gradient(ellipse at 6% 45%, rgba(51, 75, 125, 0.16), transparent 34%), #080a10;
+}
+.pointer-glow {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 864px;
+  height: 864px;
+  transform: translate3d(50vw, 30vh, 0) translate(-50%, -50%);
+  background: radial-gradient(500px circle, rgba(255, 137, 70, 0.075), transparent 65%);
+}
+.site.light .backdrop {
+  background:
+    radial-gradient(ellipse at 78% 10%, rgba(222, 174, 144, 0.34), transparent 38%),
+    radial-gradient(ellipse at 6% 45%, rgba(139, 160, 200, 0.28), transparent 36%), #e9ebf1;
+  filter: saturate(1.13);
+}
+.site.light .pointer-glow {
+  background:
+    radial-gradient(
+      590px circle,
+      rgba(213, 126, 78, 0.27),
+      rgba(213, 126, 78, 0.16) 24%,
+      rgba(213, 126, 78, 0.065) 46%,
+      transparent 72%
+    ),
+    radial-gradient(
+      390px circle at calc(50% + 92px) calc(50% - 58px),
+      rgba(113, 143, 197, 0.19),
+      rgba(145, 163, 203, 0.085) 42%,
+      transparent 72%
+    );
+}
+.motion-paused,
+.motion-paused *,
+.motion-paused *::before,
+.motion-paused *::after {
+  animation-play-state: paused !important;
+}
+:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 4px;
+}
+.light :focus-visible {
+  outline-color: #86431b;
+}
+/* Magnetic pull for controls, skill groups and technology badges. */
+.magnetic-control {
+  translate: var(--mag-x, 0px) var(--mag-y, 0px);
+  transition: translate 0.23s cubic-bezier(0.2, 0.72, 0.25, 1);
+}
+.magnetic-control.magnetic-active {
+  will-change: translate;
+}
+.magnetic-control:active {
+  transition-duration: 0.08s;
+}
+@media (prefers-reduced-motion: reduce) {
+  .magnetic-control {
+    translate: 0 0 !important;
+    transition: none !important;
+    will-change: auto;
+  }
+}
