@@ -1,6 +1,6 @@
 import type { MetadataRoute } from "next";
-import { siteUrl } from "./site";
+import { languages } from "./site";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  return [{ url: siteUrl }];
+  return [languages.en, languages.fa].map((url) => ({ url, alternates: { languages } }));
 }

@@ -1,10 +1,8 @@
 import { ImageResponse } from "next/og";
 
-export const alt = "Reza Yaghoubi — Software engineer and full-stack developer";
-export const size = { width: 1200, height: 630 };
-export const contentType = "image/png";
+export const dynamic = "force-static";
 
-export default function PortfolioCard() {
+export function GET() {
   return new ImageResponse(
     <div
       style={{
@@ -30,7 +28,7 @@ export default function PortfolioCard() {
             marginRight: 20,
           }}
         >
-          R.
+          R
         </span>
         rezayaghoubi.site
       </div>
@@ -71,6 +69,6 @@ export default function PortfolioCard() {
         ))}
       </div>
     </div>,
-    size,
+    { width: 1200, height: 630 },
   );
 }

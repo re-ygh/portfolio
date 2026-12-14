@@ -1,7 +1,8 @@
 "use client";
 import { useState, useEffect, useRef, useLayoutEffect } from "react";
+import { profiles } from "./site";
 import Image from "next/image";
-import { ArrowUpRight, Github, Linkedin, Mail, Menu, X, Send, Globe2, BriefcaseBusiness } from "lucide-react";
+import { ArrowUpRight, Github, Linkedin, Mail, Menu, X, FileText, Send, Globe2, BriefcaseBusiness } from "lucide-react";
 import { Hero } from "./hero";
 import { ThemeCord, type Theme } from "./theme-cord";
 import { copy, type Lang } from "./copy";
@@ -18,8 +19,7 @@ function remember(key: string, value: string) {
   }
 }
 
-export default function Home() {
-  const [lang, setLang] = useState<Lang>("en");
+export default function Portfolio({ lang }: { lang: Lang }) {
   const [theme, setTheme] = useState<Theme>("dark");
   const [menu, setMenu] = useState(false);
   const menuButton = useRef<HTMLButtonElement>(null);
@@ -27,21 +27,11 @@ export default function Home() {
     rtl = lang === "fa";
   useLayoutEffect(() => {
     try {
-      if (localStorage.getItem("portfolio-lang") === "fa") setLang("fa");
       if (localStorage.getItem("portfolio-theme") === "light") setTheme("light");
     } catch {
       /* Keep defaults when preferences are unavailable. */
     }
   }, []);
-  useLayoutEffect(() => {
-    document.documentElement.lang = lang;
-    document.documentElement.dir = rtl ? "rtl" : "ltr";
-  }, [lang, rtl]);
-  function switchLanguage() {
-    const next = rtl ? "en" : "fa";
-    setLang(next);
-    remember("portfolio-lang", next);
-  }
   function changeTheme(next: Theme) {
     setTheme(next);
     remember("portfolio-theme", next);
@@ -54,8 +44,21 @@ export default function Home() {
         menuButton.current?.focus();
       }
     };
+    const navigation = document.getElementById("navigation");
+    navigation?.querySelector("a")?.focus({ preventScroll: true });
+    const dismiss = ({ target }: Event) => {
+      if (target instanceof Node && !navigation?.contains(target) && !menuButton.current?.contains(target)) {
+        setMenu(false);
+      }
+    };
     window.addEventListener("keydown", close);
-    return () => window.removeEventListener("keydown", close);
+    document.addEventListener("pointerdown", dismiss);
+    document.addEventListener("focusin", dismiss);
+    return () => {
+      window.removeEventListener("keydown", close);
+      document.removeEventListener("pointerdown", dismiss);
+      document.removeEventListener("focusin", dismiss);
+    };
   }, [menu]);
   usePointerMotion();
   useScrollMotion();
@@ -71,10 +74,11 @@ export default function Home() {
         <i />
       </div>
       <div className="grain" />
+      <a className="skip-link" href="#home">{rtl ? "رفتن به محتوای اصلی" : "Skip to content"}</a>
       <header className="navbar">
-        <a className="brand" href="#home">
-          <span className="brand-icon">R</span>
-          <span>REZA YAGHOUBI</span>
+        <a className="brand" href="#home" onClick={() => setMenu(false)}>
+          <span className="brand-icon" aria-hidden="true">R</span>
+          <span lang="en">REZA YAGHOUBI</span>
         </a>
         <nav id="navigation" className={menu ? "nav-links open" : "nav-links"}>
           {t.nav.map((n, i) => (
@@ -84,9 +88,21 @@ export default function Home() {
           ))}
         </nav>
         <div className="nav-actions">
-          <button className="lang-btn" lang={rtl ? "en" : "fa"} onClick={switchLanguage}>
+          <a
+            className="lang-btn"
+            href={rtl ? "/" : "/fa"}
+            hrefLang={rtl ? "en" : "fa"}
+            lang={rtl ? "en" : "fa"}
+            onClick={(event) => {
+              const section = Array.from(document.querySelectorAll("main > section[id]")).find((el) => {
+                const box = el.getBoundingClientRect();
+                return box.top <= innerHeight / 2 && box.bottom > innerHeight / 2;
+              });
+              event.currentTarget.hash = section?.id ?? "";
+            }}
+          >
             {t.language}
-          </button>
+          </a>
           <button
             ref={menuButton}
             aria-controls="navigation"
@@ -100,7 +116,7 @@ export default function Home() {
         </div>
         <ThemeCord rtl={rtl} theme={theme} setTheme={changeTheme} />
       </header>
-      <main id="home">
+      <main id="home" tabIndex={-1}>
         <Hero t={t} rtl={rtl} />
         <section className="section wrap" id="about">
           <div className="about-layout">
@@ -173,7 +189,7 @@ export default function Home() {
                 <h3>{g[0]}</h3>
                 <div>
                   {g.slice(1).map((s) => (
-                    <label key={s}>{s}</label>
+                    <span key={s} dir="auto">{s}</span>
                   ))}
                 </div>
               </article>
@@ -215,7 +231,7 @@ export default function Home() {
               <BriefcaseBusiness size={22} />
               <small>{t.certs}</small>
               <p>{t.certText}</p>
-              <a href="https://www.linkedin.com/in/reza-yaghoubi-81a761353/" target="_blank" rel="noreferrer">
+              <a href={profiles.linkedin} target="_blank" rel="noreferrer">
                 LinkedIn <ArrowUpRight size={13} />
               </a>
             </article>
@@ -231,26 +247,30 @@ export default function Home() {
             </h2>
             <p>{t.contactText}</p>
             <div className="contact-actions">
-              <a className="btn primary" href="https://t.me/Re_ygh" target="_blank" rel="noreferrer">
+              <a className="btn primary" href="mailto:yaghoubi13.reza83@gmail.com">
+                <Mail size={15} />
+                {t.email}
+              </a>
+              <a className="btn secondary" href={profiles.telegram} target="_blank" rel="noreferrer">
                 <Send size={15} />
                 Telegram
               </a>
               <a
                 className="btn secondary"
-                href="https://www.linkedin.com/in/reza-yaghoubi-81a761353/"
+                href={profiles.linkedin}
                 target="_blank"
                 rel="noreferrer"
               >
                 <Linkedin size={15} />
                 LinkedIn
               </a>
-              <a className="btn secondary" href="https://github.com/re-ygh" target="_blank" rel="noreferrer">
+              <a className="btn secondary" href={profiles.github} target="_blank" rel="noreferrer">
                 <Github size={15} />
                 GitHub
               </a>
-              <a className="btn secondary" href="mailto:yaghoubi13.reza83@gmail.com">
-                <Mail size={15} />
-                {t.email}
+              <a className="btn secondary" href="/reza-yaghoubi-resume.pdf" target="_blank" rel="noreferrer">
+                <FileText size={15} />
+                {rtl ? "رزومهٔ انگلیسی (PDF)" : "Résumé (PDF)"}
               </a>
             </div>
           </div>
@@ -259,7 +279,7 @@ export default function Home() {
       <footer className="wrap footer">
         <span>© {new Date().getFullYear()} Reza Yaghoubi</span>
         <span>{t.footer}</span>
-        <a href="mailto:yaghoubi13.reza83@gmail.com">yaghoubi13.reza83@gmail.com</a>
+        <a dir="ltr" href="mailto:yaghoubi13.reza83@gmail.com">yaghoubi13.reza83@gmail.com</a>
       </footer>
     </div>
   );

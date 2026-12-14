@@ -54,7 +54,7 @@ for (const fa of [false, true]) {
     await expect(card).toBeVisible();
     await card.locator(".private-source").click();
     await expect(card.locator(".private-source")).toHaveAttribute("data-feedback", "true");
-    await expect(page).toHaveURL("/");
+    await expect(page).toHaveURL(fa ? "/fa" : "/");
     await expect(card.locator("a")).toHaveCount(0);
     const expand = card.locator(".gallery-expand");
     await expand.press(fa ? "ArrowLeft" : "ArrowRight");

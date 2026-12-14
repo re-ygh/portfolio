@@ -1,7 +1,7 @@
-import type { Metadata } from "next";
+import type { Lang } from "./copy";
 import Script from "next/script";
 import localFont from "next/font/local";
-import { siteUrl } from "./site";
+import { structuredData } from "./seo";
 import "./globals.css";
 import { vazirmatnVariable } from "next-persian-fonts/vazirmatn-variable";
 
@@ -10,31 +10,15 @@ const spaceGrotesk = localFont({
   variable: "--font-latin",
   weight: "400 700",
   display: "swap",
-  adjustFontFallback: false,
+  adjustFontFallback: "Arial",
 });
 
-export const metadata: Metadata = {
-  metadataBase: new URL(siteUrl),
-  alternates: { canonical: "/" },
-  twitter: { card: "summary_large_image" },
-  title: "Reza Yaghoubi",
-  description:
-    "Software Engineer & Full-Stack Developer. Building thoughtful digital products from idea to production.",
-  openGraph: {
-    title: "Reza Yaghoubi",
-    description:
-      "Software engineer and full-stack developer. Explore my projects and engineering case studies.",
-    type: "website",
-    url: "/",
-  },
-};
-
-export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
+export function PortfolioDocument({ children, lang }: { children: React.ReactNode; lang: Lang }) {
   return (
     <html
-      lang="en"
+      lang={lang}
+      dir={lang === "fa" ? "rtl" : "ltr"}
       className={`${vazirmatnVariable.variable} ${spaceGrotesk.variable}`}
-      suppressHydrationWarning
     >
       <body>
         <Script id="reset-scroll-on-reload" strategy="beforeInteractive">
@@ -61,6 +45,10 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         }, { once: true });
       })();`}
         </Script>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData(lang)).replace(/</g, "\\u003c") }}
+        />
         {children}
       </body>
     </html>
