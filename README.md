@@ -23,17 +23,22 @@ Bilingual (English/Persian) personal engineering portfolio built with Next.js, T
 - Persian body typeface: Vazirmatn Variable, bundled locally through `next-persian-fonts`.
 - Theme switching: accessible draggable pull-cord; first visit defaults to dark mode, the selected theme is remembered in local storage, and supported browsers use a slower, expanded circular View Transition reveal from the pull-cord.
 
-## Certificates
-- Five certificate/course images supplied by the portfolio owner are included in `public/certificates/certificate-strip.webp` and shown individually in the bilingual Education section.
-- The gallery opens an enlarged certificate preview; the source images are preserved as individual frames in a compact sprite sheet.
+## Education
+- The Education section links to LinkedIn for certificates and courses.
+
+## Case studies
+- The featured and academic cards open a bilingual case study. Story text is loaded on demand from `app/case-study.tsx`.
+- A project with `repo: null` uses a lock button in the card and the dialog. A separate `url` points to the public product when available.
+- The About portrait pauses off screen and in hidden tabs, and respects changes to reduced motion.
 
 ## Project image galleries
-- Featured project cards share a reusable browser-frame gallery component. Each project can declare its own `gallery` asset and slide count; projects without screenshots keep the browser-preview placeholder until images are supplied.
-- MineWear currently includes six owner-provided screenshots in `public/projects/minewear-gallery.webp`, arranged as a compact 6-frame WebP strip. Navigation animates the browser preview laterally inside the same project card; no page navigation or database is involved.
+- Each featured project has a set of WebP screenshots in `public/projects/<id>/`. The file names, slide order and English/Persian descriptions live in `app/project-gallery.tsx`.
+- UniApp and MineWear use owner-supplied screenshots. Movie App was captured on Vercel with the unavailable trending feed omitted. Amazon Shopping and Mobyar were captured locally using their bundled catalog and demo data.
+- The arrow buttons and keyboard arrow keys rotate the browser windows. Reduced motion switches screenshots instantly.
 
 ## Featured work
-- [UniApp](https://myuniapp.ir) — [source](https://github.com/re-ygh/UniApp)
-- [MineWear](https://minewear.ir) — [source](https://github.com/re-ygh/mine-wear-src)
+- [UniApp](https://myuniapp.ir) — private repository
+- [MineWear](https://minewear.ir) — private repository
 - [Amazon Shopping Project](https://github.com/re-ygh/javascript-amazon-project)
 - [Movie App](https://github.com/re-ygh/Movie-App-withREACT)
 - [Mobyar](https://github.com/re-ygh/mobyar)
@@ -47,7 +52,7 @@ Bilingual (English/Persian) personal engineering portfolio built with Next.js, T
 - [Twitter-like Client / Server](https://github.com/re-ygh/twitter)
 - [Minesweeper](https://github.com/re-ygh/minesweeper)
 - [TreasureHunt](https://github.com/re-ygh/TreasureHunt)
-- [YouTube UI Recreation](https://github.com/re-ygh/youtube)
+- YouTube UI Recreation — private repository
 - [Connect Four Against AI](https://github.com/re-ygh/ConnectFour-Against-AI)
 - [Intelligent Transportation System](https://github.com/re-ygh/IntelegentTransprtationSystem)
 - [Bank Account Management](https://github.com/re-ygh/BankAccountManagement)

@@ -1,0 +1,104 @@
+import Image from "next/image";
+import { ChevronLeft, ChevronRight } from "lucide-react";
+import { useState } from "react";
+
+export type Screenshot = { file: string; en: string; fa: string };
+
+export const galleries = {
+  uniapp: [
+    { file: "home", en: "Semester overview", fa: "معرفی ترم تحصیلی" },
+    { file: "courses", en: "Course cards", fa: "کارت‌های درس‌ها" },
+    { file: "week", en: "Weekly timetable", fa: "برنامه هفتگی" },
+    { file: "assignments", en: "Assignments and deadlines", fa: "تکلیف‌ها و مهلت تحویل" },
+    { file: "focus", en: "Pomodoro timer", fa: "زمان‌سنج پومودورو" },
+    { file: "dashboard", en: "Student dashboard", fa: "داشبورد دانشجو" },
+  ],
+  minewear: [
+    { file: "home", en: "Storefront", fa: "صفحه اصلی فروشگاه" },
+    { file: "categories", en: "Clothing categories", fa: "دسته‌بندی پوشاک" },
+    { file: "catalog", en: "Product catalog and filters", fa: "فهرست و فیلتر محصولات" },
+    { file: "product", en: "Sweatshirt color and size selection", fa: "انتخاب رنگ و سایز سویشرت" },
+    { file: "favorites", en: "Saved products", fa: "محصولات نشان‌شده" },
+  ],
+  amazon: [
+    { file: "home", en: "Product grid", fa: "فهرست محصولات" },
+    { file: "checkout", en: "Checkout and delivery options", fa: "تسویه‌حساب و انتخاب زمان تحویل" },
+    { file: "orders", en: "Order history", fa: "تاریخچه سفارش‌ها" },
+    { file: "tracking", en: "Package tracking", fa: "رهگیری مرسوله" },
+  ],
+  movieapp: [
+    { file: "hero", en: "Movie search", fa: "جست‌وجوی فیلم" },
+    { file: "catalog", en: "Popular movies", fa: "فیلم‌های محبوب" },
+    { file: "series", en: "Harry Potter search results", fa: "نتایج جست‌وجوی هری پاتر" },
+    { file: "results", en: "Batman search results", fa: "نتایج جست‌وجوی بتمن" },
+  ],
+  mobyar: [
+    { file: "dashboard", en: "Store dashboard", fa: "داشبورد فروشگاه" },
+    { file: "products", en: "Product inventory", fa: "موجودی محصولات" },
+    { file: "services", en: "Service catalog", fa: "فهرست خدمات" },
+    { file: "sales", en: "Sales orders", fa: "سفارش‌های فروش" },
+    { file: "repairs", en: "Repair requests", fa: "درخواست‌های تعمیر" },
+  ],
+} satisfies Record<string, Screenshot[]>;
+
+type GalleryProps = {
+  project: { id: string; name: string; gallery: Screenshot[] };
+  lang: "en" | "fa";
+  number?: number;
+};
+
+export default function ProjectGallery({ project, lang, number }: GalleryProps) {
+  const { id, name, gallery } = project;
+  const rtl = lang === "fa";
+  const count = gallery.length;
+  // Keep a continuous angle across the last/first boundary, even on rapid clicks.
+  const [turn, setTurn] = useState(0);
+  const current = ((turn % count) + count) % count;
+  const step = 360 / count;
+  const radius = (56 / Math.tan(Math.PI / count)).toFixed(3) + "cqw";
+  const move = (delta: number) => setTurn(previous => previous + delta);
+  const format = (n: number) => n.toLocaleString(rtl ? "fa-IR" : "en", { minimumIntegerDigits: 2 });
+
+  return (
+    <div className={`project-art art-${id}`} role="group" aria-label={name}
+      onKeyDown={event => {
+        if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
+        event.preventDefault();
+        move((event.key === "ArrowRight" ? 1 : -1) * (rtl ? -1 : 1));
+      }}>
+      <div className="art-grid" />
+      <div className="gallery-stage" aria-hidden="true">
+        <div className="gallery-ring" key={lang} style={{
+          transform: `translateZ(-${radius}) rotateY(${turn * step * (rtl ? 1 : -1)}deg)`,
+        }}>
+          {gallery.map((slide, index) => (
+            <div key={slide.file} className={`art-window${index === current ? " is-current" : ""}`}
+              style={{ transform: `rotateY(${index * step * (rtl ? -1 : 1)}deg) translateZ(${radius})` }}>
+              <div className="window-bar">
+                <i /><i /><i /><span>{name}</span>
+                <small dir="ltr">{format(index + 1)} / {format(count)}</small>
+              </div>
+              <div className="window-content">
+                <Image src={`/projects/${id}/${slide.file}.webp`} alt="" fill draggable={false} />
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+      <div className="project-gallery-controls">
+        <button type="button" className="gallery-arrow" onClick={() => move(-1)}
+          aria-label={rtl ? "تصویر قبلی" : "Previous screenshot"}>
+          {rtl ? <ChevronRight /> : <ChevronLeft />}
+        </button>
+        <span className="gallery-status" aria-live="polite" aria-atomic="true">
+          {gallery[current][lang]} ({format(current + 1)} / {format(count)})
+        </span>
+        <button type="button" className="gallery-arrow" onClick={() => move(1)}
+          aria-label={rtl ? "تصویر بعدی" : "Next screenshot"}>
+          {rtl ? <ChevronLeft /> : <ChevronRight />}
+        </button>
+      </div>
+      {number !== undefined && <span className="project-no" aria-hidden="true">{format(number)}</span>}
+    </div>
+  );
+}

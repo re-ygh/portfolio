@@ -2,9 +2,11 @@
 
 import { useEffect, useMemo, useRef, useState, type PointerEvent as ReactPointerEvent, type MouseEvent as ReactMouseEvent } from "react";
 import { flushSync } from "react-dom";
+import ProjectActions from "./project-actions";
+import ProjectGallery, { galleries } from "./project-gallery";
 import { useOrbitalHero } from "./orbital-hero";
 import HologramPortrait from "./hologram-portrait";
-import { ArrowUpRight, ChevronLeft, ChevronRight, Github, Linkedin, Mail, Menu, Moon, Sun, X, Send, Globe2, Code2, Sparkles, ExternalLink, GraduationCap, BriefcaseBusiness, Layers3 } from "lucide-react";
+import { ArrowUpRight, Github, Linkedin, Mail, Menu, Moon, Sun, X, Send, Globe2, Code2, Sparkles, BriefcaseBusiness, Layers3 } from "lucide-react";
 
 type Lang = "en" | "fa";
 const copy = {
@@ -15,12 +17,12 @@ const copy = {
   ["2026 — Present","Full-stack Developer","MineWear","End-to-end e-commerce engineering: storefront, backend, database, payments, inventory, testing, and production operations."],
   ["Independent Product","Founder & Full-stack Developer","UniApp","Building a multi-semester academic management platform, from product architecture to APIs, access control, testing and deployment."],
   ["Freelance","Developer","SafariiStore","Diagnosed and fixed a checkout payment redirect/callback issue affecting customers referred from Torob."]
- ],projects:"03 / SELECTED WORK",projectsTitle:"Selected",projectsAccent:"projects.",projectsSub:"A closer look at products, engineering challenges, and practical work.",all:"All",product:"Products & e-commerce",frontend:"Frontend",academicEyebrow:"03.1 / ACADEMIC PROJECTS",academicTitle:"Academic projects",academicSub:"A collection of university, research, and systems projects from my engineering journey.",caseStudy:"View project",live:"View live site",github:"Source code",items:[
-  {id:"uniapp",name:"UniApp",type:"PRODUCT · INDEPENDENT",desc:"A multi-semester academic platform bringing schedules, courses, assignments, exams, grades, GPA, and student workflows together.",stack:["Next.js","React","PostgreSQL","Prisma","Zod","OpenAPI","Vitest","Playwright"],url:"https://myuniapp.ir",repo:"https://github.com/re-ygh/UniApp",category:"product",visual:"uni"},
-  {id:"minewear",name:"MineWear",type:"E-COMMERCE · PRODUCTION",desc:"An end-to-end fashion e-commerce platform covering the product catalog, variants, inventory, cart, wishlist, discounts, checkout, payments, and admin workflows.",stack:["Next.js","React","Prisma","PostgreSQL","ZarinPal","TorobPay","Playwright","GitHub Actions"],url:"https://minewear.ir",repo:"https://github.com/re-ygh/mine-wear-src",category:"product",gallery:{src:"/projects/minewear-gallery.webp",count:6}},
-  {id:"amazon",name:"Amazon Shopping Project",type:"E-COMMERCE · JAVASCRIPT",desc:"An Amazon-inspired shopping experience with dynamic product listings, search and filtering, cart and quantity updates, checkout, order history, delivery tracking, and Jasmine tests.",stack:["JavaScript","HTML5 / CSS3","Fetch / XHR","JSON","Jasmine"],repo:"https://github.com/re-ygh/javascript-amazon-project",category:"product",visual:"amazon"},
-  {id:"movieapp",name:"Movie App",type:"FRONTEND · REACT APPLICATION",desc:"A movie discovery app for browsing trending titles and exploring films, with Appwrite-powered search analytics and a component-driven React interface.",stack:["React","Vite","Tailwind CSS","Appwrite","JavaScript","ESLint"],repo:"https://github.com/re-ygh/Movie-App-withREACT",category:"frontend",visual:"movieapp"},
-  {id:"mobyar",name:"Mobyar",type:"TEAM PROJECT · FULL-STACK",desc:"An integrated management system for a mobile store and repair center, covering sales, orders, inventory, and repair workflows.",stack:["Python","FastAPI","React","PostgreSQL","SQLAlchemy","Docker"],repo:"https://github.com/re-ygh/mobyar",category:"product"}
+ ],projects:"03 / SELECTED WORK",projectsTitle:"Selected",projectsAccent:"projects.",projectsSub:"A closer look at products, engineering challenges, and practical work.",all:"All",product:"Products & e-commerce",frontend:"Frontend",academicEyebrow:"03.1 / ACADEMIC PROJECTS",academicTitle:"Academic projects",academicSub:"A collection of university, research, and systems projects from my engineering journey.",items:[
+  {id:"uniapp",gallery:galleries.uniapp,name:"UniApp",type:"PRODUCT · INDEPENDENT",desc:"A multi-semester academic platform bringing schedules, courses, assignments, exams, grades, GPA, and student workflows together.",stack:["Next.js","React","PostgreSQL","Prisma","Zod","OpenAPI","Vitest","Playwright"],url:"https://myuniapp.ir",repo:null,category:"product"},
+  {id:"minewear",gallery:galleries.minewear,name:"MineWear",type:"E-COMMERCE · PRODUCTION",desc:"An end-to-end fashion e-commerce platform covering the product catalog, variants, inventory, cart, wishlist, discounts, checkout, payments, and admin workflows.",stack:["Next.js","React","Prisma","PostgreSQL","ZarinPal","TorobPay","Playwright","GitHub Actions"],url:"https://minewear.ir",repo:null,category:"product"},
+  {id:"amazon",gallery:galleries.amazon,name:"Amazon Shopping Project",type:"E-COMMERCE · JAVASCRIPT",desc:"An Amazon-inspired shopping experience with dynamic product listings, search and filtering, cart and quantity updates, checkout, order history, delivery tracking, and Jasmine tests.",stack:["JavaScript","HTML5 / CSS3","Fetch / XHR","JSON","Jasmine"],repo:"https://github.com/re-ygh/javascript-amazon-project",category:"product"},
+  {id:"movieapp",gallery:galleries.movieapp,name:"Movie App",type:"FRONTEND · REACT APPLICATION",desc:"A movie discovery app for browsing trending titles and exploring films, with Appwrite-powered search analytics and a component-driven React interface.",stack:["React","Vite","Tailwind CSS","Appwrite","JavaScript","ESLint"],repo:"https://github.com/re-ygh/Movie-App-withREACT",category:"frontend"},
+  {id:"mobyar",gallery:galleries.mobyar,name:"Mobyar",type:"TEAM PROJECT · FULL-STACK",desc:"An integrated management system for a mobile store and repair center, covering sales, orders, inventory, and repair workflows.",stack:["Python","FastAPI","React","PostgreSQL","SQLAlchemy","Docker"],repo:"https://github.com/re-ygh/mobyar",category:"product"}
 ],
   academicItems:[
   {id:"rl",name:"RL Workflow Scheduling",type:"RESEARCH · REINFORCEMENT LEARNING",desc:"Research challenge exploring reinforcement-learning-based workflow scheduling and multi-objective optimization across makespan, energy, cost and tardiness.",stack:["Python","Reinforcement Learning","Optimization","Benchmarking"],repo:"https://github.com/re-ygh/rl-workflow-scheduling-challenge"},
@@ -31,7 +33,7 @@ const copy = {
   {id:"twitter",name:"Twitter-like Client / Server",type:"NETWORK PROGRAMMING",desc:"Desktop social-network application with registration, login, posting, timeline, likes, saves and a Java socket server.",stack:["Java","Java Swing","Java Sockets","PBKDF2"],repo:"https://github.com/re-ygh/twitter"},
   {id:"minesweeper",name:"Minesweeper",type:"C++ · CONSOLE GAME",desc:"A terminal-based Minesweeper game with a 10×10 grid, randomized mines, adjacent-mine hints, and flag/reveal actions.",stack:["C++","Console UI","2D Arrays","Randomized Logic"],repo:"https://github.com/re-ygh/minesweeper"},
   {id:"treasure-hunt",name:"TreasureHunt",type:"JAVA · TURN-BASED GRID GAME",desc:"A two-player 10×10 grid adventure with treasure, portals, traps, breakable walls, player abilities, and save/load support.",stack:["Java","OOP","2D Grid","File I/O"],repo:"https://github.com/re-ygh/TreasureHunt"},
-  {id:"youtube-ui",name:"YouTube UI Recreation",type:"FRONTEND · HTML & CSS",desc:"A YouTube-inspired interface recreation built with HTML and CSS, including the header, sidebar, and video browsing layout.",stack:["HTML5","CSS3","Flexbox","CSS Grid"],repo:"https://github.com/re-ygh/youtube"},
+  {id:"youtube-ui",name:"YouTube UI Recreation",type:"FRONTEND · HTML & CSS",desc:"A YouTube-inspired interface recreation built with HTML and CSS, including the header, sidebar, and video browsing layout.",stack:["HTML5","CSS3","Flexbox","CSS Grid"],repo:null},
   {id:"connect-four",name:"Connect Four Against AI",type:"JAVA · GAME AI",desc:"A Java Swing Connect Four game with Human vs AI and AI vs AI modes, using a minimax-based decision strategy.",stack:["Java","Java Swing","Minimax","Game AI"],repo:"https://github.com/re-ygh/ConnectFour-Against-AI"},
   {id:"intelligent-transport",name:"Intelligent Transportation System",type:"JAVA · GRAPH VISUALIZATION",desc:"A university transport-network desktop app with interactive graph visualization, reachability checks, minimum spanning tree, TSP routing, and reservations.",stack:["Java","Java Swing","Graph Algorithms","MST","TSP"],repo:"https://github.com/re-ygh/IntelegentTransprtationSystem"},
   {id:"bank-account",name:"Bank Account Management",type:"JAVA · CONSOLE APPLICATION",desc:"A console-based account manager for creating accounts, signing in, managing account details and balances, and recording login/logout activity.",stack:["Java","OOP","Gson","File I/O"],repo:"https://github.com/re-ygh/BankAccountManagement"},
@@ -43,13 +45,7 @@ const copy = {
   ["Quality & Delivery","Vitest","Playwright","pytest","CTest","Git / GitHub","GitHub Actions","Docker / Linux / Vercel"],
   ["AI & Computer Vision","PyTorch","OpenCV","Image Processing","Residual U-Net","Machine Learning"],
   ["Systems & Languages","Java","Spring Boot","C++17","CMake","Java Sockets","Unix Domain Sockets"]
- ],education:"05 / EDUCATION",educationTitle:"Learning is",educationAccent:"a constant.",degree:"B.Sc. in Computer Engineering",university:"University of Guilan",period:"2023 — 2027",languageTitle:"Languages",persian:"Persian — Native",english:"English — Fluent",certs:"Certificates & Courses",certText:"Selected certificates and technical courses completed through Maktabkhooneh, LinkedIn Learning, and the University of Guilan.",certificatesTitle:"Certificates & Courses",certificatesIntro:"A visual record of completed courses, technical learning, and academic participation.",certificates:[
-  {id:"network-plus",name:"Network+ Fundamentals",issuer:"Maktabkhooneh",detail:"20-hour course · Completed 1405/01/02",image:0},
-  {id:"intro-network",name:"Introductory Networking",issuer:"Maktabkhooneh",detail:"4-hour course · Completed 1405/01/03",image:1},
-  {id:"devops",name:"DevOps and Modern Infrastructure",issuer:"University of Guilan · Computer Engineering Department",detail:"Seminar participation · April 26, 2025 · Certificate ID: 13008",image:2},
-  {id:"ai-foundations",name:"Artificial Intelligence Foundations: Machine Learning",issuer:"LinkedIn Learning",detail:"Completed June 4, 2025 · 1 hour 50 minutes",image:3},
-  {id:"react-js",name:"React JS Framework",issuer:"Maktabkhooneh",detail:"7-hour course · Completed 1404/05/29",image:4}
-],contactLabel:"06 / GET IN TOUCH",contactTitle:"Have an idea?",contactAccent:"Let's make it real.",contactText:"I’m open to remote opportunities, meaningful collaborations, and conversations about building great products.",email:"Email me",footer:"Driven by curiosity. Built with intention.",resume:"Download CV",language:"فارسی"
+ ],education:"05 / EDUCATION",educationTitle:"Learning is",educationAccent:"a constant.",degree:"B.Sc. in Computer Engineering",university:"University of Guilan",period:"2023 — 2027",languageTitle:"Languages",persian:"Persian — Native",english:"English — Fluent",certs:"Certificates & Courses",certText:"Selected certificates and technical courses completed through Maktabkhooneh, LinkedIn Learning, and the University of Guilan.",contactLabel:"06 / GET IN TOUCH",contactTitle:"Have an idea?",contactAccent:"Let's make it real.",contactText:"I’m open to remote opportunities, meaningful collaborations, and conversations about building great products.",email:"Email me",footer:"Driven by curiosity. Built with intention.",resume:"Download CV",language:"فارسی"
  },
  fa: {
   nav:["درباره من","سوابق","پروژه‌ها","مهارت‌ها","تحصیلات","ارتباط"],available:"آماده همکاری ریموت",titleA:"ایده‌ها را به",titleB:"تجربه‌های",titleC:"دیجیتال تبدیل می‌کنم.",intro:"سلام، من رضا هستم؛ مهندس نرم‌افزار و توسعه‌دهنده فول‌استک. از تبدیل ایده‌های بلندپروازانه به محصولات دیجیتال کاربردی و قابل‌اعتماد لذت می‌برم.",work:"مشاهده پروژه‌ها",contact:"ارتباط با من",focus:"توسعه فول‌استک",focusSub:"مهندسی محصول",build:"از صفر تا یک",buildSub:"از ایده تا انتشار",remote:"ریموت",remoteSub:"همکاری بین‌المللی",statValues:["فول‌استک","۰ تا ۱","۱۴۰۲–۱۴۰۶","AI + OS"],chipOne:"مهندسی خلاق",chipOneSub:"از ایده تا تجربه",chipTwo:"بساز · عرضه کن · بهبود بده",chipTwoSub:"همیشه در حال بهبود",chipThree:"فول‌استک",chipThreeSub:"وب · محصول",ticker:["مهندسی محصول","توسعه فول‌استک","طراحی سیستم","فناوری خلاق","یکپارچه‌سازی و API","زیرساخت و دواپس","تجربه‌های تعاملی","توسعه با هوش مصنوعی"],aboutLabel:"۰۱ / درباره من",aboutTitle:"من رضا یعقوبی‌ام؛",aboutAccent:"مهندس نرم‌افزار و توسعه‌دهنده فول‌استک.",aboutSub:"از ساخت محصولات کاربردی و پیدا کردن راه‌های بهتر برای مهندسی آن‌ها لذت می‌برم.",aboutText:"دانشجوی مهندسی کامپیوتر دانشگاه گیلانم و به مهندسی محصول، طراحی سیستم و توسعه موبایل علاقه دارم. محصولات وب را از ابتدا تا استقرار می‌سازم و روی رابط کاربری، API، پایگاه داده و زیرساخت کار می‌کنم. به ساخت نرم‌افزارهای قابل‌اعتماد و خوش‌استفاده علاقه دارم. یادگیری فناوری‌های تازه و تجربه‌کردن آن‌ها در پروژه‌های عملی برایم جذاب است. در کنار توسعه نرم‌افزار، دستیار آموزشی درس‌های هوش مصنوعی و سیستم‌عامل هم هستم.",portraitCaption:"پرتره پیکسلی با چشم‌های دنبال‌کننده نشانگر و گرانش موضعی",stat1:"توسعه محصول",stat2:"از ایده تا استقرار",stat3:"مهندسی کامپیوتر · گیلان",stat4:"دستیار آموزشی",experience:"۰۲ / سوابق حرفه‌ای",experienceTitle:"ساختن چیزهایی",experienceAccent:"که اثر می‌گذارند.",experienceSub:"تجربه عملی مهندسی در توسعه محصولات واقعی، پروژه‌های فریلنسری و فعالیت‌های دانشگاهی.",jobs:[
@@ -58,12 +54,12 @@ const copy = {
   ["۱۴۰۵ تاکنون","توسعه‌دهنده فول‌استک","MineWear","توسعه و مهندسی کامل فروشگاه آنلاین؛ از رابط کاربری و بک‌اند تا پایگاه داده، پرداخت، مدیریت موجودی، آزمون و عملیات در محیط واقعی."],
   ["محصول مستقل","بنیان‌گذار و توسعه‌دهنده فول‌استک","UniApp","توسعه پلتفرم مدیریت تحصیلی چندترمی؛ از معماری محصول تا API، کنترل دسترسی، تست و استقرار."],
   ["فریلنسری","توسعه‌دهنده","SafariiStore","مشکل Redirect و Callback درگاه پرداخت را که برای مشتریان ارجاع‌شده از ترب رخ می‌داد، شناسایی و برطرف کردم."]
- ],projects:"۰۳ / پروژه‌های منتخب",projectsTitle:"پروژه‌های",projectsAccent:"منتخب.",projectsSub:"نگاهی نزدیک‌تر به محصولات، چالش‌های مهندسی و تجربه‌های عملی.",all:"همه",product:"محصولات و فروشگاه‌های آنلاین",frontend:"فرانت‌اند",academicEyebrow:"۰۳.۱ / پروژه‌های دانشگاهی",academicTitle:"پروژه‌های دانشگاهی",academicSub:"مجموعه‌ای از پروژه‌های دانشگاهی، پژوهشی و مهندسی سیستم که در مسیر تحصیلی‌ام انجام داده‌ام.",caseStudy:"مشاهده پروژه",live:"مشاهده نسخه آنلاین",github:"کد منبع",items:[
-  {id:"uniapp",name:"UniApp",type:"محصول مستقل · پلتفرم وب",desc:"پلتفرم مدیریت تحصیلی چندترمی که برنامه هفتگی، درس‌ها، تکالیف، آزمون‌ها، نمرات، معدل و امور روزمره دانشجویی را یک‌جا گرد هم می‌آورد.",stack:["Next.js","React","PostgreSQL","Prisma","Zod","OpenAPI","Vitest","Playwright"],url:"https://myuniapp.ir",repo:"https://github.com/re-ygh/UniApp",category:"product",visual:"uni"},
-  {id:"minewear",name:"MineWear",type:"فروشگاه آنلاین · نسخه عملیاتی",desc:"فروشگاه آنلاین پوشاک با پیاده‌سازی کامل؛ شامل کاتالوگ و تنوع محصولات، مدیریت موجودی، سبد خرید، علاقه‌مندی‌ها، تخفیف‌ها، فرایند ثبت سفارش و پرداخت و گردش‌کارهای پنل مدیریت.",stack:["Next.js","React","Prisma","PostgreSQL","ZarinPal","TorobPay","Playwright","GitHub Actions"],url:"https://minewear.ir",repo:"https://github.com/re-ygh/mine-wear-src",category:"product",gallery:{src:"/projects/minewear-gallery.webp",count:6}},
-  {id:"amazon",name:"Amazon Shopping Project",type:"فروشگاه اینترنتی · JavaScript",desc:"تجربه خرید آنلاین الهام‌گرفته از آمازون، با فهرست پویای محصولات، جست‌وجو و فیلتر، مدیریت سبد خرید و تعداد کالاها، تسویه‌حساب، تاریخچه سفارش‌ها و رهگیری ارسال؛ همراه با تست‌های Jasmine.",stack:["JavaScript","HTML5 / CSS3","Fetch / XHR","JSON","Jasmine"],repo:"https://github.com/re-ygh/javascript-amazon-project",category:"product",visual:"amazon"},
-  {id:"movieapp",name:"Movie App",type:"فرانت‌اند · اپلیکیشن React",desc:"اپلیکیشنی برای کشف فیلم‌ها؛ با امکان مرور فیلم‌های پرطرفدار و جست‌وجوی آثار، ثبت آمار جست‌وجو در Appwrite و رابط کاربری کامپوننت‌محور با React.",stack:["React","Vite","Tailwind CSS","Appwrite","JavaScript","ESLint"],repo:"https://github.com/re-ygh/Movie-App-withREACT",category:"frontend",visual:"movieapp"},
-  {id:"mobyar",name:"موبیار",type:"پروژه تیمی · فول‌استک",desc:"سامانه یکپارچه مدیریت فروشگاه موبایل و مرکز تعمیرات، با پوشش فرایندهای فروش، سفارش‌ها، موجودی و تعمیرات.",stack:["Python","FastAPI","React","PostgreSQL","SQLAlchemy","Docker"],repo:"https://github.com/re-ygh/mobyar",category:"product"}
+ ],projects:"۰۳ / پروژه‌های منتخب",projectsTitle:"پروژه‌های",projectsAccent:"منتخب.",projectsSub:"نگاهی نزدیک‌تر به محصولات، چالش‌های مهندسی و تجربه‌های عملی.",all:"همه",product:"محصولات و فروشگاه‌های آنلاین",frontend:"فرانت‌اند",academicEyebrow:"۰۳.۱ / پروژه‌های دانشگاهی",academicTitle:"پروژه‌های دانشگاهی",academicSub:"مجموعه‌ای از پروژه‌های دانشگاهی، پژوهشی و مهندسی سیستم که در مسیر تحصیلی‌ام انجام داده‌ام.",items:[
+  {id:"uniapp",gallery:galleries.uniapp,name:"UniApp",type:"محصول مستقل · پلتفرم وب",desc:"پلتفرم مدیریت تحصیلی چندترمی که برنامه هفتگی، درس‌ها، تکالیف، آزمون‌ها، نمرات، معدل و امور روزمره دانشجویی را یک‌جا گرد هم می‌آورد.",stack:["Next.js","React","PostgreSQL","Prisma","Zod","OpenAPI","Vitest","Playwright"],url:"https://myuniapp.ir",repo:null,category:"product"},
+  {id:"minewear",gallery:galleries.minewear,name:"MineWear",type:"فروشگاه آنلاین · نسخه عملیاتی",desc:"فروشگاه آنلاین پوشاک با پیاده‌سازی کامل؛ شامل کاتالوگ و تنوع محصولات، مدیریت موجودی، سبد خرید، علاقه‌مندی‌ها، تخفیف‌ها، فرایند ثبت سفارش و پرداخت و گردش‌کارهای پنل مدیریت.",stack:["Next.js","React","Prisma","PostgreSQL","ZarinPal","TorobPay","Playwright","GitHub Actions"],url:"https://minewear.ir",repo:null,category:"product"},
+  {id:"amazon",gallery:galleries.amazon,name:"Amazon Shopping Project",type:"فروشگاه اینترنتی · JavaScript",desc:"تجربه خرید آنلاین الهام‌گرفته از آمازون، با فهرست پویای محصولات، جست‌وجو و فیلتر، مدیریت سبد خرید و تعداد کالاها، تسویه‌حساب، تاریخچه سفارش‌ها و رهگیری ارسال؛ همراه با تست‌های Jasmine.",stack:["JavaScript","HTML5 / CSS3","Fetch / XHR","JSON","Jasmine"],repo:"https://github.com/re-ygh/javascript-amazon-project",category:"product"},
+  {id:"movieapp",gallery:galleries.movieapp,name:"Movie App",type:"فرانت‌اند · اپلیکیشن React",desc:"اپلیکیشنی برای کشف فیلم‌ها؛ با امکان مرور فیلم‌های پرطرفدار و جست‌وجوی آثار، ثبت آمار جست‌وجو در Appwrite و رابط کاربری کامپوننت‌محور با React.",stack:["React","Vite","Tailwind CSS","Appwrite","JavaScript","ESLint"],repo:"https://github.com/re-ygh/Movie-App-withREACT",category:"frontend"},
+  {id:"mobyar",gallery:galleries.mobyar,name:"موبیار",type:"پروژه تیمی · فول‌استک",desc:"سامانه یکپارچه مدیریت فروشگاه موبایل و مرکز تعمیرات، با پوشش فرایندهای فروش، سفارش‌ها، موجودی و تعمیرات.",stack:["Python","FastAPI","React","PostgreSQL","SQLAlchemy","Docker"],repo:"https://github.com/re-ygh/mobyar",category:"product"}
 ],
   academicItems:[
   {id:"rl",name:"زمان‌بندی گردش‌کار با یادگیری تقویتی",type:"پژوهش · یادگیری تقویتی",desc:"چالش پژوهشی در زمینه زمان‌بندی گردش‌کارها با یادگیری تقویتی و بهینه‌سازی چندمعیاره بر اساس زمان کل اجرا (Makespan)، مصرف انرژی، هزینه و میزان دیرکرد.",stack:["Python","Reinforcement Learning","Optimization","Benchmarking"],repo:"https://github.com/re-ygh/rl-workflow-scheduling-challenge"},
@@ -74,7 +70,7 @@ const copy = {
   {id:"twitter",name:"کلاینت و سرور مشابه توییتر",type:"برنامه‌نویسی شبکه",desc:"اپلیکیشن شبکه اجتماعی دسکتاپ با قابلیت ثبت‌نام، ورود، انتشار پست، مشاهده تایم‌لاین، لایک و ذخیره پست‌ها؛ با سرور مبتنی بر Java Socket.",stack:["Java","Java Swing","Java Sockets","PBKDF2"],repo:"https://github.com/re-ygh/twitter"},
   {id:"minesweeper",name:"Minesweeper",type:"C++ · بازی کنسولی",desc:"بازی مین‌روب در محیط ترمینال با صفحه ۱۰×۱۰، مین‌های تصادفی، نمایش تعداد مین‌های مجاور و امکان علامت‌گذاری یا باز کردن خانه‌ها.",stack:["C++","Console UI","2D Arrays","Randomized Logic"],repo:"https://github.com/re-ygh/minesweeper"},
   {id:"treasure-hunt",name:"TreasureHunt",type:"Java · بازی نوبتی شبکه‌ای",desc:"بازی ماجراجویی دونفره روی صفحه ۱۰×۱۰، با گنج، درگاه‌ها، تله‌ها، دیوارهای تخریب‌پذیر، قابلیت‌های ویژه بازیکنان و امکان ذخیره و بارگذاری بازی.",stack:["Java","OOP","2D Grid","File I/O"],repo:"https://github.com/re-ygh/TreasureHunt"},
-  {id:"youtube-ui",name:"YouTube UI Recreation",type:"فرانت‌اند · HTML و CSS",desc:"بازآفرینی رابط کاربری YouTube با HTML و CSS، شامل هدر، نوار کناری و چیدمان مرور ویدئوها.",stack:["HTML5","CSS3","Flexbox","CSS Grid"],repo:"https://github.com/re-ygh/youtube"},
+  {id:"youtube-ui",name:"YouTube UI Recreation",type:"فرانت‌اند · HTML و CSS",desc:"بازآفرینی رابط کاربری YouTube با HTML و CSS، شامل هدر، نوار کناری و چیدمان مرور ویدئوها.",stack:["HTML5","CSS3","Flexbox","CSS Grid"],repo:null},
   {id:"connect-four",name:"Connect Four Against AI",type:"Java · هوش مصنوعی بازی",desc:"بازی Connect Four با رابط گرافیکی Java Swing و دو حالت انسان در برابر هوش مصنوعی و هوش مصنوعی در برابر هوش مصنوعی؛ با تصمیم‌گیری مبتنی بر الگوریتم Minimax.",stack:["Java","Java Swing","Minimax","Game AI"],repo:"https://github.com/re-ygh/ConnectFour-Against-AI"},
   {id:"intelligent-transport",name:"Intelligent Transportation System",type:"Java · نمایش گراف و مسیریابی",desc:"اپلیکیشن دسکتاپ برای مدل‌سازی شبکه حمل‌ونقل دانشگاه با نمایش تعاملی گراف، بررسی مسیرپذیری، محاسبه درخت پوشای کمینه (MST)، حل مسئله فروشنده دوره‌گرد (TSP) و مدیریت رزروها.",stack:["Java","Java Swing","Graph Algorithms","MST","TSP"],repo:"https://github.com/re-ygh/IntelegentTransprtationSystem"},
   {id:"bank-account",name:"Bank Account Management",type:"Java · برنامه کنسولی",desc:"برنامه کنسولی مدیریت حساب بانکی برای ایجاد حساب، ورود، مدیریت اطلاعات و موجودی حساب و ثبت سوابق ورود و خروج.",stack:["Java","OOP","Gson","File I/O"],repo:"https://github.com/re-ygh/BankAccountManagement"},
@@ -86,15 +82,9 @@ const copy = {
   ["کیفیت و استقرار","Vitest","Playwright","pytest","CTest","Git / GitHub","GitHub Actions","Docker / Linux / Vercel"],
   ["هوش مصنوعی و بینایی ماشین","PyTorch","OpenCV","پردازش تصویر","Residual U-Net","یادگیری ماشین"],
   ["سیستم‌ها و زبان‌ها","Java","Spring Boot","C++17","CMake","Java Sockets","Unix Domain Sockets"]
- ],education:"۰۵ / تحصیلات",educationTitle:"یادگیری،",educationAccent:"همیشه ادامه دارد.",degree:"کارشناسی مهندسی کامپیوتر",university:"دانشگاه گیلان",period:"۱۴۰۲ — ۱۴۰۶",languageTitle:"زبان‌ها",persian:"فارسی — زبان مادری",english:"انگلیسی — مسلط",certs:"گواهی‌ها و دوره‌ها",certText:"نمونه‌ای از گواهی‌ها و دوره‌های فنی گذرانده‌شده در مکتب‌خونه، LinkedIn Learning و دانشگاه گیلان.",certificatesTitle:"گواهی‌ها و دوره‌ها",certificatesIntro:"مروری تصویری بر دوره‌های تکمیل‌شده، آموخته‌های فنی و فعالیت‌های دانشگاهی.",certificates:[
-  {id:"network-plus",name:"اصول شبکه (Network+)",issuer:"مکتب‌خونه",detail:"دوره ۲۰ ساعته · تکمیل‌شده در ۲ فروردین ۱۴۰۵",image:0},
-  {id:"intro-network",name:"درک مقدماتی شبکه",issuer:"مکتب‌خونه",detail:"دوره ۴ ساعته · تکمیل‌شده در ۳ فروردین ۱۴۰۵",image:1},
-  {id:"devops",name:"DevOps and Modern Infrastructure",issuer:"دانشگاه گیلان · گروه مهندسی کامپیوتر",detail:"گواهی حضور در سمینار · ۶ اردیبهشت ۱۴۰۴ · شناسه 13008",image:2},
-  {id:"ai-foundations",name:"Artificial Intelligence Foundations: Machine Learning",issuer:"LinkedIn Learning",detail:"تکمیل‌شده در ۱۴ خرداد ۱۴۰۴ · مدت: ۱ ساعت و ۵۰ دقیقه",image:3},
-  {id:"react-js",name:"فریم‌ورک React JS",issuer:"مکتب‌خونه",detail:"دوره ۷ ساعته · تکمیل‌شده در ۲۹ مرداد ۱۴۰۴",image:4}
-],contactLabel:"۰۶ / ارتباط با من",contactTitle:"ایده‌ای داری؟",contactAccent:"بیا به واقعیت تبدیلش کنیم.",contactText:"مشتاق همکاری ریموت، پروژه‌های مشترک و گفت‌وگو درباره ساخت محصولات ارزشمندم.",email:"ارسال ایمیل",footer:"از کنجکاوی آغاز شده؛ با هدف ساخته شده.",resume:"دریافت رزومه",language:"English"
+ ],education:"۰۵ / تحصیلات",educationTitle:"یادگیری،",educationAccent:"همیشه ادامه دارد.",degree:"کارشناسی مهندسی کامپیوتر",university:"دانشگاه گیلان",period:"۱۴۰۲ — ۱۴۰۶",languageTitle:"زبان‌ها",persian:"فارسی — زبان مادری",english:"انگلیسی — مسلط",certs:"گواهی‌ها و دوره‌ها",certText:"نمونه‌ای از گواهی‌ها و دوره‌های فنی گذرانده‌شده در مکتب‌خونه، LinkedIn Learning و دانشگاه گیلان.",contactLabel:"۰۶ / ارتباط با من",contactTitle:"ایده‌ای داری؟",contactAccent:"بیا به واقعیت تبدیلش کنیم.",contactText:"مشتاق همکاری ریموت، پروژه‌های مشترک و گفت‌وگو درباره ساخت محصولات ارزشمندم.",email:"ارسال ایمیل",footer:"از کنجکاوی آغاز شده؛ با هدف ساخته شده.",resume:"دریافت رزومه",language:"English"
  }
-};
+} as const;
 export default function Home(){
  useOrbitalHero();
  const [lang,setLang]=useState<Lang>("en");
@@ -108,28 +98,8 @@ export default function Home(){
  const ropeSpringFrame=useRef<number|null>(null);
  const [filter,setFilter]=useState("all");
  const [menu,setMenu]=useState(false);
- const [selected,setSelected]=useState<string|null>(null);
- const [galleryStates,setGalleryStates]=useState<Record<string,{index:number;from:number|null;direction:"left"|"right"}>>({});
- const changeGallery=(id:string,count:number,delta:-1|1)=>{
-  setGalleryStates(current=>{
-   const state=current[id]??{index:0,from:null,direction:"left" as const};
-   if(state.from!==null||count<2)return current;
-   const next=(state.index+delta+count)%count;
-   return {...current,[id]:{index:next,from:state.index,direction:delta<0?"right":"left"}};
-  });
- };
- const finishGalleryTransition=(id:string)=>{
-  setGalleryStates(current=>{
-   const state=current[id];
-   if(!state||state.from===null)return current;
-   return {...current,[id]:{...state,from:null}};
-  });
- };
-
  const t=copy[lang]; const rtl=lang==="fa";
  const visible=useMemo(()=>t.items.filter(p=>filter==="all"||p.category===filter),[t.items,filter]);
- const selectedProject=[...t.items,...t.academicItems].find(p=>p.id===selected);
- const selectedProjectLiveUrl=selectedProject&&"url" in selectedProject&&typeof selectedProject.url==="string"?selectedProject.url:undefined;
  useEffect(()=>{document.documentElement.lang=lang;document.documentElement.dir=rtl?"rtl":"ltr"},[lang,rtl]);
  useEffect(()=>{const saved=window.localStorage.getItem("portfolio-theme");if(saved==="light")setTheme("light")},[]);
  useEffect(()=>{window.localStorage.setItem("portfolio-theme",theme)},[theme]);
@@ -211,10 +181,10 @@ export default function Home(){
   if(!window.matchMedia("(pointer: fine)").matches||window.matchMedia("(prefers-reduced-motion: reduce)").matches)return;
   const root=document.querySelector<HTMLElement>(".site");
   if(!root)return;
-  const selector='button:not(.rope-handle), a.btn, .nav-links a, .project-links a, .project-links button, .skill-card, .skill-card label, .project-info .tags span, .modal .tags span, .hero-art .glass-sphere, .hero-art .floating-chip';
+  const selector='button:not(.rope-handle), a.btn, .nav-links a, .project-links a, .skill-card, .skill-card label, .project-info .tags span, .hero-art .glass-sphere, .hero-art .floating-chip';
   let controls:HTMLElement[]=[];
   const refreshControls=()=>{
-   controls=Array.from(root.querySelectorAll<HTMLElement>(selector));
+   controls=Array.from(root.querySelectorAll<HTMLElement>(selector)).filter(control=>!control.closest("dialog"));
    controls.forEach(control=>control.classList.add("magnetic-control"));
   };
   const resetControls=()=>{
@@ -320,34 +290,9 @@ export default function Home(){
     <div className="section-heading"><div><small>{t.projects}</small><h2>{t.projectsTitle}<br/><em>{t.projectsAccent}</em></h2></div><p>{t.projectsSub}</p></div>
     <div className="filters">{[["all",t.all],["product",t.product],["frontend",t.frontend]].map(([k,v])=><button key={k} className={filter===k?"active":""} onClick={()=>setFilter(k)}>{v}</button>)}</div>
     <div className="project-grid">{visible.map((p,i)=>{
-     const gallery="gallery" in p&&p.gallery?p.gallery:null;
-     const galleryState=galleryStates[p.id]??{index:0,from:null,direction:"left" as const};
-     const galleryPosition=(index:number)=>((gallery&&gallery.count>1?(index/(gallery.count-1))*100:0)+"% center");
-     return <article className={"project-card glass "+(p.visual||"")} key={p.id}>
-      <div className={"project-art art-"+p.id+" has-gallery"+(gallery?" has-screenshots":"")}>
-       <div className="art-grid"/>
-       <div className="art-window has-gallery-window">
-        <div className="window-bar"><i/><i/><i/><span>{p.name}</span><small>{gallery?String(galleryState.index+1).padStart(2,"0")+" / "+String(gallery.count).padStart(2,"0"):(rtl?"پیش‌نمایش":"PREVIEW")}</small></div>
-        <div className="window-content has-gallery-content">
-         <div className="project-gallery-viewport">
-          {gallery?<>{galleryState.from!==null&&<div className={"project-gallery-slide gallery-exit-"+galleryState.direction} style={{backgroundImage:"url("+gallery.src+")",backgroundPosition:galleryPosition(galleryState.from)}}/>}
-           <div className={"project-gallery-slide "+(galleryState.from!==null?"gallery-enter-"+galleryState.direction:"")} style={{backgroundImage:"url("+gallery.src+")",backgroundPosition:galleryPosition(galleryState.index)}} onAnimationEnd={galleryState.from!==null?()=>finishGalleryTransition(p.id):undefined}/>
-          </>:<div className="project-gallery-placeholder">
-           <b>{p.id==="uniapp"?(rtl?"مدیریت زندگی دانشگاهی.":"Your academic life."):p.id==="minewear"?"MINE / WEAR":p.id==="amazon"?(rtl?"خرید آنلاین، ساده‌تر.":"Shopping, simplified."):p.id==="movieapp"?(rtl?"فیلم بعدی‌ات را پیدا کن.":"Find your next watch."):p.name}</b>
-           <small>{rtl?"تصاویر این پروژه به‌زودی اضافه می‌شوند":"Project screenshots will be added soon"}</small>
-           <div className="window-blocks"><i/><i/><i/></div>
-          </div>}
-          <div className="project-gallery-controls">
-           <button type="button" className="gallery-arrow gallery-arrow-left" disabled={!gallery} onClick={()=>gallery&&changeGallery(p.id,gallery.count,1)} aria-label={rtl?"تصویر بعدی":"Next screenshot"} title={rtl?"تصویر بعدی":"Next screenshot"}><ChevronLeft size={16}/></button>
-           <span className="gallery-progress">{gallery?String(galleryState.index+1).padStart(2,"0")+" / "+String(gallery.count).padStart(2,"0"):(rtl?"تصاویر به‌زودی":"IMAGES SOON")}</span>
-           <button type="button" className="gallery-arrow gallery-arrow-right" disabled={!gallery} onClick={()=>gallery&&changeGallery(p.id,gallery.count,-1)} aria-label={rtl?"تصویر قبلی":"Previous screenshot"} title={rtl?"تصویر قبلی":"Previous screenshot"}><ChevronRight size={16}/></button>
-          </div>
-         </div>
-        </div>
-       </div>
-       <span className="project-no">0{i+1}</span>
-      </div>
-      <div className="project-info"><small>{p.type}</small><h3>{p.name}</h3><p>{p.desc}</p><div className="tags">{p.stack.map(s=><span key={s}>{s}</span>)}</div><div className="project-links"><button onClick={()=>setSelected(p.id)}>{t.caseStudy}<ArrowUpRight size={14}/></button>{p.url&&<a href={p.url} target="_blank" rel="noreferrer">{t.live}<ExternalLink size={12}/></a>}{p.repo&&<a href={p.repo} target="_blank" rel="noreferrer">{t.github}<Github size={13}/></a>}</div></div>
+     return <article className="project-card glass" key={p.id}>
+      <ProjectGallery project={p} lang={lang} number={i+1} />
+      <div className="project-info"><small>{p.type}</small><h3>{p.name}</h3><p>{p.desc}</p><div className="tags">{p.stack.map(s=><span key={s}>{s}</span>)}</div><ProjectActions project={p} lang={lang} /></div>
      </article>;
     })}</div>
     <div className="academic-section">
@@ -356,7 +301,7 @@ export default function Home(){
       <div className="academic-meta"><span>0{i+1}</span><span>{p.type}</span></div>
       <h4>{p.name}</h4><p>{p.desc}</p>
       <div className="tags">{p.stack.slice(0,4).map(s=><span key={s}>{s}</span>)}</div>
-      <div className="academic-links"><button onClick={()=>setSelected(p.id)}>{t.caseStudy}<ArrowUpRight size={12}/></button><a href={p.repo} target="_blank" rel="noreferrer">{t.github}<Github size={12}/></a></div>
+      <ProjectActions project={p} lang={lang} />
      </article>)}</div>
     </div>
    </section>
@@ -372,6 +317,5 @@ export default function Home(){
    <section className="section wrap reveal" id="contact"><div className="contact-panel glass"><small>{t.contactLabel}</small><h2>{t.contactTitle}<br/><em>{t.contactAccent}</em></h2><p>{t.contactText}</p><div className="contact-actions"><a className="btn primary" href="https://t.me/Re_ygh" target="_blank" rel="noreferrer"><Send size={15}/>Telegram</a><a className="btn secondary" href="https://www.linkedin.com/in/reza-yaghoubi-81a761353/" target="_blank" rel="noreferrer"><Linkedin size={15}/>LinkedIn</a><a className="btn secondary" href="https://github.com/re-ygh" target="_blank" rel="noreferrer"><Github size={15}/>GitHub</a><a className="btn secondary" href="mailto:yaghoubi13.reza83@gmail.com"><Mail size={15}/>{t.email}</a></div></div></section>
   </main>
   <footer className="wrap footer"><span>© {new Date().getFullYear()} Reza Yaghoubi</span><span>{t.footer}</span><a href="mailto:yaghoubi13.reza83@gmail.com">yaghoubi13.reza83@gmail.com</a></footer>
-  {selectedProject&&<div className="modal-backdrop" onClick={()=>setSelected(null)}><div className="modal glass" dir={rtl?"rtl":"ltr"} onClick={e=>e.stopPropagation()}><button className="modal-close" onClick={()=>setSelected(null)}><X size={18}/></button><small>{rtl?"پروژه / مطالعه موردی":"PROJECT / CASE STUDY"}</small><h2>{selectedProject.name}</h2><p>{selectedProject.desc}</p><div className="tags">{selectedProject.stack.map(s=><span key={s}>{s}</span>)}</div><div className="modal-links">{selectedProjectLiveUrl&&<a className="btn primary" href={selectedProjectLiveUrl} target="_blank" rel="noreferrer">{t.live}<ArrowUpRight size={14}/></a>}<a className="btn secondary" href={selectedProject.repo} target="_blank" rel="noreferrer">{t.github}<Github size={14}/></a></div></div></div>}
  </div>;
 }
