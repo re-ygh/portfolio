@@ -184,7 +184,7 @@ a {
   min-height: 610px;
   padding: 75px 0 58px;
   display: grid;
-  grid-template-columns: 1.08fr 0.92fr;
+  grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
   align-items: center;
   gap: 24px;
 }
@@ -384,6 +384,7 @@ a {
 }
 
 .ticker {
+  position: relative;
   overflow: hidden;
   border-block: 1px solid var(--line);
   padding: 17px 0;
@@ -426,10 +427,60 @@ a {
     transform: translateX(-50%);
   }
 }
-.ticker:hover .ticker-track {
+.rtl .ticker-track {
+  animation-name: ticker-marquee-rtl;
+}
+@keyframes ticker-marquee-rtl {
+  to { transform: translateX(50%); }
+}
+.skip-link,
+.ticker-toggle {
+  position: absolute;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  inset-inline-start: 1rem;
+  min-height: 28px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: #14151c;
+  color: #fff;
+  border: 1px solid var(--gold);
+  border-radius: 8px;
+  padding: 6px 10px;
+  font: inherit;
+  font-size: 12px;
+  cursor: pointer;
+}
+.skip-link {
+  z-index: 100;
+  position: fixed;
+  top: 36px;
+}
+.skip-link:not(:focus) {
+  clip-path: inset(50%);
+}
+@media (hover: hover) {
+  .ticker:not(:hover) .ticker-toggle:not(:focus):not([aria-pressed="true"]) {
+    clip-path: inset(50%);
+  }
+}
+@media (hover: none) {
+  .ticker-toggle {
+    padding: 5px;
+    inset-inline-start: 5px;
+  }
+}
+@media (hover: hover) {
+  .ticker:hover .ticker-track {
+    animation-play-state: paused;
+  }
+}
+.ticker-toggle[aria-pressed="true"] + .ticker-track {
   animation-play-state: paused;
 }
 .section {
+  scroll-margin-top: 18px;
   padding: 88px 0;
   border-bottom: 1px solid var(--line);
 }
@@ -479,28 +530,6 @@ a {
   color: #b2b4bf;
   margin: 0;
   max-width: 610px;
-}
-.stats-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 10px;
-}
-.stat-card {
-  padding: 18px;
-  border-radius: 15px;
-  min-height: 102px;
-}
-.stat-card strong {
-  display: block;
-  font-size: 24px;
-  color: var(--gold);
-  letter-spacing: -1px;
-}
-.stat-card span {
-  font-size: 10px;
-  color: var(--muted);
-  display: block;
-  margin-top: 8px;
 }
 .experience-grid {
   display: grid;
@@ -646,7 +675,7 @@ a {
   margin-top: 15px;
 }
 .tags span,
-.skill-card label {
+.skill-card div span {
   border: 1px solid #ffffff20;
   background: #ffffff06;
   color: #c3c5ce;
@@ -698,7 +727,7 @@ a {
   gap: 6px;
   flex-wrap: wrap;
 }
-.skill-card label {
+.skill-card div span {
   font-size: 9px;
 }
 .education-grid {
@@ -795,14 +824,13 @@ a {
   color: #686d7b;
 }
 .light .experience-card,
-.light .stat-card,
 .light .skill-card,
 .light .education-card {
   background: var(--glass);
   border-color: #ffffffb8;
 }
 .light .tags span,
-.light .skill-card label {
+.light .skill-card div span {
   color: #4d5361;
   border-color: #bfc4d0;
 }
@@ -859,7 +887,7 @@ a {
     font-size: 10px;
   }
   .hero {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
   .hero-art {
     height: 400px;
@@ -877,40 +905,6 @@ a {
 @media (max-width: 650px) {
   .wrap {
     width: 91%;
-  }
-  .navbar {
-    width: calc(100% - 18px);
-    padding: 0 12px;
-    min-height: 56px;
-  }
-  .brand {
-    font-size: 10px;
-  }
-  .brand-icon {
-    width: 28px;
-    height: 28px;
-  }
-  .mobile-menu {
-    display: grid;
-  }
-  .nav-links {
-    display: none;
-    position: absolute;
-    top: 63px;
-    inset-inline: 0;
-    padding: 19px;
-    border-radius: 16px;
-    background: #151821f5;
-    border: 1px solid #ffffff20;
-    flex-direction: column;
-    align-items: stretch;
-    gap: 17px;
-  }
-  .nav-links.open {
-    display: flex;
-  }
-  .nav-links a {
-    font-size: 12px;
   }
   .hero {
     padding: 65px 0 45px;
@@ -993,7 +987,25 @@ a {
     flex-direction: column;
   }
 }
+@media (max-width: 360px) {
+  .skill-grid {
+    grid-template-columns: 1fr;
+  }
+}
 @media (prefers-reduced-motion: reduce) {
+  .ticker-track {
+    width: 100%;
+  }
+  .ticker-sequence {
+    flex: 1;
+    min-width: 0;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  .ticker-toggle,
+  .ticker-sequence[aria-hidden] {
+    display: none;
+  }
   *,
   *:before,
   *:after {
@@ -1010,73 +1022,6 @@ a {
 
 .rope-svg {
   transition: height 0.35s;
-}
-
-.light .rope-label {
-  background: rgba(255, 255, 255, 0.8);
-  color: #76542e;
-  border-color: #cdbb9b;
-}
-@media (max-width: 650px) {
-  .rope-control {
-    top: 62px;
-    right: 9px;
-    transform: scale(0.82);
-    transform-origin: top right;
-  }
-  .rope-label {
-    right: 48px;
-    top: 51px;
-  }
-  .site .hero h1 {
-    font-size: clamp(44px, 11vw, 62px);
-    line-height: 1.2;
-  }
-  .rtl .hero h1 {
-    font-size: clamp(39px, 9.5vw, 54px);
-    line-height: 1.65;
-  }
-  .site .section-heading h2,
-  .site .contact-panel h2 {
-    font-size: clamp(30px, 8vw, 39px);
-  }
-  .rtl .section-heading h2,
-  .rtl .contact-panel h2 {
-    font-size: clamp(28px, 7.5vw, 37px);
-    line-height: 1.7;
-  }
-  .site .lead,
-  .site .body-copy,
-  .site .section-heading > p,
-  .site .project-info > p,
-  .site .job-content p,
-  .site .contact-panel > p {
-    font-size: 14px;
-  }
-  .rtl .lead,
-  .rtl .body-copy,
-  .rtl .section-heading > p,
-  .rtl .project-info > p,
-  .rtl .job-content p,
-  .rtl .contact-panel > p {
-    font-size: 14px;
-    line-height: 2.1;
-  }
-  .site .project-info h3,
-  .site .job-content h3,
-  .site .skill-card h3,
-  .site .education-card h3 {
-    font-size: 18px;
-  }
-}
-
-@media (max-width: 900px) {
-  .rope-control {
-    top: 62px;
-    right: 9px;
-    transform: scale(0.82);
-    transform-origin: top right;
-  }
 }
 
 .site {
@@ -1204,7 +1149,7 @@ a {
   font-size: 11px;
 }
 .site .tags span,
-.site .skill-card label {
+.site .skill-card div span {
   font-size: 10px;
   padding: 6px 9px;
 }
@@ -1321,9 +1266,8 @@ a {
 .site.light .education-card h3 {
   color: #30312d;
 }
-.site.light .hero-stats span,
-.site.light .stat-card span {
-  color: #6a6a62;
+.site.light .hero-stats span {
+  color: #524f49;
 }
 .site.light .ticker {
   background: rgba(238, 235, 226, 0.36);
@@ -1338,7 +1282,7 @@ a {
   color: #393a35;
 }
 .site.light .tags span,
-.site.light .skill-card label {
+.site.light .skill-card div span {
   background: rgba(245, 242, 233, 0.62);
   border-color: rgba(90, 83, 70, 0.18);
   color: #51524b;
@@ -1364,12 +1308,6 @@ a {
 }
 /* Pull-cord: one-piece polished glass / brushed brass grip */
 .rope-control {
-  position: fixed;
-  z-index: 70;
-  top: 0;
-  right: clamp(18px, 2.6vw, 40px);
-  width: 78px;
-  height: 290px;
   pointer-events: none;
   filter: drop-shadow(0 8px 15px rgba(0, 0, 0, 0.22));
 }
@@ -1448,7 +1386,7 @@ a {
 .rope-label {
   position: absolute;
   top: 58px;
-  right: 55px;
+  inset-inline-end: 55px;
   white-space: nowrap;
   border: 1px solid rgba(255, 255, 255, 0.13);
   background: rgba(15, 17, 23, 0.72);
@@ -1465,6 +1403,10 @@ a {
   transition:
     opacity 0.25s,
     transform 0.25s;
+}
+.rtl .rope-label {
+  font: 600 11px/1.6 var(--font-persian), sans-serif;
+  letter-spacing: 0;
 }
 .rope-control:hover .rope-label,
 .rope-control.dragging .rope-label {
@@ -1527,63 +1469,7 @@ a {
     filter: brightness(1) saturate(1);
   }
 }
-@media (max-width: 900px) {
-  .site .navbar {
-    width: 91%;
-    top: 8px;
-    min-height: 58px;
-    padding: 0 13px;
-  }
-  .site .nav-links {
-    gap: 13px;
-  }
-  .site .nav-links a {
-    font-size: 11px;
-  }
-  .rope-control {
-    top: 62px;
-    right: 9px;
-    transform: scale(0.82);
-    transform-origin: top right;
-  }
-}
 @media (max-width: 650px) {
-  .site .navbar {
-    width: 91%;
-    min-height: 56px;
-    margin-top: 10px;
-    padding: 0 11px;
-  }
-  .site .brand {
-    font-size: 10px;
-    letter-spacing: 0.3px;
-  }
-  .site.rtl .brand {
-    font-size: 11px;
-  }
-  .site .nav-links {
-    display: none;
-    position: absolute;
-    top: 63px;
-    inset-inline: 0;
-    padding: 19px;
-    border-radius: 16px;
-    background: rgba(19, 21, 28, 0.96);
-    border: 1px solid rgba(255, 255, 255, 0.12);
-    flex-direction: column;
-    align-items: stretch;
-    gap: 17px;
-  }
-  .site.light .nav-links {
-    background: rgba(231, 227, 216, 0.97);
-    border-color: rgba(92, 84, 69, 0.2);
-  }
-  .site .nav-links.open {
-    display: flex;
-  }
-  .site .nav-links a {
-    font-size: 12px;
-  }
   .site .hero h1 {
     font-size: clamp(44px, 10.5vw, 61px);
     line-height: 1.18;

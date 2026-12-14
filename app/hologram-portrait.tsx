@@ -81,16 +81,21 @@ export default function HologramPortrait({ rtl }: { rtl: boolean }) {
     let isLight = themeRoot?.classList.contains("light") ?? false;
     let themeObserver: MutationObserver | null = null;
 
+    const compact = window.matchMedia("(max-width: 650px)");
     const resize = () => {
       dpr = Math.min(window.devicePixelRatio || 1, 1.6);
+      if (canvas.width === Math.round(WIDTH * dpr) && canvas.height === Math.round(HEIGHT * dpr)) return;
       canvas.width = Math.round(WIDTH * dpr);
       canvas.height = Math.round(HEIGHT * dpr);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       if (motion.matches && canDraw()) draw(performance.now());
     };
 
+    let pendingPointer: PointerEvent | null = null;
     const readPointer = (event: PointerEvent) => {
-      if (!canDraw() || motion.matches) return;
+      if (canDraw() && !motion.matches) pendingPointer = event;
+    };
+    const updatePointer = (event: PointerEvent) => {
       const rect = stage.getBoundingClientRect();
       const localX = (event.clientX - rect.left) / rect.width;
       const localY = (event.clientY - rect.top) / rect.height;
@@ -108,6 +113,7 @@ export default function HologramPortrait({ rtl }: { rtl: boolean }) {
     };
 
     const releasePointer = () => {
+      pendingPointer = null;
       pointer.active = false;
       pointer.gazeX = 0;
       pointer.gazeY = 0;
@@ -131,6 +137,10 @@ export default function HologramPortrait({ rtl }: { rtl: boolean }) {
       frame = 0;
       if (!canDraw() || !pixels) return;
       const reducedMotion = motion.matches;
+      if (pendingPointer) {
+        updatePointer(pendingPointer);
+        pendingPointer = null;
+      }
 
       if (!reducedMotion) gravity += (gravityTarget - gravity) * 0.105;
       else gravity = 0;
@@ -152,9 +162,10 @@ export default function HologramPortrait({ rtl }: { rtl: boolean }) {
         if (gravity > 0.003) {
           const dx = pointer.x - particle.x;
           const dy = pointer.y - particle.y;
-          const distance = Math.hypot(dx, dy);
+          const squared = dx * dx + dy * dy;
           const radius = 116;
-          if (distance < radius && distance > 0.5) {
+          if (squared < radius * radius && squared > 0.25) {
+            const distance = Math.sqrt(squared);
             const falloff = Math.pow(1 - distance / radius, 2);
             attraction = falloff * gravity;
             const pull = 25 * attraction;
@@ -234,7 +245,7 @@ export default function HologramPortrait({ rtl }: { rtl: boolean }) {
       if (disposed) return;
       sourceCtx.drawImage(image, 0, 0, WIDTH, HEIGHT);
       pixels = sourceCtx.getImageData(0, 0, WIDTH, HEIGHT).data;
-      const step = window.matchMedia("(max-width: 650px)").matches ? 2.65 : 2.45;
+      const step = compact.matches ? 2.65 : 2.45;
       const next: Particle[] = [];
 
       for (let y = 1; y < HEIGHT - 1; y += step) {
@@ -267,17 +278,27 @@ export default function HologramPortrait({ rtl }: { rtl: boolean }) {
       visible = entry.isIntersecting;
       sync();
     });
+    const preload = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) return;
+      preload.disconnect();
+      image.src = IMAGE_SRC;
+    }, { rootMargin: "240px" });
     observer.observe(stage);
+    preload.observe(stage);
     document.addEventListener("visibilitychange", sync);
     motion.addEventListener("change", sync);
-    image.onload = buildParticles;
+    image.onload = () => {
+      buildParticles();
+      compact.addEventListener("change", buildParticles);
+    };
     image.onerror = () => {
       canvas.style.background = 'center / contain no-repeat url("/images/reza-hologram.webp")';
     };
-    image.src = IMAGE_SRC;
     window.addEventListener("pointermove", readPointer, { passive: true });
     window.addEventListener("pointerdown", readPointer, { passive: true });
     window.addEventListener("pointerup", onPointerUp, { passive: true });
+    window.addEventListener("pointercancel", releasePointer);
+    document.addEventListener("mouseleave", releasePointer);
     window.addEventListener("blur", onWindowBlur);
     window.addEventListener("resize", resize, { passive: true });
 
@@ -292,14 +313,18 @@ export default function HologramPortrait({ rtl }: { rtl: boolean }) {
       disposed = true;
       if (frame) cancelAnimationFrame(frame);
       observer.disconnect();
+      preload.disconnect();
       document.removeEventListener("visibilitychange", sync);
       motion.removeEventListener("change", sync);
       canvas.style.background = "";
+      compact.removeEventListener("change", buildParticles);
       image.onload = null;
       image.onerror = null;
       window.removeEventListener("pointermove", readPointer);
       window.removeEventListener("pointerdown", readPointer);
       window.removeEventListener("pointerup", onPointerUp);
+      window.removeEventListener("pointercancel", releasePointer);
+      document.removeEventListener("mouseleave", releasePointer);
       window.removeEventListener("blur", onWindowBlur);
       window.removeEventListener("resize", resize);
       themeObserver?.disconnect();

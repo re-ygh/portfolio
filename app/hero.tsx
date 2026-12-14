@@ -1,8 +1,12 @@
-import { Sparkles, Code2, Layers3 } from "lucide-react";
+import { useRef, useState, useEffect } from "react";
+import { Sparkles, Code2, Layers3, Pause, Play } from "lucide-react";
 import { useOrbitalHero } from "./orbital-hero";
 import type { Copy } from "./copy";
 export function Hero({ t, rtl }: { t: Copy; rtl: boolean }) {
   useOrbitalHero();
+  const [paused, setPaused] = useState(false);
+  const tapTimer = useRef<number | undefined>(undefined);
+  useEffect(() => () => window.clearTimeout(tapTimer.current), []);
   return (
     <>
       <section className="hero wrap">
@@ -17,7 +21,8 @@ export function Hero({ t, rtl }: { t: Copy; rtl: boolean }) {
                 wrap.classList.remove("bird-tap");
                 void wrap.offsetWidth;
                 wrap.classList.add("bird-tap");
-                window.setTimeout(() => wrap.classList.remove("bird-tap"), 720);
+                window.clearTimeout(tapTimer.current);
+                tapTimer.current = window.setTimeout(() => wrap.classList.remove("bird-tap"), 720);
               }}
               aria-label={rtl ? "آماده همکاری ریموت" : "Available for remote opportunities"}
             >
@@ -78,7 +83,7 @@ export function Hero({ t, rtl }: { t: Copy; rtl: boolean }) {
             </span>
           </div>
           <h1>
-            {t.titleA}
+            {t.titleA}{" "}
             <br />
             {t.titleB} <span className="gradient">{t.titleC}</span>
           </h1>
@@ -108,6 +113,7 @@ export function Hero({ t, rtl }: { t: Copy; rtl: boolean }) {
         </div>
         <div
           className="hero-art"
+          role="group"
           aria-label={
             rtl ? "سیارهٔ متحرک و حلقه‌های مداری" : "Animated orbital planet with rotating horizontal rings"
           }
@@ -145,13 +151,22 @@ export function Hero({ t, rtl }: { t: Copy; rtl: boolean }) {
           </div>
         </div>
       </section>
-      <div className="ticker" aria-label={rtl ? "حوزه‌های تخصصی" : "Areas of focus"}>
+      <div className="ticker" role="group" aria-label={rtl ? "حوزه‌های تخصصی" : "Areas of focus"}>
+        <button
+          type="button"
+          className="ticker-toggle"
+          aria-pressed={paused}
+          aria-label={rtl ? "توقف حرکت نوار" : "Pause scrolling"}
+          onClick={() => setPaused(!paused)}
+        >
+          {paused ? <Play size={14} aria-hidden="true" /> : <Pause size={14} aria-hidden="true" />}
+        </button>
         <div className="ticker-track">
           <div className="ticker-sequence">
             {t.ticker.map((x, i) => (
               <span key={i}>
                 {x}
-                <i>✳</i>
+                <i aria-hidden="true">✳</i>
               </span>
             ))}
           </div>
@@ -159,7 +174,7 @@ export function Hero({ t, rtl }: { t: Copy; rtl: boolean }) {
             {t.ticker.map((x, i) => (
               <span key={i}>
                 {x}
-                <i>✳</i>
+                <i aria-hidden="true">✳</i>
               </span>
             ))}
           </div>

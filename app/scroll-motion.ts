@@ -91,11 +91,16 @@ export function useScrollMotion() {
       { rootMargin: "120px" },
     );
     const loops = document.querySelectorAll(".hero,.ticker,.ambient i");
+    const syncTab = () => document.querySelector(".site")?.classList.toggle("motion-paused", document.hidden);
+    document.addEventListener("visibilitychange", syncTab);
+    syncTab();
     loops.forEach((el) => pause.observe(el));
     return () => {
       changes.disconnect();
       reveal.disconnect();
       pause.disconnect();
+      document.removeEventListener("visibilitychange", syncTab);
+      document.querySelector(".site")?.classList.remove("motion-paused");
       loops.forEach((el) => el.classList.remove("motion-paused"));
       running.forEach((animation) => animation.cancel());
       document.removeEventListener("focusin", finish);

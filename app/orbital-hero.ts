@@ -25,13 +25,14 @@ function cityLights(canvas: HTMLCanvasElement) {
  if(!ctx)return ()=>{};
  const cities=makeCities();
  const reduced=window.matchMedia("(prefers-reduced-motion: reduce)");
- let width=0,height=0,frame=0,visible=true,phase=.95,last=0,elapsed=0;
+ let width=0,height=0,frame=0,visible=false,phase=.95,last=0,elapsed=0;
  const resize=()=>{
-  width=canvas.clientWidth;height=canvas.clientHeight;
   const dpr=Math.min(window.devicePixelRatio||1,2);
+  if(width===canvas.clientWidth && height===canvas.clientHeight && canvas.width===Math.round(width*dpr))return;
+  width=canvas.clientWidth;height=canvas.clientHeight;
   canvas.width=Math.round(width*dpr);canvas.height=Math.round(height*dpr);
   ctx.setTransform(dpr,0,0,dpr,0,0);
-  draw();
+  if(reduced.matches && visible && !document.hidden)draw();
  };
  function draw(){
   if(!ctx||!width||!height)return;
@@ -71,14 +72,15 @@ function cityLights(canvas: HTMLCanvasElement) {
   frame=requestAnimationFrame(tick);
  };
  const sync=()=>{
-  if(frame)cancelAnimationFrame(frame);frame=0;last=0;draw();
+  if(frame)cancelAnimationFrame(frame);frame=0;last=0;
+  if(visible&&!document.hidden&&reduced.matches)draw();
   if(visible&&!document.hidden&&!reduced.matches)frame=requestAnimationFrame(tick);
  };
  const ro=new ResizeObserver(resize);ro.observe(canvas);
  const io=new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;sync()});io.observe(canvas);
  reduced.addEventListener("change",sync);
  document.addEventListener("visibilitychange",sync);
- resize();sync();
+ resize();
  return()=>{if(frame)cancelAnimationFrame(frame);ro.disconnect();io.disconnect();reduced.removeEventListener("change",sync);document.removeEventListener("visibilitychange",sync)};
 }
 
@@ -146,6 +148,7 @@ function draggableChips(root: HTMLElement) {
   }
   if(flightsBySource.get(f.source)===f)flightsBySource.delete(f.source);
   if(flightsByGhost.get(f.ghost)===f)flightsByGhost.delete(f.ghost);
+  f.ghost.removeEventListener("touchmove",touchMove);
   f.ghost.remove();
   f.source.classList.remove("chip-in-flight","chip-pressing");
  }
@@ -189,9 +192,9 @@ function draggableChips(root: HTMLElement) {
   });
   ghost.style.width=box.width+"px";
   ghost.style.height=box.height+"px";
-  ghost.style.pointerEvents="auto";
   ghost.style.cursor="grab";
   ghost.style.touchAction="pan-y";
+  ghost.addEventListener("touchmove",touchMove,{passive:false});
   document.body.appendChild(ghost);
   const next:Flight={
    source,ghost,pointer:-1,touchId:undefined,capture:null,
@@ -208,7 +211,7 @@ function draggableChips(root: HTMLElement) {
   resumeFlight(next,x,y,pointer,touchId,captureTarget);
  }
  function down(e:PointerEvent){
-  if(e.pointerType!=="mouse"||e.button!==0||!e.isPrimary||pointerFlights.has(e.pointerId))return;
+  if(e.pointerType==="touch"||e.button!==0||!e.isPrimary||pointerFlights.has(e.pointerId))return;
   const target=e.target;
   if(!(target instanceof Element))return;
   const ghost=target.closest<HTMLElement>(".hero-drag-ghost");
@@ -300,6 +303,10 @@ function draggableChips(root: HTMLElement) {
   if(Array.from(pendingTouches.values()).some(item=>item.source===source))return;
   for(const touch of Array.from(e.changedTouches)){
    if(pendingTouches.has(touch.identifier)||touchFlights.has(touch.identifier))continue;
+   if(existing?.returning && existingGhost){
+    resumeFlight(existing,touch.clientX,touch.clientY,-1,touch.identifier);
+    return;
+   }
    const candidate:PendingTouch={
     source,id:touch.identifier,startX:touch.clientX,startY:touch.clientY,
     x:touch.clientX,y:touch.clientY,timer:0
@@ -345,36 +352,36 @@ function draggableChips(root: HTMLElement) {
    if(f)returnHome(f);
   }
  }
- function touchCancel(e:TouchEvent){
-  for(const touch of Array.from(e.changedTouches)){
-   clearPending(touch.identifier);
-   const f=touchFlights.get(touch.identifier);
-   if(f)returnHome(f);
-  }
+ function stopReturns(){
+  if (!reduced.matches) return;
+  for (const f of flightsBySource.values()) if (f.returning) clear(f);
  }
 
+ reduced.addEventListener("change",stopReturns);
  document.addEventListener("pointerdown",down);
  window.addEventListener("pointermove",move,{passive:true});
  window.addEventListener("pointerup",up,true);
  window.addEventListener("pointercancel",up,true);
  document.addEventListener("lostpointercapture",lostCapture);
  document.addEventListener("touchstart",touchStart,{passive:true});
- window.addEventListener("touchmove",touchMove,{passive:false});
+ // Keep the non-passive scroll guard local to draggable artwork.
+ root.addEventListener("touchmove",touchMove,{passive:false});
  window.addEventListener("touchend",touchEnd,{passive:true});
- window.addEventListener("touchcancel",touchCancel,{passive:true});
+ window.addEventListener("touchcancel",touchEnd,{passive:true});
  window.addEventListener("blur",blur);
  window.addEventListener("keydown",key);
  return()=>{
   clearPending();
+  reduced.removeEventListener("change",stopReturns);
   document.removeEventListener("pointerdown",down);
   window.removeEventListener("pointermove",move);
   window.removeEventListener("pointerup",up,true);
   window.removeEventListener("pointercancel",up,true);
   document.removeEventListener("lostpointercapture",lostCapture);
   document.removeEventListener("touchstart",touchStart);
-  window.removeEventListener("touchmove",touchMove);
+  root.removeEventListener("touchmove",touchMove);
   window.removeEventListener("touchend",touchEnd);
-  window.removeEventListener("touchcancel",touchCancel);
+  window.removeEventListener("touchcancel",touchEnd);
   window.removeEventListener("blur",blur);
   window.removeEventListener("keydown",key);
   for(const f of Array.from(flightsBySource.values()))clear(f);

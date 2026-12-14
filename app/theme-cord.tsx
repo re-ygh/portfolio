@@ -26,6 +26,10 @@ export function ThemeCord({
   const ropeSpringFrame = useRef<number | null>(null);
   const toggleTheme = () => {
     const nextTheme = theme === "dark" ? "light" : "dark";
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      setTheme(nextTheme);
+      return;
+    }
     const handle = document.querySelector<HTMLElement>(".rope-handle");
     const bounds = handle?.getBoundingClientRect();
     const originX = bounds ? bounds.left + bounds.width / 2 : window.innerWidth - 38;
@@ -41,6 +45,7 @@ export function ThemeCord({
     } else setTheme(nextTheme);
   };
   const onRopePointerDown = (event: ReactPointerEvent<HTMLButtonElement>) => {
+    if (event.button !== 0 || !event.isPrimary) return;
     event.preventDefault();
     if (ropeSpringFrame.current !== null) {
       cancelAnimationFrame(ropeSpringFrame.current);
@@ -53,7 +58,7 @@ export function ThemeCord({
     event.currentTarget.setPointerCapture(event.pointerId);
   };
   const onRopePointerMove = (event: ReactPointerEvent<HTMLButtonElement>) => {
-    if (!ropeDraggingRef.current) return;
+    if (!ropeDraggingRef.current || !event.isPrimary) return;
     const pull = Math.max(0, Math.min(150, ropeStart.current.pull + event.clientY - ropeStart.current.y));
     const offset = Math.max(-38, Math.min(38, (event.clientX - ropeStart.current.x) * 0.58));
     setRopePull(pull);
@@ -66,6 +71,12 @@ export function ThemeCord({
   const finishRopeDrag = () => {
     if (!ropeDraggingRef.current) return;
     ropeDraggingRef.current = false;
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches || (!ropeOffset && !ropePull)) {
+      setRopePull(0);
+      setRopeOffset(0);
+      setRopeDragging(false);
+      return;
+    }
     let pull = ropePull,
       offset = ropeOffset,
       pullVelocity = 0,
@@ -97,7 +108,8 @@ export function ThemeCord({
     ropeSpringFrame.current = requestAnimationFrame(springHome);
   };
   const onRopeClick = (event: ReactMouseEvent<HTMLButtonElement>) => {
-    if (event.detail === 0) toggleTheme();
+    const distance = Math.hypot(event.clientX - ropeStart.current.x, event.clientY - ropeStart.current.y);
+    if (event.detail === 0 || (!ropeTriggered.current && distance < 8)) toggleTheme();
   };
   useEffect(
     () => () => {
@@ -107,10 +119,7 @@ export function ThemeCord({
   );
 
   return (
-    <div
-      className={"rope-control" + (ropeDragging ? " dragging" : "")}
-      aria-label={rtl ? "طناب تغییر تم" : "Theme switch rope"}
-    >
+    <div className={"rope-control" + (ropeDragging ? " dragging" : "")}>
       <svg className="rope-svg" viewBox="0 0 100 270" aria-hidden="true">
         <defs>
           <linearGradient id="rope-metal" x1="0" y1="0" x2="1" y2="0">
@@ -177,15 +186,16 @@ export function ThemeCord({
         onPointerMove={onRopePointerMove}
         onPointerUp={finishRopeDrag}
         onPointerCancel={finishRopeDrag}
+        onLostPointerCapture={finishRopeDrag}
         onClick={onRopeClick}
         aria-label={
           rtl
             ? theme === "dark"
-              ? "برای تغییر به حالت روشن بکش"
-              : "برای تغییر به حالت تیره بکش"
+              ? "تغییر به حالت روشن با کلیک یا کشیدن"
+              : "تغییر به حالت تیره با کلیک یا کشیدن"
             : theme === "dark"
-              ? "Pull down to switch to light mode"
-              : "Pull down to switch to dark mode"
+              ? "Click or pull down to switch to light mode"
+              : "Click or pull down to switch to dark mode"
         }
         title={
           rtl
@@ -201,7 +211,7 @@ export function ThemeCord({
           {theme === "dark" ? <Sun size={15} strokeWidth={1.8} /> : <Moon size={15} strokeWidth={1.8} />}
         </span>
       </button>
-      <span className="rope-label">
+      <span className="rope-label" aria-hidden="true">
         {rtl
           ? theme === "dark"
             ? "برای حالت روشن بکش"

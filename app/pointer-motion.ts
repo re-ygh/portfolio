@@ -2,12 +2,13 @@ import { useEffect } from "react";
 
 const radius = 142;
 const selector = [
-  "button:not(.rope-handle,.gallery-expand)",
+  "button:not(.rope-handle,.gallery-expand,.ticker-toggle)",
   "a.btn",
+  ".lang-btn",
   ".nav-links a",
   ".project-links a",
   ".skill-card",
-  ".skill-card label",
+  ".skill-card div span",
   ".project-info .tags span",
   ".hero-art .glass-sphere",
   ".hero-art .floating-chip",
