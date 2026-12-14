@@ -772,3 +772,23 @@ body{font-family:var(--font-latin),sans-serif}
 /* Make the footer email easy to spot and copy without overpowering the footer. */
 .site .footer a{font-size:12px;font-weight:600;color:var(--gold);overflow-wrap:anywhere}
 .site .footer a:hover{text-decoration:underline;text-underline-offset:3px}
+
+/* Footer: keep the center message geometrically centered and slightly more readable. */
+.site .footer{
+  display:grid;
+  grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);
+  align-items:center;
+  font-size:10px;
+}
+.site .footer>span:first-child{justify-self:start}
+.site .footer>span:nth-child(2){justify-self:center;text-align:center}
+.site .footer>a{justify-self:end}
+@media(max-width:650px){
+  .site .footer{
+    display:flex;
+    align-items:center;
+    flex-direction:column;
+    text-align:center;
+    gap:12px;
+  }
+}
