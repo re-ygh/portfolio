@@ -30,7 +30,8 @@ export default function HologramPortrait({ rtl }: { rtl: boolean }) {
     const ctx = canvas?.getContext("2d", { alpha: true });
     if (!stage || !canvas || !ctx) return;
 
-    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let visible = false;
     const sourceCanvas = document.createElement("canvas");
     sourceCanvas.width = WIDTH;
     sourceCanvas.height = HEIGHT;
@@ -44,6 +45,7 @@ export default function HologramPortrait({ rtl }: { rtl: boolean }) {
     let particles: Particle[] = [];
     let frame = 0;
     let disposed = false;
+    const canDraw = () => visible && !document.hidden && !disposed && particles.length > 0;
     let dpr = 1;
     let gravity = 0;
     let gravityTarget = 0;
@@ -57,10 +59,11 @@ export default function HologramPortrait({ rtl }: { rtl: boolean }) {
       canvas.width = Math.round(WIDTH * dpr);
       canvas.height = Math.round(HEIGHT * dpr);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      if (reducedMotion && particles.length) draw(performance.now());
+      if (motion.matches && canDraw()) draw(performance.now());
     };
 
     const readPointer = (event: PointerEvent) => {
+      if (!canDraw() || motion.matches) return;
       const rect = stage.getBoundingClientRect();
       const localX = (event.clientX - rect.left) / rect.width;
       const localY = (event.clientY - rect.top) / rect.height;
@@ -73,8 +76,6 @@ export default function HologramPortrait({ rtl }: { rtl: boolean }) {
       // Eyes follow the pointer across the page; the gravity distortion stays local to the portrait.
       pointer.gazeX = clamp((event.clientX - (rect.left + rect.width / 2)) / (rect.width * 0.55), -1, 1) * 5.8;
       pointer.gazeY = clamp((event.clientY - (rect.top + rect.height / 2)) / (rect.height * 0.55), -1, 1) * 4.2;
-
-      if (reducedMotion) draw(performance.now());
     };
 
     const releasePointer = () => {
@@ -82,7 +83,6 @@ export default function HologramPortrait({ rtl }: { rtl: boolean }) {
       pointer.gazeX = 0;
       pointer.gazeY = 0;
       gravityTarget = 0;
-      if (reducedMotion) draw(performance.now());
     };
 
     const onPointerUp = (event: PointerEvent) => {
@@ -95,11 +95,13 @@ export default function HologramPortrait({ rtl }: { rtl: boolean }) {
       const nextLight = themeRoot?.classList.contains("light") ?? false;
       if (nextLight === isLight) return;
       isLight = nextLight;
-      if (reducedMotion) draw(performance.now());
+      if (motion.matches && canDraw()) draw(performance.now());
     };
 
     const draw = (now: number) => {
-      if (disposed || !pixels) return;
+      frame = 0;
+      if (!canDraw() || !pixels) return;
+      const reducedMotion = motion.matches;
 
       if (!reducedMotion) gravity += (gravityTarget - gravity) * 0.105;
       else gravity = 0;
@@ -207,6 +209,17 @@ export default function HologramPortrait({ rtl }: { rtl: boolean }) {
       if (!reducedMotion) frame = requestAnimationFrame(draw);
     };
 
+    // Loading, visibility and motion changes must never start competing draw loops.
+    const sync = () => {
+      if (frame) cancelAnimationFrame(frame);
+      frame = 0;
+      if (!canDraw() || motion.matches) {
+        releasePointer();
+        gravity = 0;
+      }
+      if (canDraw()) draw(performance.now());
+    };
+
     const buildParticles = () => {
       if (disposed) return;
       sourceCtx.drawImage(image, 0, 0, WIDTH, HEIGHT);
@@ -237,17 +250,19 @@ export default function HologramPortrait({ rtl }: { rtl: boolean }) {
       }
 
       particles = next;
-      resize();
-      draw(performance.now());
+      sync();
     };
 
+    const observer = new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
+      sync();
+    });
+    observer.observe(stage);
+    document.addEventListener("visibilitychange", sync);
+    motion.addEventListener("change", sync);
     image.onload = buildParticles;
     image.onerror = () => {
-      const fallback = document.createElement("img");
-      fallback.src = IMAGE_SRC;
-      fallback.alt = rtl ? "پرتره رضا" : "Portrait of Reza";
-      fallback.className = "hologram-fallback";
-      stage.appendChild(fallback);
+      canvas.style.background = 'center / contain no-repeat url("/images/reza-hologram.webp")';
     };
     image.src = IMAGE_SRC;
     window.addEventListener("pointermove", readPointer, { passive: true });
@@ -266,6 +281,10 @@ export default function HologramPortrait({ rtl }: { rtl: boolean }) {
     return () => {
       disposed = true;
       if (frame) cancelAnimationFrame(frame);
+      observer.disconnect();
+      document.removeEventListener("visibilitychange", sync);
+      motion.removeEventListener("change", sync);
+      canvas.style.background = "";
       image.onload = null;
       image.onerror = null;
       window.removeEventListener("pointermove", readPointer);
